@@ -3,6 +3,9 @@
    metía utilidades nuevas en la hoja compartida de todas las páginas. */
 @source not "../../docs";
 @source not "../../audit";
+/* Ni public/: las propuestas y demos son HTML suelto con su propio Tailwind por CDN. Sus clases (text-[2.3rem]…)
+   entraban a la hoja compartida y la portada pasó su presupuesto de CSS (26-nov-2026, propuesta EW-IBS-2026-01). */
+@source not "../../public";
 
 /* Una sola familia en todo el sitio: Roboto (decisión del dueño, ver DESIGN.md).
    Autoalojada y variable (eje de peso 100-900, subconjunto latin: cubre español), porque

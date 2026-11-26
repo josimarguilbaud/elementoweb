@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta web de tours · Inbound Services DMC — elementoweb.com</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --tierra:#8a5a36; --tierra-osc:#5e3b22; --arena:#f6efe6; --selva:#1f3a2e; --mar:#0f6f73; }
+  * { -webkit-font-smoothing: antialiased; }
+  body { font-family: 'Inter', sans-serif; color:#2b2623; background:#faf7f2; }
+  h1,h2,h3,.serif { font-family: 'Fraunces', Georgia, serif; letter-spacing:-0.015em; }
+  .tarjeta { background:#fff; border:1px solid #eadfd2; border-radius:20px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:999px; font-size:.8rem; font-weight:600; }
+  .marco { border-radius:16px; overflow:hidden; border:1px solid #e5d9cb; box-shadow:0 30px 60px -36px rgba(60,35,15,.45); background:#fff; }
+  .marco img { display:block; width:100%; height:auto; }
+  .tabla td, .tabla th { padding:14px 16px; border-bottom:1px solid #efe6db; vertical-align:top; }
+  .tabla tr:last-child td { border-bottom:0; }
+  .num { font-variant-numeric: tabular-nums; white-space:nowrap; text-align:right; }
+  .reveal { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity:1; transform:none; transition:none; } }
+  a:focus-visible, button:focus-visible { outline:3px solid var(--mar); outline-offset:3px; border-radius:8px; }
+</style>
+</head>
+<body>
+
+<!-- Portada -->
+<header class="relative overflow-hidden text-white" style="background:linear-gradient(160deg,#1f3a2e 0%,#173026 55%,#2a2118 100%)">
+  <div class="absolute inset-0 opacity-[.07]" style="background-image:radial-gradient(#fff 1px,transparent 1.4px);background-size:22px 22px" aria-hidden="true"></div>
+  <div class="relative max-w-5xl mx-auto px-5 sm:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+    <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-white/70">
+      <span class="font-semibold text-white">Elemento Web</span>
+      <span>Referencia EW-IBS-2026-01 · Válida hasta el 11 dic 2026</span>
+    </div>
+    <p class="mt-12 chip" style="background:rgba(214,170,120,.18);color:#e9c9a3">Propuesta para Inbound Services DMC</p>
+    <h1 class="mt-5 text-[2.3rem] sm:text-[3.4rem] leading-[1.04] font-semibold max-w-3xl">Una web que vende sus tours a los pasajeros de crucero, con un agente de IA que atiende y reserva a toda hora.</h1>
+    <p class="mt-6 text-lg text-white/80 max-w-2xl">Para el Sr. Henry Josephs, CEO. Sus 10 excursiones desde las terminales de Colón y Amador, en inglés y español, con la reserva y el pago en el Rezdy que ya usan.</p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href="#variantes" class="px-5 py-3 rounded-full font-semibold" style="background:#d6aa78;color:#2a1a0e">Ver las 3 variantes</a>
+      <a href="#inversion" class="px-5 py-3 rounded-full font-semibold border border-white/30 text-white">Ir a la inversión</a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-5 sm:px-8">
+
+  <!-- Lo que entendimos -->
+  <section class="py-14 sm:py-16 reveal">
+    <h2 class="text-2xl sm:text-3xl font-semibold">Lo que entendimos</h2>
+    <div class="mt-7 grid gap-5 sm:grid-cols-3">
+      <div class="tarjeta p-6">
+        <p class="text-sm font-semibold" style="color:var(--tierra)">Quién compra</p>
+        <p class="mt-2">El turista de crucero que llega a Colón o a Amador y tiene unas horas en tierra. Habla inglés, reserva desde el celular y su mayor miedo es no volver a tiempo al barco.</p>
+      </div>
+      <div class="tarjeta p-6">
+        <p class="text-sm font-semibold" style="color:var(--tierra)">Qué vende</p>
+        <p class="mt-2">Cinco experiencias, cada una desde las dos terminales: Monkey Island, Aerial Tram, la experiencia Emberá, Canal Heritage y el crucero por el río Chagres. Hoy, desde US$ 199.99.</p>
+      </div>
+      <div class="tarjeta p-6">
+        <p class="text-sm font-semibold" style="color:var(--tierra)">Qué falta</p>
+        <p class="mt-2">Una web propia que dé confianza y venda, y alguien que conteste al instante, de día y de noche, cuando el pasajero pregunta desde el barco qué tour le conviene.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sus tours -->
+  <section class="pb-14 sm:pb-16 reveal">
+    <h2 class="text-2xl sm:text-3xl font-semibold">Sus tours, como están hoy en Rezdy</h2>
+    <p class="mt-3 text-[#5b524b] max-w-3xl">La web los muestra con un selector de terminal: el pasajero elige dónde atraca su barco y ve solo lo que le sirve, con la duración correcta.</p>
+    <div class="mt-7 tarjeta overflow-x-auto">
+      <table class="tabla w-full text-left text-[15px] min-w-[560px]">
+        <thead class="text-sm text-[#7a6d62]"><tr><th>Excursión</th><th>Desde Colón</th><th>Desde Amador</th><th class="num">Precio</th></tr></thead>
+        <tbody>
+          <tr><td><b>Adventure to Monkey Island</b><br><span class="text-sm text-[#6b6058]">Bahías, islas y canales del lago Gatún entre selva.</span></td><td>6 h</td><td>5 h</td><td class="num">desde US$ 199.99</td></tr>
+          <tr><td><b>Aerial Tram Exploration</b><br><span class="text-sm text-[#6b6058]">Góndola abierta del suelo del bosque hasta el dosel.</span></td><td>6 h</td><td>5 h</td><td class="num">desde US$ 199.99</td></tr>
+          <tr><td><b>An Indigenous Experience</b><br><span class="text-sm text-[#6b6058]">Visita a la comunidad Emberá, con su ceremonia de bienvenida.</span></td><td>6 h</td><td>5 h</td><td class="num">desde US$ 199.99</td></tr>
+          <tr><td><b>A Canal Heritage</b><br><span class="text-sm text-[#6b6058]">Casco Viejo, sus plazas y la historia del Canal.</span></td><td>6 h</td><td>5 h</td><td class="num">desde US$ 199.99</td></tr>
+          <tr><td><b>A Chagres River Cruise</b><br><span class="text-sm text-[#6b6058]">El río Chagres desde Gamboa: flora, fauna y aves.</span></td><td>6 h</td><td>5 h</td><td class="num">desde US$ 199.99</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-sm text-[#7a6d62]">Datos tomados de sus catálogos públicos de Rezdy el 26 de noviembre de 2026. La web se alimenta de Rezdy, así que un cambio de precio allá se ve en la web.</p>
+  </section>
+
+  <!-- Variantes -->
+  <section id="variantes" class="pb-14 sm:pb-16">
+    <div class="reveal">
+      <h2 class="text-2xl sm:text-3xl font-semibold">Tres direcciones para la web</h2>
+      <p class="mt-3 text-[#5b524b] max-w-3xl">Son maquetas conceptuales hechas con IA a partir de su logo, para elegir un camino. No son la web final: las fotos y los textos se ajustan con su material, y nada de lo que aparece en ellas (reseñas, horarios de ejemplo) se publica sin que exista de verdad.</p>
+    </div>
+
+    <article class="mt-10 reveal">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 class="text-xl sm:text-2xl font-semibold">A · Selva y Canal</h3>
+        <span class="chip" style="background:#e3efe8;color:#1f3a2e">Oscura, cinematográfica</span>
+      </div>
+      <p class="mt-2 text-[#5b524b] max-w-3xl">Abre con el barco en las esclusas y la promesa que más pesa para el pasajero: volver a bordo a tiempo. El agente de IA queda abierto en la esquina, listo para recomendar según la hora de atraque.</p>
+      <a class="block mt-5 marco" href="img/variante-a-1600.webp" target="_blank" rel="noopener">
+        <img src="img/variante-a-1600.webp" srcset="img/variante-a-800.webp 800w, img/variante-a-1600.webp 1600w" sizes="(min-width:1024px) 960px, 100vw" width="1600" height="893" loading="lazy" alt="Variante A: portada oscura con un crucero en las esclusas del Canal, tarjetas de tours y el chat del agente de IA abierto">
+      </a>
+    </article>
+
+    <article class="mt-14 reveal">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 class="text-xl sm:text-2xl font-semibold">B · Casco Viejo editorial</h3>
+        <span class="chip" style="background:#f4e4d4;color:#6a3d1f">Clara, de revista</span>
+      </div>
+      <p class="mt-2 text-[#5b524b] max-w-3xl">Tonos arena y terracota, como su logo. Un buscador en la portada (terminal, fecha y personas) lleva directo a la disponibilidad, y los cinco tours se ven de un vistazo.</p>
+      <a class="block mt-5 marco" href="img/variante-b-1600.webp" target="_blank" rel="noopener">
+        <img src="img/variante-b-1600.webp" srcset="img/variante-b-800.webp 800w, img/variante-b-1600.webp 1600w" sizes="(min-width:1024px) 960px, 100vw" width="1600" height="845" loading="lazy" alt="Variante B: portada clara con balcones del Casco Viejo, buscador por terminal, fecha y personas, y los cinco tours en tarjetas">
+      </a>
+    </article>
+
+    <article class="mt-14 reveal">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 class="text-xl sm:text-2xl font-semibold">C · Primero el agente de IA</h3>
+        <span class="chip" style="background:#dcefee;color:#0f5458">Conversacional, celular primero</span>
+      </div>
+      <p class="mt-2 text-[#5b524b] max-w-3xl">La portada es una conversación: el pasajero cuenta dónde atraca y a qué hora sale su barco, y el agente le propone el tour y le pasa el enlace de pago. Es la que más se apoya en la IA.</p>
+      <a class="block mt-5 marco" href="img/variante-c-1600.webp" target="_blank" rel="noopener">
+        <img src="img/variante-c-1600.webp" srcset="img/variante-c-800.webp 800w, img/variante-c-1600.webp 1600w" sizes="(min-width:1024px) 960px, 100vw" width="1600" height="893" loading="lazy" alt="Variante C: computadora con la portada del río Chagres y una caja para preguntar al agente, y un celular con la conversación de reserva">
+      </a>
+    </article>
+  </section>
+
+  <!-- Agente -->
+  <section class="pb-14 sm:pb-16 reveal">
+    <h2 class="text-2xl sm:text-3xl font-semibold">El agente de IA, qué hace y qué no</h2>
+    <div class="mt-7 grid gap-5 sm:grid-cols-2">
+      <div class="tarjeta p-6">
+        <h3 class="text-lg font-semibold">Lo que hace</h3>
+        <ul class="mt-3 space-y-2 text-[15px]">
+          <li>✔ Responde en la web y en WhatsApp, las 24 horas, en inglés, español y otros idiomas.</li>
+          <li>✔ Pregunta en qué terminal atraca el barco y a qué hora debe volver, y recomienda el tour que cabe.</li>
+          <li>✔ Consulta disponibilidad y precio en Rezdy y envía el enlace de reserva y pago de Rezdy.</li>
+          <li>✔ Contesta con su información aprobada: punto de encuentro, qué llevar, cancelaciones.</li>
+          <li>✔ Pasa la conversación a su equipo, con todo el contexto, cuando hace falta una persona.</li>
+        </ul>
+      </div>
+      <div class="tarjeta p-6">
+        <h3 class="text-lg font-semibold">Lo que no hace</h3>
+        <ul class="mt-3 space-y-2 text-[15px]">
+          <li>✕ No inventa: si no sabe algo, lo dice y avisa a su equipo.</li>
+          <li>✕ No cobra por fuera de Rezdy ni guarda datos de tarjeta: el pago sigue en su cuenta de Rezdy.</li>
+          <li>✕ No promete horarios del barco: se basa en la hora que le da el pasajero.</li>
+          <li>✕ No cambia precios: los toma de Rezdy, donde ustedes los manejan.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-4 text-sm text-[#7a6d62]">Corre sobre WazaCRM, la plataforma de Elemento Web, Tech Provider verificado por Meta para WhatsApp. Todas las conversaciones quedan en una sola bandeja para su equipo.</p>
+  </section>
+
+  <!-- Inversión -->
+  <section id="inversion" class="pb-14 sm:pb-16 reveal">
+    <h2 class="text-2xl sm:text-3xl font-semibold">Inversión</h2>
+
+    <h3 class="mt-8 text-lg font-semibold">Pago único</h3>
+    <div class="mt-3 tarjeta overflow-x-auto">
+      <table class="tabla w-full text-left text-[15px]">
+        <tbody>
+          <tr><td><b>Web de tours en inglés y español</b><br><span class="text-sm text-[#6b6058]">Diseño en la variante que elijan, portada, página de cada tour con selector de terminal, preguntas frecuentes, contacto, botón de reserva a Rezdy, SEO de base, Google Analytics y Search Console.</span></td><td class="num">US$ 800</td></tr>
+          <tr><td><b>Integración del agente con Rezdy</b><br><span class="text-sm text-[#6b6058]">Conexión para leer disponibilidad y precios, y entregar el enlace de reserva correcto. Configuración del agente con su información y pruebas.</span></td><td class="num">US$ 700</td></tr>
+          <tr><td><b>Textos en inglés y español</b><br><span class="text-sm text-[#6b6058]">Redacción con IA y revisión humana de todas las páginas, a partir de lo que ya tienen en Rezdy.</span></td><td class="num">US$ 200</td></tr>
+          <tr class="font-semibold"><td>Subtotal</td><td class="num">US$ 1,700</td></tr>
+          <tr><td>ITBMS (7 %)</td><td class="num">US$ 119</td></tr>
+          <tr class="font-semibold text-[17px]"><td>Total con ITBMS</td><td class="num">US$ 1,819</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="mt-10 text-lg font-semibold">Mensual y anual</h3>
+    <div class="mt-3 tarjeta overflow-x-auto">
+      <table class="tabla w-full text-left text-[15px]">
+        <tbody>
+          <tr><td><b>Agente de IA en web y WhatsApp (WazaCRM)</b><br><span class="text-sm text-[#6b6058]">Licencia, bandeja para su equipo y ajustes del agente. El consumo de la API de Meta y del motor de IA se paga por uso desde sus cuentas, sin margen nuestro.</span></td><td class="num">US$ 349 / mes</td></tr>
+          <tr><td><b>Hosting Cloud</b><br><span class="text-sm text-[#6b6058]">Alojamiento rápido con certificado SSL y respaldos. Su dominio inboundservicesdmc.com sigue a su nombre.</span></td><td class="num">US$ 350 / año</td></tr>
+          <tr><td><b>Mantenimiento web</b> <span class="chip ml-1" style="background:#f4e4d4;color:#6a3d1f">Recomendado</span><br><span class="text-sm text-[#6b6058]">Actualizaciones, cambios de contenido, monitoreo y un informe mensual de visitas y reservas.</span></td><td class="num">US$ 99 / mes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-sm text-[#7a6d62]">Precios en USD, más ITBMS. Los planes mensuales se cobran por mes adelantado.</p>
+  </section>
+
+  <!-- Recomendados -->
+  <section class="pb-14 sm:pb-16 reveal">
+    <h2 class="text-2xl sm:text-3xl font-semibold">Servicios que les recomendamos</h2>
+    <p class="mt-3 text-[#5b524b] max-w-3xl">Opcionales. No están en el total de arriba; se pueden sumar ahora o después del lanzamiento.</p>
+    <div class="mt-7 grid gap-5 sm:grid-cols-2">
+      <div class="tarjeta p-6">
+        <div class="flex items-baseline justify-between gap-3"><h3 class="text-lg font-semibold">Aparecer en ChatGPT y la IA (GEO)</h3><span class="num font-semibold">US$ 490</span></div>
+        <p class="mt-2 text-[15px] text-[#5b524b]">Muchos pasajeros preguntan a ChatGPT «qué hacer en Colón con mi crucero». Auditamos cómo responde la IA hoy y qué falta para que los recomiende a ustedes. Pago único.</p>
+      </div>
+      <div class="tarjeta p-6">
+        <div class="flex items-baseline justify-between gap-3"><h3 class="text-lg font-semibold">Videos publicitarios con IA</h3><span class="num font-semibold">US$ 500</span></div>
+        <p class="mt-2 text-[15px] text-[#5b524b]">Un paquete de videos cortos de sus tours para Instagram, Facebook y anuncios, hechos con IA a partir de sus fotos.</p>
+      </div>
+      <div class="tarjeta p-6">
+        <div class="flex items-baseline justify-between gap-3"><h3 class="text-lg font-semibold">Plan mensual de anuncios con IA</h3><span class="num font-semibold">desde US$ 650 / mes</span></div>
+        <p class="mt-2 text-[15px] text-[#5b524b]">Anuncios en Meta y Google dirigidos a quienes ya compraron un crucero con escala en Panamá, con piezas nuevas cada mes. Mínimo 3 meses; la pauta se paga aparte.</p>
+      </div>
+      <div class="tarjeta p-6">
+        <div class="flex items-baseline justify-between gap-3"><h3 class="text-lg font-semibold">Vender también en Viator y GetYourGuide</h3><span class="num font-semibold">sin costo nuestro</span></div>
+        <p class="mt-2 text-[15px] text-[#5b524b]">Rezdy puede publicar sus tours en esos portales, que es donde muchos cruceristas buscan. Les orientamos para activarlo; las comisiones son de cada portal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cronograma -->
+  <section class="pb-14 sm:pb-16 reveal">
+    <h2 class="text-2xl sm:text-3xl font-semibold">Tres semanas</h2>
+    <ol class="mt-7 grid gap-4 sm:grid-cols-3">
+      <li class="tarjeta p-6"><p class="text-sm font-semibold" style="color:var(--tierra)">Semana 1</p><p class="mt-2">Eligen la variante. Recibimos fotos, políticas y el acceso de Rezdy. Presentamos la portada en celular y computadora.</p></li>
+      <li class="tarjeta p-6"><p class="text-sm font-semibold" style="color:var(--tierra)">Semana 2</p><p class="mt-2">Montamos las páginas en los dos idiomas, conectamos Rezdy y configuramos el agente con su información.</p></li>
+      <li class="tarjeta p-6"><p class="text-sm font-semibold" style="color:var(--tierra)">Semana 3</p><p class="mt-2">Ustedes prueban la web y conversan con el agente. Ajustamos y publicamos en inboundservicesdmc.com.</p></li>
+    </ol>
+  </section>
+
+  <!-- Lo que necesitamos -->
+  <section class="pb-14 sm:pb-16 reveal">
+    <h2 class="text-2xl sm:text-3xl font-semibold">Lo que necesitamos de ustedes</h2>
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 text-[15px]">
+      <li class="tarjeta p-5">Fotos reales de los tours (las de Rezdy sirven para empezar).</li>
+      <li class="tarjeta p-5">Políticas de cancelación, punto de encuentro y qué incluye cada tour.</li>
+      <li class="tarjeta p-5">Un usuario de Rezdy con acceso a la API, para conectar la disponibilidad.</li>
+      <li class="tarjeta p-5">El número de WhatsApp que atenderá el agente y acceso al dominio.</li>
+    </ul>
+  </section>
+
+  <!-- Condiciones -->
+  <section class="pb-14 sm:pb-16 reveal">
+    <div class="tarjeta p-6 sm:p-8" style="background:var(--arena)">
+      <h2 class="text-xl font-semibold">Condiciones comerciales</h2>
+      <ul class="mt-4 space-y-2 text-[15px]">
+        <li>◆ <b>Pago:</b> 50 % para iniciar (US$ 909.50), 30 % al aprobar el diseño (US$ 545.70) y 20 % al publicar (US$ 363.80). Transferencia, tarjeta o Yappy.</li>
+        <li>◆ <b>Plazo:</b> 3 semanas desde el anticipo, si el material y el acceso a Rezdy llegan en la primera semana.</li>
+        <li>◆ <b>Propiedad:</b> la web, el dominio y los textos son de Inbound Services DMC.</li>
+        <li>◆ <b>Garantía:</b> 30 días después del lanzamiento para corregir sin costo cualquier falla del trabajo entregado.</li>
+        <li>◆ <b>Validez:</b> hasta el 11 de diciembre de 2026.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="pb-20 reveal">
+    <div class="rounded-[24px] p-8 sm:p-12 text-white text-center" style="background:linear-gradient(150deg,#1f3a2e,#2a2118)">
+      <h2 class="text-2xl sm:text-3xl font-semibold">¿Cuál de las tres variantes le gusta más?</h2>
+      <p class="mt-3 text-white/80 max-w-xl mx-auto">Respóndanos por WhatsApp o por correo. Con el anticipo arrancamos esa misma semana y en tres semanas sus tours se venden solos en su propia web.</p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a class="px-6 py-3 rounded-full font-semibold" style="background:#d6aa78;color:#2a1a0e" href="https://wa.me/50761903007?text=Hola%2C%20vimos%20la%20propuesta%20EW-IBS-2026-01%20de%20la%20web%20de%20Inbound%20Services%20DMC%20y%20queremos%20avanzar.">Escribir por WhatsApp</a>
+        <a class="px-6 py-3 rounded-full font-semibold border border-white/30" href="mailto:info@elementoweb.com?subject=Propuesta%20EW-IBS-2026-01%3A%20web%20de%20Inbound%20Services%20DMC">info@elementoweb.com</a>
+      </div>
+    </div>
+    <p class="mt-6 text-center text-xs text-[#7a6d62]">Documento confidencial · Propuesta para Inbound Services DMC · EW-IBS-2026-01 · Elemento Web, Ciudad de Panamá</p>
+  </section>
+</main>
+
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

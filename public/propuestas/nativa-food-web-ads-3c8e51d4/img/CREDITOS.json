@@ -1,10 +1,29 @@
 {
   "nota": "Maquetas generadas con IA para la propuesta EW-NTV-2026-01. Usan como referencia el logo y fotos de producto publicados en el Instagram de Nativa Food Panamá (propiedad del cliente); no son la web final.",
   "imagenes": [
-    { "archivo": "web-800.webp / web-1600.webp", "modelo": "fal.ai google/nano-banana-2.1/edit", "request_id": "01a23801-a953-7602-b71f-1a2732fab0f0", "fecha": "2026-12-02" },
-    { "archivo": "blog-800.webp / blog-1600.webp", "modelo": "fal.ai google/nano-banana-2.1/edit", "request_id": "01a23801-a94d-7c93-b56e-0472e58b8943", "fecha": "2026-12-02" },
-    { "archivo": "ads-800.webp / ads-1600.webp", "modelo": "fal.ai google/nano-banana-2.1/edit", "request_id": "01a23801-a944-7660-bc65-2665bf156065", "fecha": "2026-12-02" },
-    { "archivo": "landing-800.webp / landing-1600.webp", "modelo": "fal.ai google/nano-banana-2.1/edit", "request_id": "01a23801-a950-7de2-b53f-ee1a75fc9b1d", "fecha": "2026-12-02" },
-    { "archivo": "logo-nativa.webp", "origen": "foto de perfil de instagram.com/nativafoodpanama, propiedad del cliente" }
+    {
+      "archivo": "web-800.webp / web-1600.webp",
+      "modelo": "fal.ai google/nano-banana-2.1/edit",
+      "request_id": "01a23801-a953-7602-b71f-1a2732fab0f0",
+      "fecha": "2026-12-02"
+    },
+    {
+      "archivo": "blog-800.webp / blog-1600.webp",
+      "modelo": "fal.ai google/nano-banana-2.1/edit",
+      "request_id": "01a23801-a94d-7c93-b56e-0472e58b8943",
+      "fecha": "2026-12-02"
+    },
+    {
+      "archivo": "ads-800.webp / ads-1600.webp",
+      "modelo": "fal.ai google/nano-banana-2.1/edit",
+      "request_id": "01a23801-a944-7660-bc65-2665bf156065",
+      "fecha": "2026-12-02"
+    },
+    {
+      "archivo": "landing-800.webp / landing-1600.webp",
+      "modelo": "fal.ai google/nano-banana-2.1/edit",
+      "request_id": "01a23801-a950-7de2-b53f-ee1a75fc9b1d",
+      "fecha": "2026-12-02"
+    }
   ]
 }

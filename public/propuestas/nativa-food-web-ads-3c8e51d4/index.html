@@ -1,431 +1,436 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Propuesta web, blog y Google Ads · Nativa food's — elementoweb.com</title>
-<meta name="description" content="Propuesta EW-NTV-2026-01 de Elemento Web para Nativa Food Panamá: web, blog, Google Ads y landing page, cada uno por separado.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --crema:#FBF6EA; --crema-2:#F4ECD8; --papel:#FFFDF8;
-  --verde:#2F5D3A; --verde-osc:#1F3F27; --verde-claro:#E4EEDF;
-  --mostaza:#E3B23C; --mostaza-claro:#FBEFC9;
-  --terracota:#D2693C; --terracota-claro:#F8E1D4;
-  --cafe:#6B3F22; --tinta:#2B2A25; --gris:#6E6A5E; --linea:#E6DCC4;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--crema);color:var(--tinta);font-family:Nunito,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--verde)}
-h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;color:var(--verde-osc)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.eyebrow{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--terracota)}
-.chip{display:inline-block;background:var(--mostaza-claro);color:var(--cafe);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
-section{padding:64px 0}
-.sec-title{font-size:clamp(30px,4.4vw,44px);margin:8px 0 14px}
-.lead{font-size:19px;color:var(--gris);max-width:720px}
-
-/* header */
-.top{background:var(--papel);border-bottom:1px solid var(--linea)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
-.top .marca{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--verde-osc);text-decoration:none}
-.top .marca img{width:52px;height:52px;border-radius:50%}
-.top .ew{font-size:14px;color:var(--gris);text-align:right}
-.top .ew b{color:var(--tinta)}
-
-/* hero */
-.hero{position:relative;overflow:hidden;background:var(--crema);padding:56px 0 40px}
-.hero:before{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:var(--mostaza);opacity:.9}
-.hero:after{content:"";position:absolute;left:-160px;bottom:-220px;width:420px;height:420px;border-radius:50%;background:var(--verde);opacity:.95}
-.hero .wrap{position:relative;z-index:1}
-.hero h1{font-size:clamp(38px,6vw,64px);max-width:800px;margin:14px 0 16px}
-.hero h1 em{font-style:normal;color:var(--terracota)}
-.ficha{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px;max-width:820px}
-.ficha div{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:12px 14px}
-.ficha small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris);font-weight:700}
-.ficha b{font-size:16px}
-
-/* toc */
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.toc a{background:var(--verde);color:#fff;text-decoration:none;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
-.toc a.alt{background:var(--papel);color:var(--verde);border:1.5px solid var(--verde)}
-
-/* lo que vimos */
-.vimos{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
-.lista{list-style:none;padding:0;margin:18px 0 0}
-.lista li{position:relative;padding:10px 0 10px 34px;border-bottom:1px dashed var(--linea)}
-.lista li:before{content:"";position:absolute;left:4px;top:17px;width:14px;height:14px;border-radius:50% 0 50% 0;background:var(--mostaza);transform:rotate(-20deg)}
-.lista li.mal:before{background:var(--terracota)}
-.nota{background:var(--verde);color:#fff;border-radius:22px;padding:26px}
-.nota h3{color:#fff;font-size:26px;margin-bottom:8px}
-.nota p{margin:0 0 10px;color:#E8F0E4}
-.nota .big{font-family:"Baloo 2";font-size:52px;line-height:1;color:var(--mostaza)}
-
-/* servicio */
-.serv{background:var(--papel);border:1px solid var(--linea);border-radius:28px;overflow:hidden;margin-top:34px}
-.serv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:30px 30px 8px;flex-wrap:wrap}
-.serv-head .num{font-family:"Baloo 2";font-weight:800;font-size:15px;color:#fff;background:var(--terracota);border-radius:999px;padding:3px 14px;display:inline-block;margin-bottom:8px}
-.serv-head h2{font-size:clamp(28px,3.6vw,38px)}
-.precio{text-align:right;min-width:200px}
-.precio .m{font-family:"Baloo 2";font-weight:800;font-size:40px;color:var(--verde);line-height:1}
-.precio .m small{font-size:18px;color:var(--gris)}
-.precio .s{font-size:14px;color:var(--gris)}
-.serv-body{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:16px 30px 30px}
-.serv-body figure{margin:0}
-.serv-body figure img{border-radius:18px;border:1px solid var(--linea)}
-.serv-body figcaption{font-size:13px;color:var(--gris);margin-top:6px}
-.inc{list-style:none;padding:0;margin:0}
-.inc li{padding:7px 0 7px 30px;position:relative}
-.inc li:before{content:"✓";position:absolute;left:0;top:6px;width:22px;height:22px;border-radius:50%;background:var(--verde-claro);color:var(--verde);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
-.pie{background:var(--crema-2);padding:16px 30px;font-size:15px;color:var(--cafe);display:flex;flex-wrap:wrap;gap:8px 24px}
-.pie b{color:var(--tinta)}
-.serv.v .num{background:var(--verde)}
-.serv.m .num{background:var(--mostaza);color:var(--cafe)}
-
-/* tabla */
-.tabla{width:100%;border-collapse:separate;border-spacing:0;background:var(--papel);border:1px solid var(--linea);border-radius:20px;overflow:hidden;margin-top:24px}
-.tabla th,.tabla td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--linea);vertical-align:top}
-.tabla th{background:var(--verde);color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
-.tabla td.n{text-align:right;white-space:nowrap;font-weight:700}
-.tabla tr:last-child td{border-bottom:0}
-.tabla small{color:var(--gris)}
-
-/* rutas */
-.rutas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
-.ruta{background:var(--papel);border:1px solid var(--linea);border-radius:20px;padding:22px}
-.ruta.rec{background:var(--verde);color:#fff;border-color:var(--verde)}
-.ruta.rec h3,.ruta.rec .t{color:#fff}
-.ruta h3{font-size:24px;margin:6px 0 6px}
-.ruta .t{font-family:"Baloo 2";font-weight:800;font-size:22px;color:var(--verde);margin-top:10px}
-.ruta.rec .chip{background:var(--mostaza);color:var(--cafe)}
-
-/* condiciones */
-.cond{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin-top:18px;padding:0;list-style:none}
-.cond li{padding-left:22px;position:relative}
-.cond li:before{content:"";position:absolute;left:0;top:10px;width:10px;height:10px;border-radius:50%;background:var(--terracota)}
-
-/* cta */
-.cta{background:var(--verde-osc);color:#fff;border-radius:30px;padding:44px 34px;text-align:center;position:relative;overflow:hidden}
-.cta:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--mostaza);opacity:.85}
-.cta h2{color:#fff;font-size:clamp(30px,4vw,42px);position:relative}
-.cta p{color:#DDE8D8;max-width:640px;margin:12px auto 24px;position:relative}
-.btn{display:inline-block;background:var(--mostaza);color:var(--cafe);font-weight:800;text-decoration:none;border-radius:999px;padding:14px 26px;margin:4px;position:relative}
-.btn.o{background:transparent;color:#fff;border:2px solid #fff}
-.fuentes{font-size:13px;color:var(--gris);margin-top:28px}
-footer{border-top:1px solid var(--linea);padding:24px 0 90px;font-size:14px;color:var(--gris)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.wa{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:9}
-.wa svg{width:30px;height:30px;fill:#fff}
-
-@media (max-width:820px){
-  .vimos,.serv-body,.rutas,.cond{grid-template-columns:1fr}
-  .ficha{grid-template-columns:1fr 1fr}
-  .precio{text-align:left}
-  .serv-head,.serv-body{padding-left:20px;padding-right:20px}
-  .pie{padding-left:20px;padding-right:20px}
-  .tabla thead{display:none}
-  .tabla,.tabla tbody,.tabla tr,.tabla td{display:block;width:100%}
-  .tabla tr{border-bottom:1px solid var(--linea)}
-  .tabla td{border:0;padding:6px 16px}
-  .tabla td.n{text-align:left}
-  .tabla td[data-l]:before{content:attr(data-l) ": ";font-weight:600;color:var(--gris)}
-  section{padding:48px 0}
-  .top .ew{display:none}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta web, SEO y Google Ads · Nativa Food Panamá — elementoweb.com</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --brand: #3b82f6; --brand-deep: #1e3a8a; --violet: #7c3aed; --ink: #0f172a; }
+        * { -webkit-font-smoothing: antialiased; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background: #eef2fb;
+            background-image:
+                radial-gradient(60rem 60rem at 110% -10%, rgba(124,58,237,0.10), transparent 60%),
+                radial-gradient(50rem 50rem at -15% 10%, rgba(59,130,246,0.12), transparent 55%),
+                radial-gradient(45rem 45rem at 50% 120%, rgba(37,99,235,0.08), transparent 60%);
+            background-attachment: fixed;
+        }
+        h1, h2, h3, h4, .display { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; letter-spacing: -0.02em; }
+        .gradient-text {
+            background: linear-gradient(100deg, #60a5fa, #3b82f6 45%, #7c3aed);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .glass {
+            background: rgba(255,255,255,0.72);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 20px 40px -24px rgba(30,58,138,0.28);
+        }
+        .item-card { position: relative; transition: transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s ease; overflow: hidden; }
+        .item-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(30,58,138,0.35); }
+        .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); }
+        .reveal.in { opacity: 1; transform: none; }
+        @keyframes float1 { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(20px,-16px) scale(1.08);} }
+        @keyframes float2 { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(-24px,14px) scale(1.12);} }
+        .orb1 { animation: float1 11s ease-in-out infinite; }
+        .orb2 { animation: float2 14s ease-in-out infinite; }
+        @keyframes shine { to { background-position: 200% center; } }
+        .shine {
+            background: linear-gradient(90deg,#93c5fd,#e0e7ff,#93c5fd,#c4b5fd);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        .wa-float { box-shadow: 0 14px 30px -8px rgba(22,163,74,0.6); transition: transform .25s ease, box-shadow .25s ease; }
+        .wa-float:hover { transform: translateY(-3px) scale(1.04); }
+        @keyframes waPulse { 0%{ box-shadow:0 0 0 0 rgba(34,197,94,.5);} 70%{ box-shadow:0 0 0 16px rgba(34,197,94,0);} 100%{ box-shadow:0 0 0 0 rgba(34,197,94,0);} }
+        .wa-pulse { animation: waPulse 2.4s infinite; }
+        .btn-primary {
+            background: linear-gradient(135deg,#3b82f6,#7c3aed);
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+            box-shadow: 0 14px 28px -10px rgba(59,130,246,0.7);
+        }
+        .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 20px 34px -10px rgba(124,58,237,0.6); }
+        .section-tag { background: linear-gradient(135deg,#0b1220,#1e3a8a); }
+        .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        .tbl th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #64748b; background: #f8fafc; padding: 10px 14px; border-bottom: 1px solid #e2e8f0; }
+        .tbl td { padding: 11px 14px; border-top: 1px solid #f1f5f9; vertical-align: top; color: #475569; line-height: 1.5; }
+        .tbl td b { color: #0f172a; font-weight: 600; }
+        .tbl td small { display: block; color: #64748b; font-size: 12.5px; margin-top: 2px; }
+        .act { display:inline-block; font-size:11.5px; font-weight:700; border-radius:999px; padding:3px 9px; white-space:nowrap; }
+        .act.out { background:#fee2e2; color:#991b1b; }
+        .act.on { background:#dcfce7; color:#166534; }
+        .act.rev { background:#eff6ff; color:#1e3a8a; }
+        /* ---------- hero ---------- */
+        .hero-eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:#bfdbfe; }
+        .hero-eyebrow::before { content:""; width:22px; height:1px; background:#93c5fd; }
+        .doc-meta > div { background:rgba(11,18,32,.45); padding:12px 14px; }
+        .doc-meta dt { font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#93c5fd; margin-bottom:3px; }
+        .doc-meta dd { font-size:13px; font-weight:600; color:#fff; line-height:1.3; }
+        .toc a { display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:#e0e7ff; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:7px 13px; transition:background .2s, border-color .2s; }
+        .toc a:hover { background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.3); }
+        .toc a:focus-visible { outline:2px solid #93c5fd; outline-offset:2px; }
+        .toc i { width:7px; height:7px; border-radius:2px; display:block; }
+        /* tarjeta de medición (ilustración) */
+        .gauge-card { background:#fff; color:#0f172a; border-radius:18px; overflow:hidden; box-shadow:0 34px 70px -24px rgba(2,6,23,.85), 0 0 0 1px rgba(255,255,255,.14); }
+        .gauge-top { padding:14px 16px 6px; display:flex; justify-content:space-between; align-items:center; }
+        .gauge-top span { font-size:11px; font-weight:600; color:#64748b; letter-spacing:.04em; }
+        .gauge-top em { font-style:normal; font-family:'Geist Mono', monospace; font-size:10.5px; font-weight:600; color:#1e3a8a; background:#eff6ff; border-radius:999px; padding:3px 8px; }
+        .rings { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:6px 16px 4px; }
+        .ring { text-align:center; }
+        .ring svg { width:100%; max-width:120px; height:auto; display:block; margin:0 auto; }
+        .ring p { font-size:11.5px; font-weight:600; color:#64748b; margin-top:2px; }
+        .ring b { display:block; font-family:'Bricolage Grotesque', Inter, sans-serif; font-size:13.5px; color:#0f172a; }
+        .gauge-rows { padding:8px 16px 16px; display:grid; gap:7px; }
+        .gauge-rows div { display:flex; justify-content:space-between; font-size:12.5px; color:#475569; border-top:1px solid #f1f5f9; padding-top:7px; }
+        .gauge-rows b { font-family:'Geist Mono', monospace; font-size:12px; color:#0f172a; }
+        .gauge-rows .bad { color:#b91c1c; }
+        .gauge-rows .good { color:#15803d; }
+        .gauge-toast { position:absolute; right:-12px; top:-18px; display:flex; gap:10px; align-items:flex-start; background:rgba(255,255,255,.97); color:#0f172a; border-radius:14px; padding:10px 13px; box-shadow:0 20px 40px -16px rgba(2,6,23,.75); font-size:12px; line-height:1.35; max-width:240px; }
+        .gauge-toast .dot { width:9px; height:9px; border-radius:50%; background:#22c55e; margin-top:4px; flex:none; box-shadow:0 0 0 4px rgba(34,197,94,.18); }
+        @media (max-width: 640px) { .gauge-toast { position:static; margin-top:10px; max-width:none; } }
+        /* bloques propios */
+        .obj { display:grid; gap:12px; }
+        @media (min-width: 768px) { .obj { grid-template-columns: repeat(4, 1fr); } }
+        .obj div { background:rgba(255,255,255,.75); border:1px solid #eef2f7; border-radius:18px; padding:16px 18px; }
+        .obj em { font-style:normal; font-family:'Geist Mono', monospace; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#64748b; display:block; margin-bottom:6px; }
+        .obj b { display:block; font-family:'Bricolage Grotesque', Inter, sans-serif; font-size:30px; line-height:1; color:#0f172a; margin-bottom:6px; }
+        .obj b small { font-size:14px; font-weight:600; color:#64748b; }
+        .obj b.red { color:#b91c1c; }
+        .obj b.amber { color:#b45309; }
+        .obj p { font-size:13px; color:#475569; line-height:1.5; }
+        .hallazgos { display:grid; gap:12px; }
+        @media (min-width: 640px) { .hallazgos { grid-template-columns: repeat(2, 1fr); } }
+        .hallazgos div { background:rgba(255,255,255,.8); border:1px solid #eef2f7; border-radius:16px; padding:16px 18px; font-size:13.5px; color:#475569; line-height:1.55; }
+        .hallazgos b { display:block; color:#0f172a; font-size:16px; margin-bottom:4px; font-family:'Bricolage Grotesque', Inter, sans-serif; }
+        .hallazgos em { font-style:normal; font-family:'Geist Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; display:inline-block; border-radius:999px; padding:3px 8px; margin-bottom:8px; }
+        .sev-alta { color:#991b1b; background:#fee2e2; }
+        .sev-media { color:#92400e; background:#fef3c7; }
+        .sev-seg { color:#5b21b6; background:#f5f3ff; }
+        .pasos { display:grid; gap:10px; counter-reset: paso; }
+        @media (min-width: 640px) { .pasos { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 900px) { .pasos { grid-template-columns: repeat(3, 1fr); } }
+        .pasos div { position:relative; background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:16px 16px 15px; font-size:13px; color:#475569; line-height:1.5; }
+        .pasos div::before { counter-increment: paso; content: counter(paso); display:grid; place-items:center; width:28px; height:28px; border-radius:9px; color:#fff; font-weight:800; font-size:13px; margin-bottom:10px; background:linear-gradient(135deg,#60a5fa,#3b82f6 55%,#7c3aed); }
+        .pasos b { display:block; color:#0f172a; font-size:14.5px; margin-bottom:3px; font-family:'Bricolage Grotesque', Inter, sans-serif; }
+        .chips { display:flex; flex-wrap:wrap; gap:6px; }
+        .chips span { font-size:12px; font-weight:500; color:#1e3a8a; background:#eff6ff; border:1px solid #dbeafe; border-radius:999px; padding:5px 10px; }
+        .diag { overflow-x:auto; }
+        @media (max-width: 640px) { .diag svg { min-width:520px; } }
+        .nota { background:linear-gradient(135deg,#eff6ff,#f5f3ff); border:1px solid #e0e7ff; border-radius:16px; padding:14px 18px; font-size:13.5px; color:#334155; line-height:1.6; }
+        @media (max-width: 640px) {
+            .tbl-stack thead { display:none; }
+            .tbl-stack, .tbl-stack tbody, .tbl-stack tr, .tbl-stack td { display:block; width:100%; }
+            .tbl-stack tr { border-top:1px solid #f1f5f9; padding:10px 14px; }
+            .tbl-stack td { border:0; padding:2px 0; }
+        }
+        @page { size: Letter; margin: 12mm 0; }
+        @page :first { margin-top: 0; }
+        @media print {
+            body { background: #fff; }
+            .no-print { display: none !important; }
+            .reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+            main { box-shadow:none !important; margin: 0 !important; max-width: none !important; border-radius: 0 !important; border: 0 !important; background: #fff !important; }
+            .glass { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #fff !important; box-shadow: none !important; border-color: #e2e8f0 !important; }
+            .item-card { box-shadow: none !important; }
+            .orb1, .orb2, .shine { animation: none !important; }
+            .avoid, .item-card, .tbl tr, .obj div, .hallazgos div, .pasos div { break-inside: avoid; }
+            .sec-head { break-inside: avoid; break-after: avoid; }
+            .shine { background: none !important; -webkit-text-fill-color: #c7d2fe !important; color: #c7d2fe !important; }
+            .gradient-text { background: none !important; -webkit-text-fill-color: #4338ca !important; color: #4338ca !important; }
+        }
+    </style>
 </head>
-<body>
+<body class="text-slate-800 selection:bg-violet-200 selection:text-violet-900">
 
-<header class="top">
-  <div class="wrap">
-    <span class="marca"><img src="img/logo-nativa.webp" alt="Logo de Nativa food's" width="52" height="52">Propuesta para Nativa food's</span>
-    <span class="ew">Preparada por <b>Elemento Web</b> · elementoweb.com</span>
-  </div>
-</header>
+    <main class="max-w-4xl mx-auto my-6 sm:my-10 glass rounded-[28px] overflow-hidden">
 
-<div class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Propuesta · web, blog y Google Ads</span>
-    <h1>Que quien busca <em>«sin gluten»</em> en Panamá encuentre a Nativa</h1>
-    <p class="lead">Hoy Nativa vende por Instagram y WhatsApp, y lo hace bien: recetas, fotos reales del producto y pedidos en un clic. Lo que falta es estar donde la gente <b>busca</b>: Google. Les proponemos cuatro servicios, <b>cada uno con su precio y por separado</b>, para que elijan con cuál empezar.</p>
-    <div class="ficha">
-      <div><small>Para</small><b>Nativa Food Panamá</b></div>
-      <div><small>Referencia</small><b>EW-NTV-2026-01</b></div>
-      <div><small>Fecha</small><b>2 dic 2026</b></div>
-      <div><small>Válida hasta</small><b>16 dic 2026</b></div>
-    </div>
-    <nav class="toc" aria-label="Contenido">
-      <a href="#web">1 · Web</a>
-      <a href="#blog">2 · SEO y blog</a>
-      <a href="#ads">3 · Google Ads</a>
-      <a href="#landing">4 · Landing para Ads</a>
-      <a class="alt" href="#resumen">Resumen y precios</a>
-    </nav>
-  </div>
-</div>
+        <!-- ============ HEADER ============ -->
+        <header class="relative overflow-hidden text-white px-7 sm:px-10 pt-8 pb-10"
+                style="background: linear-gradient(135deg,#0b1220 0%,#122043 45%,#1e3a8a 100%);">
+            <div class="orb1 absolute -top-16 -right-10 w-64 h-64 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(124,58,237,.55),transparent 70%);"></div>
+            <div class="orb2 absolute -bottom-24 -left-10 w-72 h-72 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(59,130,246,.5),transparent 70%);"></div>
+            <div class="absolute inset-0 opacity-[0.06]" style="background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:32px 32px;"></div>
 
-<section id="vimos">
-  <div class="wrap vimos">
-    <div>
-      <span class="eyebrow">Lo que vimos en su Instagram</span>
-      <h2 class="sec-title">Una marca que ya tiene con qué</h2>
-      <ul class="lista">
-        <li><b>Más de 5,200 seguidores</b> y cuenta verificada, con publicaciones casi a diario.</li>
-        <li><b>Un producto que se explica solo:</b> arepas, empanadas, tortillas y tequeños de yuca o plátano, congelados, sin TACC y sin maíz.</li>
-        <li><b>Contenido que enseña:</b> reels de cómo prepararlos, bandejas armadas, el Menú Navidad 2026 y entregas a domicilio.</li>
-        <li class="mal"><b>No encontramos una web propia.</b> Quien busca en Google «arepas sin gluten», «empanadas de yuca» o «comida para celíacos en Panamá» no llega a Nativa.</li>
-        <li class="mal"><b>Lo publicado en Instagram no se encuentra después.</b> Una receta de hace tres meses ya no la ve nadie; en un blog sigue trayendo visitas.</li>
-        <li class="mal"><b>Sin anuncios en Google</b> justo en diciembre, cuando más se busca qué servir en la mesa.</li>
-      </ul>
-    </div>
-    <aside class="nota">
-      <span class="chip">La idea</span>
-      <h3>Instagram enamora; Google trae al que ya decidió</h3>
-      <p>En Instagram la gente descubre a Nativa. En Google llega quien ya busca comer sin gluten y quiere comprar hoy. Los cuatro servicios apuntan a ese segundo cliente y todos terminan en lo que ya funciona: <b>el pedido por WhatsApp</b>.</p>
-      <div class="big">4</div>
-      <p>servicios independientes. Pueden contratar uno, dos o los cuatro.</p>
-    </aside>
-  </div>
-</section>
+            <div class="relative z-10">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-8 border-b border-white/15">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl grid place-items-center shrink-0" style="background:linear-gradient(135deg,#60a5fa,#3b82f6 55%,#7c3aed);box-shadow:0 10px 24px -8px rgba(59,130,246,.7);">
+                            <svg width="26" height="26" viewBox="0 0 50 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 38 L25 15 L35 38" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.6 30 H31.4" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="15" r="3.2" fill="#fff"/><circle cx="37.5" cy="13" r="2.3" fill="#c4b5fd"/></svg>
+                        </div>
+                        <div class="leading-tight">
+                            <p class="display text-lg font-bold tracking-tight">elementoweb<span class="text-violet-300">.com</span></p>
+                            <p class="text-[11px] text-blue-200/80 tracking-wide">Desarrollo Web · IA · Automatización</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-sm sm:justify-end">
+                        <a href="mailto:info@elementoweb.com" class="text-blue-100 hover:text-white transition">info@elementoweb.com</a>
+                        <a href="https://wa.me/50761903007" target="_blank" rel="noopener" class="text-blue-100 hover:text-white transition">WhatsApp 6190-3007</a>
+                    </div>
+                </div>
 
-<section id="web" style="padding-top:0">
-  <div class="wrap">
-    <article class="serv">
-      <div class="serv-head">
-        <div>
-          <span class="num">Servicio 1</span>
-          <h2>Página web de Nativa</h2>
-          <p class="lead" style="font-size:17px;margin:8px 0 0">La casa de la marca en Google: productos, cómo prepararlos y el botón para pedir.</p>
+                <div class="pt-9">
+                    <p class="hero-eyebrow mb-4">Propuesta · Web, SEO y Google Ads</p>
+                    <p class="text-sm text-blue-100/90 mb-3">Para <b class="text-white tracking-wide">NATIVA FOOD PANAMÁ</b> · @nativafoodpanama</p>
+                    <h1 class="display text-[2.3rem] sm:text-[3.15rem] font-extrabold leading-[1.03] tracking-tight max-w-[760px]">Que quien busca «sin gluten» en Panamá <span class="shine">encuentre a Nativa</span></h1>
+                </div>
+                <div class="mt-7 grid md:grid-cols-[1fr_1fr] gap-10 md:gap-8 items-center">
+                    <div>
+                        <p class="text-blue-100/90 text-[15px] leading-relaxed mb-6">Nativa vende bien por Instagram y WhatsApp: recetas, fotos reales del producto y pedidos en un clic. Lo que falta es estar donde la gente busca: Google. Les proponemos cuatro servicios, cada uno con su precio y por separado, para que elijan con cuál empezar.</p>
+                        <dl class="doc-meta grid grid-cols-2 gap-px rounded-2xl overflow-hidden border border-white/15 bg-white/15">
+                            <div><dt>Propuesta para</dt><dd>Nativa Food Panamá</dd></div>
+                            <div><dt>Referencia</dt><dd>EW-NTV-2026-01</dd></div>
+                            <div><dt>Fecha</dt><dd>2 dic 2026</dd></div>
+                            <div><dt>Válida hasta</dt><dd>16 dic 2026</dd></div>
+                        </dl>
+                    </div>
+                    <div class="relative pt-4 no-print">
+                        <div class="gauge-card" aria-label="Resumen de los cuatro servicios y sus precios">
+                            <div class="gauge-top"><span>Por separado</span><em>más ITBMS</em></div>
+                            <div class="gauge-rows">
+                                <div><span>1 · Página web</span><span><b class="good">US$ 1,450</b></span></div>
+                                <div><span>2 · SEO y blog</span><span><b class="good">US$ 650/mes</b></span></div>
+                                <div><span>3 · Gestión de Google Ads</span><span><b class="good">US$ 300/mes</b></span></div>
+                                <div><span>4 · Landing para Google Ads</span><span><b class="good">US$ 700</b></span></div>
+                            </div>
+                        </div>
+                        <div class="gauge-toast"><span class="dot wa-pulse"></span><span><b>Nuevo pedido por WhatsApp</b><br><span style="color:#64748b">Llegó desde Google · pan de jamón</span></span></div>
+                    </div>
+                </div>
+                <nav class="toc mt-8 pt-6 border-t border-white/15 no-print" aria-label="Contenido de la propuesta">
+                    <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-blue-200/80 mb-3">En esta propuesta</p>
+                    <ul class="flex flex-wrap gap-2"><li><a href="#vimos"><i style="background:#f59e0b"></i>Lo que vimos</a></li><li><a href="#web"><i style="background:#2563eb"></i>1 · Web</a></li><li><a href="#seo"><i style="background:#7c3aed"></i>2 · SEO y blog</a></li><li><a href="#ads"><i style="background:#e11d48"></i>3 · Google Ads</a></li><li><a href="#landing"><i style="background:#0f766e"></i>4 · Landing</a></li><li><a href="#inversion"><i style="background:#ef4444"></i>Inversión</a></li></ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="px-7 sm:px-10 py-12">
+
+            <!-- ============ LO QUE VIMOS ============ -->
+            <section id="vimos" class="mb-14">
+                <div class="reveal text-center max-w-2xl mx-auto mb-7">
+                    <h2 class="display text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Una marca que ya tiene con qué, <span class="gradient-text">pero no está en Google</span></h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Revisamos su perfil de Instagram el 2 de diciembre de 2026 y buscamos una web propia. Instagram enamora; Google trae al que ya decidió comprar.</p>
+                </div>
+                <div class="reveal obj mb-6">
+                    <div><em>Seguidores</em><b class="amber">5,2<small> mil</small></b><p>Cuenta verificada, con publicaciones casi a diario.</p></div>
+                    <div><em>Productos</em><b class="amber">4<small> líneas</small></b><p>Arepas, empanadas, tortillas y tequeños de yuca o plátano.</p></div>
+                    <div><em>Web propia</em><b class="red">0</b><p>No encontramos una. Quien busca en Google no llega a Nativa.</p></div>
+                    <div><em>Pedidos</em><b class="amber">WhatsApp</b><p>Funciona bien: todos los servicios terminan ahí.</p></div>
+                </div>
+                <div class="reveal hallazgos">
+                    <div><em class="sev-alta">Oportunidad</em><b>Búsquedas que hoy no los encuentran</b>«Arepas sin gluten», «empanadas de yuca», «comida para celíacos en Panamá». Quien escribe eso ya quiere comprar, y hoy Google no le muestra a Nativa.</div>
+                    <div><em class="sev-alta">Oportunidad</em><b>Diciembre sin anuncios</b>Ya publicaron el Menú Navidad 2026. Es la temporada en que más se busca qué servir en la mesa, y un anuncio en Google los pone arriba desde la primera semana.</div>
+                    <div><em class="sev-media">Medio</em><b>Lo publicado se pierde</b>Una receta en reels de hace tres meses ya no la ve nadie. Convertida en artículo de una web, sigue trayendo visitas cada mes.</div>
+                    <div><em class="sev-media">Medio</em><b>Sin ficha de Google trabajada</b>Fotos, productos, reseñas y horario en Google ayudan a salir en el mapa y en «cerca de mí».</div>
+                </div>
+                <div class="reveal nota mt-5"><b class="text-slate-900">Lo que ya está bien y se conserva:</b> fotos reales del producto, recetas en video, una marca reconocible y pedidos por WhatsApp. No hay que cambiar cómo venden; hay que llevarles a la gente que hoy busca en Google.</div>
+            </section>
+
+            <!-- ============ 1 · WEB ============ -->
+            <section id="web" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Servicio 1</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Página web de Nativa</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 overflow-hidden mb-5">
+                    <img src="img/web-800.webp" srcset="img/web-800.webp 800w, img/web-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 832px" width="1600" height="893" loading="lazy" decoding="async" alt="Maqueta de la portada de la web de Nativa en una laptop: titular Sabor de casa, 100% gluten free, y tres productos" class="w-full h-auto block">
+                    <div class="p-5 sm:p-6">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><p class="text-[11px] font-bold text-blue-700 uppercase tracking-wider">La casa de la marca en Google</p><p class="display text-2xl font-bold text-slate-900">US$ 1,450 <span class="text-sm font-medium text-slate-500">pago único</span></p></div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Productos, cómo prepararlos y el botón para pedir. Maqueta hecha con IA para mostrar la dirección; la web final usa su logo y sus fotos reales.</p>
+                    </div>
+                </div>
+                <div class="reveal pasos mb-5">
+                    <div><b>Hasta 6 páginas</b>Inicio, Productos, Cómo prepararlos, Nosotros (la fábrica gluten free), Blog y Pedidos.</div>
+                    <div><b>Catálogo con fotos</b>Cada producto con presentación, gramos y cómo se prepara.</div>
+                    <div><b>Pedir en un clic</b>Botón de WhatsApp con el producto ya escrito, más formulario.</div>
+                    <div><b>Panel editable</b>Cambian textos, fotos y precios ustedes mismos, con capacitación grabada.</div>
+                </div>
+                <div class="reveal chips"><span>SEO inicial en cada página</span><span>Textos redactados con su tono</span><span>Blog listo para publicar</span><span>Diseño para celular primero</span><span>Analytics y Search Console a su nombre</span><span>3 semanas</span><span>Web US$ 1,250 + textos US$ 200</span><span>Hosting US$ 350 al año aparte</span></div>
+            </section>
+
+            <!-- ============ 2 · SEO Y BLOG ============ -->
+            <section id="seo" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Servicio 2</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">SEO y blog cada mes</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 overflow-hidden mb-5">
+                    <img src="img/blog-800.webp" srcset="img/blog-800.webp 800w, img/blog-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 832px" width="1600" height="893" loading="lazy" decoding="async" alt="Maqueta de dos artículos del blog de Nativa en celulares: cómo hacer arepas de yuca en sartén y qué significa sin TACC" class="w-full h-auto block">
+                    <div class="p-5 sm:p-6">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><p class="text-[11px] font-bold text-violet-700 uppercase tracking-wider">SEO con la redacción incluida</p><p class="display text-2xl font-bold text-slate-900">US$ 650 <span class="text-sm font-medium text-slate-500">/mes</span></p></div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Posicionamiento en Google y en la IA y los artículos del blog, en un solo plan. Requiere la web (servicio 1). Maqueta hecha con IA.</p>
+                    </div>
+                </div>
+                <div class="reveal pasos mb-5">
+                    <div><b>SEO de la web</b>Cada página de producto apunta a su búsqueda, con títulos, descripciones y datos estructurados al día.</div>
+                    <div><b>Ficha de Google</b>Fotos, productos, horario, publicaciones y reseñas, para salir en el mapa y en «cerca de mí».</div>
+                    <div><b>4 artículos al mes</b>Recetas y guías: «qué significa sin TACC», «arepas de yuca en sartén o freidora de aire», «qué comer si eres celíaco en Panamá».</div>
+                    <div><b>Reporte mensual</b>Visitas, búsquedas que crecen y pedidos que llegaron desde Google.</div>
+                </div>
+                <div class="reveal chips"><span>Escritos para Google y para la IA</span><span>Sus reels se vuelven artículos</span><span>Ustedes aprueban cada artículo</span><span>Resultados estables entre el mes 3 y el 6</span><span>Sin permanencia</span></div>
+            </section>
+
+            <!-- ============ 3 · GOOGLE ADS ============ -->
+            <section id="ads" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Servicio 3</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Gestión de Google Ads</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 overflow-hidden mb-5">
+                    <img src="img/ads-800.webp" srcset="img/ads-800.webp 800w, img/ads-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 832px" width="1600" height="893" loading="lazy" decoding="async" alt="Ilustración de un anuncio de Nativa en una búsqueda de Google y el camino búsqueda, anuncio y pedido por WhatsApp" class="w-full h-auto block">
+                    <div class="p-5 sm:p-6">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><p class="text-[11px] font-bold text-rose-700 uppercase tracking-wider">Arriba desde la primera semana</p><p class="display text-2xl font-bold text-slate-900">US$ 300 <span class="text-sm font-medium text-slate-500">/mes de gestión</span></p></div>
+                        <p class="text-sm text-slate-600 leading-relaxed">La inversión en Google la deciden ustedes y se cobra directo a su tarjeta, sin margen nuestro. Ilustración hecha con IA, no es una captura real de Google.</p>
+                    </div>
+                </div>
+                <div class="reveal pasos mb-5">
+                    <div><b>Primer mes</b>Cuenta a nombre de Nativa, campañas por producto y cada clic a WhatsApp medido como pedido. Montaje incluido.</div>
+                    <div><b>Búsquedas que compran</b>«Arepas sin gluten», «empanadas de yuca», «pan de jamón sin gluten», «comida para celíacos delivery».</div>
+                    <div><b>Temporadas</b>Navidad, fin de año y fechas especiales con anuncios propios.</div>
+                    <div><b>Cada mes</b>Ajuste de palabras, anuncios y presupuesto, y el costo de cada pedido conseguido.</div>
+                </div>
+                <div class="reveal nota"><b class="text-slate-900">A dónde lleva el anuncio:</b> a la web (servicio 1) o a la landing (servicio 4). Recomendamos empezar con un presupuesto pequeño y subirlo cuando el costo por pedido sea bueno. Se cancela con aviso de un mes.</div>
+            </section>
+
+            <!-- ============ 4 · LANDING ============ -->
+            <section id="landing" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Servicio 4</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Landing page para Google Ads</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 overflow-hidden mb-5">
+                    <img src="img/landing-800.webp" srcset="img/landing-800.webp 800w, img/landing-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 832px" width="1600" height="893" loading="lazy" decoding="async" alt="Maqueta de una landing del pan de jamón de yuca gluten free en un celular y una laptop, con botón Pedir por WhatsApp" class="w-full h-auto block">
+                    <div class="p-5 sm:p-6">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><p class="text-[11px] font-bold text-teal-700 uppercase tracking-wider">Del clic al pedido</p><p class="display text-2xl font-bold text-slate-900">US$ 700 <span class="text-sm font-medium text-slate-500">pago único</span></p></div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Una sola página hecha para convertir el clic del anuncio en un pedido. Maqueta hecha con IA con una oferta de ejemplo; la final usa sus fotos reales.</p>
+                    </div>
+                </div>
+                <div class="reveal pasos mb-5">
+                    <div><b>Una oferta, hasta 7 secciones</b>Por ejemplo el Menú Navidad o el combo de arepas y empanadas.</div>
+                    <div><b>Sin distracciones</b>Foto, beneficio, cómo se prepara, preguntas frecuentes y WhatsApp siempre a la vista.</div>
+                    <div><b>Pedidos medidos</b>Conectada a Google Ads, para saber qué anuncio vende.</div>
+                    <div><b>Se puede cambiar</b>Navidad ahora, otro producto en enero.</div>
+                </div>
+                <div class="reveal chips"><span>Lista en 5 días hábiles</span><span>Textos redactados por nosotros</span><span>Dos rondas de ajustes</span><span>Landing US$ 550 + textos US$ 150</span><span>Con la web, vive dentro de ella</span><span>Sola: hosting US$ 225 al año</span></div>
+            </section>
+
+            <!-- ============ INVERSIÓN ============ -->
+            <section id="inversion" class="mb-10">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Inversión</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Cada servicio, por separado</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal"><div class="bg-white/70 rounded-2xl border border-slate-100 overflow-x-auto mb-5"><table class="tbl"><thead><tr><th>#</th><th>Servicio</th><th style="text-align:right">Precio</th></tr></thead><tbody>
+                    <tr><td><b>1</b></td><td><b>Página web</b><small>Pago único. Con ITBMS: US$ 1,551.50. Hosting Cloud US$ 350 al año aparte (US$ 374.50 con ITBMS).</small></td><td style="text-align:right;white-space:nowrap"><b>US$ 1,450</b></td></tr>
+                    <tr><td><b>2</b></td><td><b>SEO y blog</b><small>Mensual: SEO, ficha de Google y 4 artículos redactados. Requiere la web. Con ITBMS: US$ 695.50 al mes.</small></td><td style="text-align:right;white-space:nowrap"><b>US$ 650/mes</b></td></tr>
+                    <tr><td><b>3</b></td><td><b>Gestión de Google Ads</b><small>Mensual. La inversión en Google la pagan directo. Con ITBMS: US$ 321 al mes.</small></td><td style="text-align:right;white-space:nowrap"><b>US$ 300/mes</b></td></tr>
+                    <tr><td><b>4</b></td><td><b>Landing para Google Ads</b><small>Pago único. Con ITBMS: US$ 749.</small></td><td style="text-align:right;white-space:nowrap"><b>US$ 700</b></td></tr>
+                </tbody></table></div></div>
+            </section>
+
+            <!-- ============ RESUMEN ============ -->
+            <div class="reveal avoid sumblock rounded-[24px] p-7 sm:p-9 text-white shadow-2xl mb-14 relative overflow-hidden" style="background:linear-gradient(150deg,#0b1220,#15254d 55%,#1e3a8a);">
+                <div class="orb2 absolute -bottom-20 -right-16 w-64 h-64 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(124,58,237,.4),transparent 70%);"></div>
+                <div class="relative z-10">
+                    <h2 class="display text-2xl font-bold mb-6">Tres formas de empezar</h2>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="rounded-2xl p-5" style="background:linear-gradient(135deg,rgba(59,130,246,.3),rgba(124,58,237,.3));border:1px solid rgba(255,255,255,.25);">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-violet-200 mb-1">Recomendado para diciembre</p>
+                            <h3 class="display text-lg font-bold mb-1">Vender ya</h3>
+                            <p class="text-sm text-blue-100 mb-3">Landing del Menú Navidad + Google Ads. En una semana están arriba en las búsquedas de la temporada.</p>
+                            <p class="display text-xl font-bold shine">US$ 749 + 321/mes</p>
+                            <p class="text-[11px] text-blue-300/80">con ITBMS, más la inversión en Google</p>
+                        </div>
+                        <div class="rounded-2xl p-5" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">Para quedarse</p>
+                            <h3 class="display text-lg font-bold mb-1">Crecer en Google</h3>
+                            <p class="text-sm text-blue-100 mb-3">Web + SEO y blog. Visitas que no se pagan por clic y siguen llegando cada mes.</p>
+                            <p class="display text-xl font-bold">US$ 1,551.50 + 695.50/mes</p>
+                            <p class="text-[11px] text-blue-300/80">con ITBMS, más hosting US$ 374.50 al año</p>
+                        </div>
+                        <div class="rounded-2xl p-5" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">Completo</p>
+                            <h3 class="display text-lg font-bold mb-1">Los cuatro</h3>
+                            <p class="text-sm text-blue-100 mb-3">Anuncios para vender ahora mientras la web y el SEO maduran; después se baja la inversión en anuncios.</p>
+                            <p class="display text-xl font-bold">US$ 2,300.50 + 1,016.50/mes</p>
+                            <p class="text-[11px] text-blue-300/80">con ITBMS, más hosting e inversión en Google</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4" style="background:linear-gradient(135deg,rgba(59,130,246,.25),rgba(124,58,237,.25));border:1px solid rgba(255,255,255,.18);">
+                        <div>
+                            <p class="text-blue-200 text-xs uppercase tracking-wider mb-1">Para iniciar «Vender ya» · anticipo 50% de la landing</p>
+                            <p class="display text-4xl font-extrabold shine">US$ 374.50</p>
+                            <p class="text-blue-200 text-xs mt-1 max-w-md">El otro 50% a la entrega. Google Ads se cobra por mes adelantado.</p>
+                        </div>
+                        <a href="https://wa.me/50761903007?text=Hola%2C%20vimos%20la%20propuesta%20EW-NTV-2026-01%20para%20Nativa%20y%20queremos%20empezar." target="_blank" rel="noopener" class="btn-primary text-white font-semibold rounded-xl px-6 py-3.5 text-sm text-center whitespace-nowrap no-print">Aceptar y comenzar →</a>
+                    </div>
+                    <p class="text-[11px] text-blue-300/70 mt-3">Precios en USD. Los montos de esta caja ya incluyen el ITBMS.</p>
+                </div>
+            </div>
+
+            <!-- ============ CONDICIONES ============ -->
+            <div class="reveal glass rounded-2xl p-7 sm:p-8 avoid terms-box mb-8">
+                <h3 class="display text-lg font-bold text-slate-900 mb-5">Condiciones Comerciales</h3>
+                <div class="terms grid sm:grid-cols-2 gap-x-8 gap-y-4 text-sm text-slate-700">
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Web:</strong> 50% para iniciar (US$ 775.75), 30% al aprobar el diseño (US$ 465.45) y 20% a la entrega (US$ 310.30).</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Landing:</strong> 50% para iniciar (US$ 374.50) y 50% a la entrega (US$ 374.50).</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Mensualidades:</strong> SEO y blog y Google Ads se cobran por mes adelantado. Sin permanencia: se cancelan con aviso de un mes.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Formas de pago:</strong> transferencia, tarjeta o Yappy. Todos los precios, más ITBMS.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Propiedad:</strong> dominio, web, cuenta de Google Ads, Analytics y Search Console a nombre de Nativa. El dominio y su costo anual van aparte.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Material:</strong> Nativa entrega su logo en buena calidad, fotos de producto y precios. Si faltan fotos, se cotizan aparte.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Lo que nadie puede prometer:</strong> un puesto fijo en Google. Lo que sí medimos y reportamos: visitas, pedidos y costo por pedido.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Validez:</strong> hasta el 16 de diciembre de 2026.</span></p>
+                </div>
+            </div>
+
+            <!-- ============ CTA ============ -->
+            <div class="reveal avoid cta-box text-center rounded-2xl p-8 sm:p-10 relative overflow-hidden" style="background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #e0e7ff;">
+                <h3 class="display text-2xl font-bold text-slate-900 mb-2">¿Con cuál empezamos?</h3>
+                <p class="text-sm text-slate-600 max-w-lg mx-auto mb-6">Respóndannos por WhatsApp o por correo con el número del servicio, o los números. Si quieren llegar a Navidad, la landing y los anuncios salen en una semana.</p>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 justify-center no-print">
+                    <a href="https://wa.me/50761903007?text=Hola%2C%20vimos%20la%20propuesta%20EW-NTV-2026-01%20para%20Nativa%20y%20queremos%20empezar%20con%20el%20servicio%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl px-6 py-3.5 text-sm transition shadow-lg shadow-green-500/30">Responder por WhatsApp</a>
+                    <a href="mailto:info@elementoweb.com?subject=Propuesta%20EW-NTV-2026-01%3A%20Nativa" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-semibold rounded-xl px-6 py-3.5 text-sm transition border border-slate-200">Responder por correo</a>
+                </div>
+                <p class="hidden print:block text-sm text-slate-600 mt-2">WhatsApp +507 6190-3007 · info@elementoweb.com</p>
+            </div>
+            <div class="reveal avoid sources text-[11px] text-slate-500 leading-relaxed border-t border-slate-200 pt-5 mt-10"><strong class="text-slate-600">Fuentes y supuestos.</strong> Lo descrito de Nativa sale de su perfil público de Instagram (@nativafoodpanama), revisado el 2 de diciembre de 2026. Las imágenes son maquetas e ilustraciones generadas con IA a partir de su logo y fotos publicadas; no son capturas reales de Google ni la web final. Los ejemplos de búsquedas son ilustrativos. El plazo del SEO es habitual, no una garantía de posición. Precios de Elemento Web en dólares, más ITBMS.</div>
         </div>
-        <div class="precio">
-          <div class="m">US$ 1,450</div>
-          <div class="s">pago único, más ITBMS<br>+ hosting US$ 350 al año</div>
-        </div>
-      </div>
-      <div class="serv-body">
-        <figure>
-          <img src="img/web-800.webp" srcset="img/web-800.webp 800w, img/web-1600.webp 1600w" sizes="(max-width:820px) 100vw, 500px" alt="Maqueta de la portada de la web de Nativa en una laptop" loading="lazy" width="800" height="447">
-          <figcaption>Maqueta hecha con IA para mostrar la dirección. La web final usa su logo y sus fotos reales.</figcaption>
-        </figure>
-        <div>
-          <ul class="inc">
-            <li><b>Hasta 6 páginas:</b> Inicio, Productos, Cómo prepararlos, Nosotros (la fábrica gluten free), Blog y Pedidos.</li>
-            <li><b>Catálogo con fotos</b> de cada producto, presentación, gramos y cómo se prepara.</li>
-            <li><b>Pedir en un clic:</b> botón de WhatsApp con el producto ya escrito, más formulario.</li>
-            <li><b>SEO inicial</b> en cada página: títulos, descripciones y datos para Google.</li>
-            <li><b>Panel para cambiar</b> textos, fotos y precios ustedes mismos, con capacitación grabada.</li>
-            <li><b>Blog listo</b> para publicar (el servicio 2 lo llena cada mes).</li>
-            <li><b>Textos redactados por nosotros</b> con su tono: cálido, de casa, sin tecnicismos.</li>
-            <li>Google Analytics y Search Console a nombre de Nativa.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="pie">
-        <span><b>Desglose:</b> web US$ 1,250 + redacción US$ 200</span>
-        <span><b>Plazo:</b> 3 semanas desde el anticipo y el material</span>
-        <span><b>Pago:</b> 50 / 30 / 20</span>
-      </div>
-    </article>
-  </div>
-</section>
 
-<section id="blog" style="padding-top:0">
-  <div class="wrap">
-    <article class="serv v">
-      <div class="serv-head">
-        <div>
-          <span class="num">Servicio 2</span>
-          <h2>SEO y blog cada mes</h2>
-          <p class="lead" style="font-size:17px;margin:8px 0 0">Posicionamiento en Google y en la IA, con la redacción de los artículos incluida: un solo plan, un solo precio.</p>
-        </div>
-        <div class="precio">
-          <div class="m">US$ 650<small>/mes</small></div>
-          <div class="s">más ITBMS · sin permanencia<br>requiere la web (servicio 1)</div>
-        </div>
-      </div>
-      <div class="serv-body">
-        <figure>
-          <img src="img/blog-800.webp" srcset="img/blog-800.webp 800w, img/blog-1600.webp 1600w" sizes="(max-width:820px) 100vw, 500px" alt="Maqueta de dos artículos del blog de Nativa en celulares" loading="lazy" width="800" height="447">
-          <figcaption>Maqueta hecha con IA: así se vería un artículo en el celular.</figcaption>
-        </figure>
-        <div>
-          <ul class="inc">
-            <li><b>SEO de la web:</b> cada página de producto apunta a su búsqueda («empanadas de yuca», «arepas sin gluten»), con títulos, descripciones y datos estructurados al día.</li>
-            <li><b>Ficha de Google de Nativa:</b> fotos, productos, horario, publicaciones y reseñas, para salir en el mapa y en «cerca de mí».</li>
-            <li><b>Redacción incluida: 4 artículos al mes</b>, con foto, receta o guía y botón para pedir. Temas como «qué significa sin TACC», «arepas de yuca en sartén o freidora de aire» o «qué comer si eres celíaco en Panamá».</li>
-            <li><b>Escritos para Google y para la IA:</b> cada artículo responde una búsqueda real, para que Google y ChatGPT lo citen.</li>
-            <li><b>Reaprovecha sus reels:</b> la receta que ya grabaron se vuelve artículo con el video dentro.</li>
-            <li><b>Reporte mensual:</b> visitas, búsquedas que crecen y pedidos que llegaron desde Google.</li>
-            <li>Ustedes revisan cada artículo antes de publicarlo.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="pie">
-        <span><b>Resultados:</b> el SEO suma de a poco; lo normal es ver tráfico estable entre el mes 3 y el 6</span>
-        <span><b>Cancelación:</b> aviso de un mes; lo publicado queda en su web</span>
-      </div>
-    </article>
-  </div>
-</section>
+        <!-- ============ FOOTER ============ -->
+        <footer class="fullbleed-footer px-7 sm:px-10 py-8 text-white relative overflow-hidden" style="background:linear-gradient(135deg,#0b1220,#122043);">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 relative z-10">
+                <div>
+                    <p class="display font-bold">elementoweb<span class="text-violet-300">.com</span></p>
+                    <p class="text-[11px] text-blue-200/70">Documento confidencial · Propuesta para Nativa Food Panamá · EW-NTV-2026-01</p>
+                </div>
+                <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-blue-100">
+                    <a href="mailto:info@elementoweb.com" class="hover:text-white transition">info@elementoweb.com</a>
+                    <a href="https://wa.me/50761903007" target="_blank" rel="noopener" class="hover:text-white transition whitespace-nowrap">+507 6190-3007</a>
+                </div>
+            </div>
+        </footer>
+    </main>
 
-<section id="ads" style="padding-top:0">
-  <div class="wrap">
-    <article class="serv m">
-      <div class="serv-head">
-        <div>
-          <span class="num">Servicio 3</span>
-          <h2>Gestión de Google Ads</h2>
-          <p class="lead" style="font-size:17px;margin:8px 0 0">Aparecer arriba desde la primera semana cuando alguien busca lo que Nativa vende.</p>
-        </div>
-        <div class="precio">
-          <div class="m">US$ 300<small>/mes</small></div>
-          <div class="s">gestión, más ITBMS<br>la inversión en Google va aparte</div>
-        </div>
-      </div>
-      <div class="serv-body">
-        <figure>
-          <img src="img/ads-800.webp" srcset="img/ads-800.webp 800w, img/ads-1600.webp 1600w" sizes="(max-width:820px) 100vw, 500px" alt="Ilustración de un anuncio de Nativa en una búsqueda de Google y el camino hasta el pedido por WhatsApp" loading="lazy" width="800" height="447">
-          <figcaption>Ilustración hecha con IA, no es una captura real de Google.</figcaption>
-        </figure>
-        <div>
-          <ul class="inc">
-            <li><b>Primer mes:</b> montamos la cuenta a nombre de Nativa, las campañas por producto y la medición de cada clic a WhatsApp como pedido.</li>
-            <li><b>Búsquedas con intención de compra:</b> «arepas sin gluten», «empanadas de yuca», «pan de jamón sin gluten», «comida para celíacos delivery».</li>
-            <li><b>Temporadas:</b> Navidad, fin de año y fechas especiales con anuncios propios.</li>
-            <li><b>Cada mes:</b> ajustamos palabras, anuncios y presupuesto según los pedidos, y les enviamos el costo de cada pedido conseguido.</li>
-            <li><b>Inversión en Google:</b> la deciden ustedes y se cobra directo a su tarjeta, sin margen nuestro. Recomendamos empezar con poco y subir cuando el costo por pedido sea bueno.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="pie">
-        <span><b>Montaje:</b> incluido en el primer mes</span>
-        <span><b>A dónde lleva el anuncio:</b> a la web (servicio 1) o a la landing (servicio 4)</span>
-        <span><b>Cancelación:</b> aviso de un mes</span>
-      </div>
-    </article>
-  </div>
-</section>
+    <a href="https://wa.me/50761903007?text=Hola%2C%20tengo%20una%20consulta%20sobre%20la%20propuesta%20EW-NTV-2026-01%20para%20Nativa." target="_blank" rel="noopener" class="wa-float no-print fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-green-500 grid place-items-center wa-pulse" aria-label="Escríbanos por WhatsApp">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.26-.1-.46-.15-.65.15-.19.28-.74.94-.9 1.130-.17.19-.33.21-.62.07-.29-.15-1.23-.45-2.35-1.44-.87-.78-1.45-1.730-1.62-2.020-.17-.29-.02-.44.13-.59.13-.13.29-.34.43-.5.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.15-.65-1.57-.9-2.15-.24-.57-.48-.49-.65-.5h-.56c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.4 0 1.41 1.03 2.78 1.17 2.97.14.19 2.02 3.08 4.9 4.32.68.29 1.22.47 1.63.6.69.22 1.31.19 1.81.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.34zM12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.25-1.24A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+    </a>
 
-<section id="landing" style="padding-top:0">
-  <div class="wrap">
-    <article class="serv">
-      <div class="serv-head">
-        <div>
-          <span class="num">Servicio 4</span>
-          <h2>Landing page para Google Ads</h2>
-          <p class="lead" style="font-size:17px;margin:8px 0 0">Una sola página hecha para convertir el clic del anuncio en un pedido.</p>
-        </div>
-        <div class="precio">
-          <div class="m">US$ 700</div>
-          <div class="s">pago único, más ITBMS<br>lista en 5 días hábiles</div>
-        </div>
-      </div>
-      <div class="serv-body">
-        <figure>
-          <img src="img/landing-800.webp" srcset="img/landing-800.webp 800w, img/landing-1600.webp 1600w" sizes="(max-width:820px) 100vw, 500px" alt="Maqueta de la landing del pan de jamón de yuca en un celular y una laptop" loading="lazy" width="800" height="447">
-          <figcaption>Maqueta hecha con IA con una oferta de ejemplo. La final usa sus fotos reales.</figcaption>
-        </figure>
-        <div>
-          <ul class="inc">
-            <li><b>Una página de hasta 7 secciones</b> enfocada en una oferta: por ejemplo, el Menú Navidad o el combo de arepas y empanadas.</li>
-            <li><b>Sin distracciones:</b> foto, beneficio, cómo se prepara, preguntas frecuentes y el botón de WhatsApp siempre a la vista.</li>
-            <li><b>Rápida en el celular,</b> que es donde se hace casi todo clic de anuncio.</li>
-            <li><b>Medición de cada pedido</b> conectada a Google Ads, para saber qué anuncio vende.</li>
-            <li><b>Textos redactados por nosotros</b> y dos rondas de ajustes.</li>
-            <li>La oferta se puede cambiar después: Navidad ahora, otro producto en enero.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="pie">
-        <span><b>Desglose:</b> landing US$ 550 + redacción US$ 150</span>
-        <span><b>Pago:</b> 50% al iniciar y 50% a la entrega</span>
-        <span><b>Hosting:</b> si contratan la web, vive dentro de ella; sola, Hosting Compartido US$ 225 al año</span>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="resumen" style="background:var(--crema-2)">
-  <div class="wrap">
-    <span class="eyebrow">Resumen y precios</span>
-    <h2 class="sec-title">Cada servicio, por separado</h2>
-    <p class="lead">Precios en dólares. El ITBMS (7%) se suma a cada uno.</p>
-    <table class="tabla">
-      <thead><tr><th>Servicio</th><th style="text-align:right">Precio</th><th style="text-align:right">ITBMS</th><th style="text-align:right">Total</th></tr></thead>
-      <tbody>
-        <tr><td><b>1 · Página web</b><br><small>Pago único. Hosting Cloud US$ 350 al año aparte (US$ 374.50 con ITBMS).</small></td><td class="n" data-l="Precio">US$ 1,450.00</td><td class="n" data-l="ITBMS">US$ 101.50</td><td class="n" data-l="Total">US$ 1,551.50</td></tr>
-        <tr><td><b>2 · SEO y blog</b><br><small>Mensual: SEO, ficha de Google y 4 artículos redactados. Requiere la web.</small></td><td class="n" data-l="Precio">US$ 650.00 /mes</td><td class="n" data-l="ITBMS">US$ 45.50</td><td class="n" data-l="Total">US$ 695.50 /mes</td></tr>
-        <tr><td><b>3 · Gestión de Google Ads</b><br><small>Mensual. La inversión en Google la pagan directo.</small></td><td class="n" data-l="Precio">US$ 300.00 /mes</td><td class="n" data-l="ITBMS">US$ 21.00</td><td class="n" data-l="Total">US$ 321.00 /mes</td></tr>
-        <tr><td><b>4 · Landing para Google Ads</b><br><small>Pago único.</small></td><td class="n" data-l="Precio">US$ 700.00</td><td class="n" data-l="ITBMS">US$ 49.00</td><td class="n" data-l="Total">US$ 749.00</td></tr>
-      </tbody>
-    </table>
-
-    <h3 style="font-size:28px;margin-top:44px">Tres formas de empezar</h3>
-    <div class="rutas">
-      <div class="ruta rec">
-        <span class="chip">Recomendado para diciembre</span>
-        <h3>Vender ya</h3>
-        <p>Landing del Menú Navidad + Google Ads. En una semana están arriba en las búsquedas de la temporada.</p>
-        <div class="t">US$ 749 + US$ 321/mes</div>
-        <small>con ITBMS, más la inversión en Google</small>
-      </div>
-      <div class="ruta">
-        <span class="chip">Para quedarse</span>
-        <h3>Crecer en Google</h3>
-        <p>Web + SEO y blog. Construye visitas que no se pagan por clic y que siguen llegando cada mes.</p>
-        <div class="t">US$ 1,551.50 + US$ 695.50/mes</div>
-        <small>con ITBMS, más hosting US$ 374.50 al año</small>
-      </div>
-      <div class="ruta">
-        <span class="chip">Completo</span>
-        <h3>Los cuatro</h3>
-        <p>Anuncios para vender ahora mientras la web y el blog maduran; después se baja la inversión en anuncios.</p>
-        <div class="t">US$ 2,300.50 + US$ 1,016.50/mes</div>
-        <small>con ITBMS, más hosting e inversión en Google</small>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="condiciones">
-  <div class="wrap">
-    <span class="eyebrow">Condiciones</span>
-    <h2 class="sec-title">Lo que conviene saber</h2>
-    <ul class="cond">
-      <li><b>Web:</b> 50% para iniciar (US$ 775.75), 30% al aprobar el diseño (US$ 465.45) y 20% a la entrega (US$ 310.30).</li>
-      <li><b>Landing:</b> 50% para iniciar (US$ 374.50) y 50% a la entrega (US$ 374.50).</li>
-      <li><b>Mensualidades:</b> SEO y blog y Google Ads se cobran por mes adelantado. Sin permanencia: se cancelan con aviso de un mes.</li>
-      <li><b>Formas de pago:</b> transferencia, tarjeta o Yappy.</li>
-      <li><b>Todo a nombre de Nativa:</b> dominio, cuenta de Google Ads, Analytics y Search Console. El dominio y su costo anual van aparte.</li>
-      <li><b>Material:</b> Nativa entrega su logo en buena calidad, fotos de producto y precios. Si faltan fotos, se cotizan aparte.</li>
-      <li><b>Lo que nadie puede prometer:</b> un puesto fijo en Google. Lo que sí medimos y reportamos: visitas, pedidos y costo por pedido.</li>
-      <li><b>Validez:</b> hasta el 16 de diciembre de 2026.</li>
-    </ul>
-
-    <div class="cta" style="margin-top:44px">
-      <h2>¿Con cuál empezamos?</h2>
-      <p>Respóndannos por WhatsApp con el número del servicio (o los números) y arrancamos. Si quieren llegar a Navidad, la landing y los anuncios salen en una semana.</p>
-      <a class="btn" href="https://wa.me/50761903007?text=Hola%2C%20vimos%20la%20propuesta%20EW-NTV-2026-01%20para%20Nativa%20y%20queremos%20empezar%20con%20el%20servicio%20" target="_blank" rel="noopener">Aceptar por WhatsApp</a>
-      <a class="btn o" href="mailto:info@elementoweb.com?subject=Propuesta%20EW-NTV-2026-01%20Nativa">Responder por correo</a>
-    </div>
-
-    <p class="fuentes"><b>Fuentes y supuestos.</b> Lo descrito de Nativa sale de su perfil público de Instagram (@nativafoodpanama), revisado el 2 de diciembre de 2026. Las imágenes de esta propuesta son maquetas e ilustraciones generadas con IA a partir de su logo y fotos publicadas; no son capturas reales de Google ni la web final. Los ejemplos de búsquedas son ilustrativos. El plazo del blog es habitual, no una garantía. Precios de Elemento Web en dólares, más ITBMS.</p>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span><b style="color:var(--tinta)">elementoweb.com</b> · Documento confidencial · Propuesta para Nativa food's · EW-NTV-2026-01</span>
-    <span>info@elementoweb.com · +507 6190-3007</span>
-  </div>
-</footer>
-
-<a class="wa" href="https://wa.me/50761903007?text=Hola%2C%20tengo%20una%20consulta%20sobre%20la%20propuesta%20EW-NTV-2026-01%20para%20Nativa." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Elemento Web"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
-
+    <script>
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transitionDelay = Math.min(i * 40, 200) + 'ms';
+            io.observe(el);
+        });
+    </script>
 </body>
 </html>

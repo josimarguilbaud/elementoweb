@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta de rediseño web · Arturo Arango &amp; Asociados — elementoweb.com</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --brand: #3b82f6; --brand-deep: #1e3a8a; --violet: #7c3aed; --ink: #0f172a; }
+        * { -webkit-font-smoothing: antialiased; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background: #eef2fb;
+            background-image:
+                radial-gradient(60rem 60rem at 110% -10%, rgba(124,58,237,0.10), transparent 60%),
+                radial-gradient(50rem 50rem at -15% 10%, rgba(59,130,246,0.12), transparent 55%),
+                radial-gradient(45rem 45rem at 50% 120%, rgba(37,99,235,0.08), transparent 60%);
+            background-attachment: fixed;
+        }
+        h1, h2, h3, h4, .display { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; letter-spacing: -0.02em; }
+        .gradient-text {
+            background: linear-gradient(100deg, #60a5fa, #3b82f6 45%, #7c3aed);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .glass {
+            background: rgba(255,255,255,0.72);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 20px 40px -24px rgba(30,58,138,0.28);
+        }
+        .item-card { position: relative; transition: transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s ease; overflow: hidden; }
+        .item-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(30,58,138,0.35); }
+        .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); }
+        .reveal.in { opacity: 1; transform: none; }
+        @keyframes float1 { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(20px,-16px) scale(1.08);} }
+        @keyframes float2 { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(-24px,14px) scale(1.12);} }
+        .orb1 { animation: float1 11s ease-in-out infinite; }
+        .orb2 { animation: float2 14s ease-in-out infinite; }
+        @keyframes shine { to { background-position: 200% center; } }
+        .shine {
+            background: linear-gradient(90deg,#93c5fd,#e0e7ff,#93c5fd,#c4b5fd);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        .wa-float { box-shadow: 0 14px 30px -8px rgba(22,163,74,0.6); transition: transform .25s ease, box-shadow .25s ease; }
+        .wa-float:hover { transform: translateY(-3px) scale(1.04); }
+        @keyframes waPulse { 0%{ box-shadow:0 0 0 0 rgba(34,197,94,.5);} 70%{ box-shadow:0 0 0 16px rgba(34,197,94,0);} 100%{ box-shadow:0 0 0 0 rgba(34,197,94,0);} }
+        .wa-pulse { animation: waPulse 2.4s infinite; }
+        .btn-primary {
+            background: linear-gradient(135deg,#3b82f6,#7c3aed);
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+            box-shadow: 0 14px 28px -10px rgba(59,130,246,0.7);
+        }
+        .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 20px 34px -10px rgba(124,58,237,0.6); }
+        .section-tag { background: linear-gradient(135deg,#0b1220,#1e3a8a); }
+        .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        .tbl th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #64748b; background: #f8fafc; padding: 10px 14px; border-bottom: 1px solid #e2e8f0; }
+        .tbl td { padding: 11px 14px; border-top: 1px solid #f1f5f9; vertical-align: top; color: #475569; line-height: 1.5; }
+        .tbl td b { color: #0f172a; font-weight: 600; }
+        .tbl td small { display: block; color: #64748b; font-size: 12.5px; margin-top: 2px; }
+        .act { display:inline-block; font-size:11.5px; font-weight:700; border-radius:999px; padding:3px 9px; white-space:nowrap; }
+        .act.out { background:#fee2e2; color:#991b1b; }
+        .act.on { background:#dcfce7; color:#166534; }
+        .act.rev { background:#eff6ff; color:#1e3a8a; }
+        /* ---------- hero ---------- */
+        .hero-eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:#bfdbfe; }
+        .hero-eyebrow::before { content:""; width:22px; height:1px; background:#93c5fd; }
+        .doc-meta > div { background:rgba(11,18,32,.45); padding:12px 14px; }
+        .doc-meta dt { font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#93c5fd; margin-bottom:3px; }
+        .doc-meta dd { font-size:13px; font-weight:600; color:#fff; line-height:1.3; }
+        .toc a { display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:#e0e7ff; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:7px 13px; transition:background .2s, border-color .2s; }
+        .toc a:hover { background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.3); }
+        .toc a:focus-visible { outline:2px solid #93c5fd; outline-offset:2px; }
+        .toc i { width:7px; height:7px; border-radius:2px; display:block; }
+        /* tarjeta de medición (ilustración) */
+        .gauge-card { background:#fff; color:#0f172a; border-radius:18px; overflow:hidden; box-shadow:0 34px 70px -24px rgba(2,6,23,.85), 0 0 0 1px rgba(255,255,255,.14); }
+        .gauge-top { padding:14px 16px 6px; display:flex; justify-content:space-between; align-items:center; }
+        .gauge-top span { font-size:11px; font-weight:600; color:#64748b; letter-spacing:.04em; }
+        .gauge-top em { font-style:normal; font-family:'Geist Mono', monospace; font-size:10.5px; font-weight:600; color:#1e3a8a; background:#eff6ff; border-radius:999px; padding:3px 8px; }
+        .rings { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:6px 16px 4px; }
+        .ring { text-align:center; }
+        .ring svg { width:100%; max-width:120px; height:auto; display:block; margin:0 auto; }
+        .ring p { font-size:11.5px; font-weight:600; color:#64748b; margin-top:2px; }
+        .ring b { display:block; font-family:'Bricolage Grotesque', Inter, sans-serif; font-size:13.5px; color:#0f172a; }
+        .gauge-rows { padding:8px 16px 16px; display:grid; gap:7px; }
+        .gauge-rows div { display:flex; justify-content:space-between; font-size:12.5px; color:#475569; border-top:1px solid #f1f5f9; padding-top:7px; }
+        .gauge-rows b { font-family:'Geist Mono', monospace; font-size:12px; color:#0f172a; }
+        .gauge-rows .bad { color:#b91c1c; }
+        .gauge-rows .good { color:#15803d; }
+        .gauge-toast { position:absolute; right:-12px; top:-18px; display:flex; gap:10px; align-items:flex-start; background:rgba(255,255,255,.97); color:#0f172a; border-radius:14px; padding:10px 13px; box-shadow:0 20px 40px -16px rgba(2,6,23,.75); font-size:12px; line-height:1.35; max-width:240px; }
+        .gauge-toast .dot { width:9px; height:9px; border-radius:50%; background:#22c55e; margin-top:4px; flex:none; box-shadow:0 0 0 4px rgba(34,197,94,.18); }
+        @media (max-width: 640px) { .gauge-toast { position:static; margin-top:10px; max-width:none; } }
+        /* bloques propios */
+        .obj { display:grid; gap:12px; }
+        @media (min-width: 768px) { .obj { grid-template-columns: repeat(4, 1fr); } }
+        .obj div { background:rgba(255,255,255,.75); border:1px solid #eef2f7; border-radius:18px; padding:16px 18px; }
+        .obj em { font-style:normal; font-family:'Geist Mono', monospace; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#64748b; display:block; margin-bottom:6px; }
+        .obj b { display:block; font-family:'Bricolage Grotesque', Inter, sans-serif; font-size:30px; line-height:1; color:#0f172a; margin-bottom:6px; }
+        .obj b small { font-size:14px; font-weight:600; color:#64748b; }
+        .obj b.red { color:#b91c1c; }
+        .obj b.amber { color:#b45309; }
+        .obj p { font-size:13px; color:#475569; line-height:1.5; }
+        .hallazgos { display:grid; gap:12px; }
+        @media (min-width: 640px) { .hallazgos { grid-template-columns: repeat(2, 1fr); } }
+        .hallazgos div { background:rgba(255,255,255,.8); border:1px solid #eef2f7; border-radius:16px; padding:16px 18px; font-size:13.5px; color:#475569; line-height:1.55; }
+        .hallazgos b { display:block; color:#0f172a; font-size:16px; margin-bottom:4px; font-family:'Bricolage Grotesque', Inter, sans-serif; }
+        .hallazgos em { font-style:normal; font-family:'Geist Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; display:inline-block; border-radius:999px; padding:3px 8px; margin-bottom:8px; }
+        .sev-alta { color:#991b1b; background:#fee2e2; }
+        .sev-media { color:#92400e; background:#fef3c7; }
+        .sev-seg { color:#5b21b6; background:#f5f3ff; }
+        .pasos { display:grid; gap:10px; counter-reset: paso; }
+        @media (min-width: 640px) { .pasos { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 900px) { .pasos { grid-template-columns: repeat(3, 1fr); } }
+        .pasos div { position:relative; background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:16px 16px 15px; font-size:13px; color:#475569; line-height:1.5; }
+        .pasos div::before { counter-increment: paso; content: counter(paso); display:grid; place-items:center; width:28px; height:28px; border-radius:9px; color:#fff; font-weight:800; font-size:13px; margin-bottom:10px; background:linear-gradient(135deg,#60a5fa,#3b82f6 55%,#7c3aed); }
+        .pasos b { display:block; color:#0f172a; font-size:14.5px; margin-bottom:3px; font-family:'Bricolage Grotesque', Inter, sans-serif; }
+        .chips { display:flex; flex-wrap:wrap; gap:6px; }
+        .chips span { font-size:12px; font-weight:500; color:#1e3a8a; background:#eff6ff; border:1px solid #dbeafe; border-radius:999px; padding:5px 10px; }
+        .diag { overflow-x:auto; }
+        @media (max-width: 640px) { .diag svg { min-width:520px; } }
+        .nota { background:linear-gradient(135deg,#eff6ff,#f5f3ff); border:1px solid #e0e7ff; border-radius:16px; padding:14px 18px; font-size:13.5px; color:#334155; line-height:1.6; }
+        @media (max-width: 640px) {
+            .tbl-stack thead { display:none; }
+            .tbl-stack, .tbl-stack tbody, .tbl-stack tr, .tbl-stack td { display:block; width:100%; }
+            .tbl-stack tr { border-top:1px solid #f1f5f9; padding:10px 14px; }
+            .tbl-stack td { border:0; padding:2px 0; }
+        }
+        @page { size: Letter; margin: 12mm 0; }
+        @page :first { margin-top: 0; }
+        @media print {
+            body { background: #fff; }
+            .no-print { display: none !important; }
+            .reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+            main { box-shadow:none !important; margin: 0 !important; max-width: none !important; border-radius: 0 !important; border: 0 !important; background: #fff !important; }
+            .glass { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #fff !important; box-shadow: none !important; border-color: #e2e8f0 !important; }
+            .item-card { box-shadow: none !important; }
+            .orb1, .orb2, .shine { animation: none !important; }
+            .avoid, .item-card, .tbl tr, .obj div, .hallazgos div, .pasos div { break-inside: avoid; }
+            .sec-head { break-inside: avoid; break-after: avoid; }
+            .shine { background: none !important; -webkit-text-fill-color: #c7d2fe !important; color: #c7d2fe !important; }
+            .gradient-text { background: none !important; -webkit-text-fill-color: #4338ca !important; color: #4338ca !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 selection:bg-violet-200 selection:text-violet-900">
+
+    <main class="max-w-4xl mx-auto my-6 sm:my-10 glass rounded-[28px] overflow-hidden">
+
+        <!-- ============ HEADER ============ -->
+        <header class="relative overflow-hidden text-white px-7 sm:px-10 pt-8 pb-10"
+                style="background: linear-gradient(135deg,#0b1220 0%,#122043 45%,#1e3a8a 100%);">
+            <div class="orb1 absolute -top-16 -right-10 w-64 h-64 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(124,58,237,.55),transparent 70%);"></div>
+            <div class="orb2 absolute -bottom-24 -left-10 w-72 h-72 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(59,130,246,.5),transparent 70%);"></div>
+            <div class="absolute inset-0 opacity-[0.06]" style="background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:32px 32px;"></div>
+
+            <div class="relative z-10">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-8 border-b border-white/15">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl grid place-items-center shrink-0" style="background:linear-gradient(135deg,#60a5fa,#3b82f6 55%,#7c3aed);box-shadow:0 10px 24px -8px rgba(59,130,246,.7);">
+                            <svg width="26" height="26" viewBox="0 0 50 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 38 L25 15 L35 38" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.6 30 H31.4" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="15" r="3.2" fill="#fff"/><circle cx="37.5" cy="13" r="2.3" fill="#c4b5fd"/></svg>
+                        </div>
+                        <div class="leading-tight">
+                            <p class="display text-lg font-bold tracking-tight">elementoweb<span class="text-violet-300">.com</span></p>
+                            <p class="text-[11px] text-blue-200/80 tracking-wide">Desarrollo Web · IA · Automatización</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-sm sm:justify-end">
+                        <a href="mailto:info@elementoweb.com" class="text-blue-100 hover:text-white transition">info@elementoweb.com</a>
+                        <a href="https://wa.me/50761903007" target="_blank" rel="noopener" class="text-blue-100 hover:text-white transition">WhatsApp 6190-3007</a>
+                    </div>
+                </div>
+
+                <div class="pt-9">
+                    <p class="hero-eyebrow mb-4">Propuesta · Diagnóstico y rediseño de su web</p>
+                    <p class="text-sm text-blue-100/90 mb-3">Para <b class="text-white tracking-wide">ARTURO ARANGO &amp; ASOCIADOS</b> · arturoarango.com</p>
+                    <h1 class="display text-[2.3rem] sm:text-[3.15rem] font-extrabold leading-[1.03] tracking-tight max-w-[760px]">Su trayectoria merece una web <span class="shine">a su altura</span></h1>
+                </div>
+                <div class="mt-7 grid md:grid-cols-[1fr_1fr] gap-10 md:gap-8 items-center">
+                    <div>
+                        <p class="text-blue-100/90 text-[15px] leading-relaxed mb-6">Revisamos arturoarango.com página por página. Hay mucha autoridad detrás: la subdirección de AMPYME, Capital Semilla, el libro, las columnas y el podcast. Pero la web, hecha en Google Sites, no deja verla: tarda en el celular, casi no aparece en Google y no tiene una forma fácil de pedir una cita. Proponemos una web informativa nueva, rápida y a su nombre.</p>
+                        <dl class="doc-meta grid grid-cols-2 gap-px rounded-2xl overflow-hidden border border-white/15 bg-white/15">
+                            <div><dt>Propuesta para</dt><dd>Arturo Arango &amp; Asociados</dd></div>
+                            <div><dt>Referencia</dt><dd>EW-AAA-2026-01</dd></div>
+                            <div><dt>Fecha</dt><dd>2 dic 2026</dd></div>
+                            <div><dt>Válida hasta</dt><dd>16 dic 2026</dd></div>
+                        </dl>
+                    </div>
+                    <div class="relative pt-4 no-print">
+                        <div class="gauge-card" aria-label="Ilustración: puntaje de velocidad en celular hoy (52) y la meta (90 o más)">
+                            <div class="gauge-top"><span>Google Lighthouse · celular · portada</span><em>arturoarango.com</em></div>
+                            <div class="rings">
+                                <div class="ring">
+                                    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#fee2e2" stroke-width="10"/><circle cx="60" cy="60" r="50" fill="none" stroke="#ef4444" stroke-width="10" stroke-linecap="round" stroke-dasharray="163.4 314.2" transform="rotate(-90 60 60)"/><text x="60" y="70" text-anchor="middle" font-family="Bricolage Grotesque, Inter, sans-serif" font-size="32" font-weight="800" fill="#b91c1c">52</text></svg>
+                                    <p>Hoy</p>
+                                </div>
+                                <div class="ring">
+                                    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#dcfce7" stroke-width="10"/><circle cx="60" cy="60" r="50" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round" stroke-dasharray="282.8 314.2" transform="rotate(-90 60 60)"/><text x="60" y="70" text-anchor="middle" font-family="Bricolage Grotesque, Inter, sans-serif" font-size="32" font-weight="800" fill="#15803d">90+</text></svg>
+                                    <p>Meta</p>
+                                </div>
+                            </div>
+                            <div class="gauge-rows">
+                                <div><span>Contenido principal</span><span><b class="bad">47,4 s</b> → <b class="good">&lt; 2,5 s</b></span></div>
+                                <div><span>Peso de la portada</span><span><b class="bad">8,6 MB</b> → <b class="good">&lt; 1,5 MB</b></span></div>
+                                <div><span>Sin «www»</span><span><b class="bad">login de Google</b> → <b class="good">su web</b></span></div>
+                            </div>
+                        </div>
+                        <div class="gauge-toast"><span class="dot wa-pulse"></span><span><b>Nueva solicitud de cita</b><br><span style="color:#64748b">Plan de negocios · por WhatsApp</span></span></div>
+                    </div>
+                </div>
+                <p class="no-print text-[11px] text-blue-200/80 mt-5 md:text-right">Los valores de «Hoy» son mediciones reales del 2 de diciembre de 2026; la columna de la derecha es la meta.</p>
+                <nav class="toc mt-8 pt-6 border-t border-white/15 no-print" aria-label="Contenido de la propuesta">
+                    <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-blue-200/80 mb-3">En esta propuesta</p>
+                    <ul class="flex flex-wrap gap-2"><li><a href="#diagnostico"><i style="background:#ef4444"></i>Diagnóstico</a></li><li><a href="#hallazgos"><i style="background:#f59e0b"></i>Hallazgos</a></li><li><a href="#rediseno"><i style="background:#7c3aed"></i>Rediseño</a></li><li><a href="#estructura"><i style="background:#2563eb"></i>Estructura</a></li><li><a href="#inversion"><i style="background:#e11d48"></i>Inversión</a></li><li><a href="#recomendados"><i style="background:#0f766e"></i>Servicios recomendados</a></li></ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="px-7 sm:px-10 py-12">
+
+            <!-- ============ DIAGNÓSTICO ============ -->
+            <section id="diagnostico" class="mb-14">
+                <div class="reveal text-center max-w-2xl mx-auto mb-7">
+                    <h2 class="display text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Aceptable en la computadora, <span class="gradient-text">pesada en el celular</span></h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Medimos la portada con Google Lighthouse el 2 de diciembre de 2026, como la ve un visitante, y leímos el código de las 18 páginas del menú. Google usa estos mismos números para decidir a quién muestra primero.</p>
+                </div>
+                <div class="reveal obj mb-6">
+                    <div><em>Celular</em><b class="red">52<small>/100</small></b><p>Puntaje de velocidad. En computadora saca 88.</p></div>
+                    <div><em>Contenido principal</em><b class="red">47,4<small> s</small></b><p>En 4G lenta. Google pide menos de 2,5 segundos.</p></div>
+                    <div><em>Peso</em><b class="amber">8,6<small> MB</small></b><p>El 83 % son 4 imágenes del carrusel de 1,5 MB cada una.</p></div>
+                    <div><em>SEO</em><b class="amber">73<small>/100</small></b><p>Sin descripciones, sin datos estructurados y con idioma «inglés».</p></div>
+                </div>
+                <figure class="reveal avoid grid sm:grid-cols-[1fr_180px] gap-4 items-start">
+                    <img src="img/hoy-escritorio.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Captura de la portada actual de arturoarango.com en computadora: franja amarilla del libro, logo grande con el menú encima y un recuadro cargando" class="w-full h-auto rounded-2xl border border-slate-200">
+                    <img src="img/hoy-movil.webp" width="400" height="796" loading="lazy" decoding="async" alt="Captura de la portada actual en celular: el logo se corta a la derecha y la portada del libro ocupa la pantalla" class="w-full max-w-[180px] mx-auto h-auto rounded-2xl border border-slate-200">
+                    <figcaption class="sm:col-span-2 text-xs text-slate-500">Así se ve hoy, en computadora (1440 px) y en celular. Capturas del 2 de diciembre de 2026.</figcaption>
+                </figure>
+            </section>
+
+            <!-- ============ HALLAZGOS ============ -->
+            <section id="hallazgos" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Hallazgos</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Lo que hoy le cuesta clientes</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal hallazgos">
+                    <div><em class="sev-alta">El más grave</em><b>Sin «www», la web no abre</b>Quien escribe arturoarango.com sin «www» termina en la pantalla de inicio de sesión de Google, no en su web. Es un reenvío de GoDaddy hacia la dirección interna de Google Sites.</div>
+                    <div><em class="sev-alta">Grave</em><b>Pedir una cita tiene demasiados pasos</b>Para agendar hay que pagar primero y después ir a Calendly. No hay WhatsApp, teléfono ni formulario, y las páginas de servicio terminan en el newsletter, sin un botón para contactarlo.</div>
+                    <div><em class="sev-alta">Grave</em><b>Google casi no sabe quién es</b>El título de la portada es solo «arturoarango.com». Ninguna de las 18 páginas tiene descripción, no hay datos estructurados y el sitio dice estar en inglés.</div>
+                    <div><em class="sev-alta">Grave</em><b>Lo mejor de su perfil queda abajo</b>Arriba se ve la franja amarilla del libro, un logo de 310 px y «Asesor en Gestión…». AMPYME, Capital Semilla y los 24 mil emprendedores aparecen varias pantallas más abajo.</div>
+                    <div><em class="sev-media">Medio</em><b>Imágenes enormes y sin texto alternativo</b>Los banners del carrusel pesan 1,5 MB cada uno y llevan el texto incrustado, que Google no puede leer. En Metro Libre, 49 de 49 imágenes no tienen descripción.</div>
+                    <div><em class="sev-media">Medio</em><b>Su contenido trabaja para otros sitios</b>Más de 45 columnas y cerca de 100 videos solo se enlazan hacia afuera. Todo ese contenido le da posicionamiento a Metro Libre y a YouTube, no a arturoarango.com.</div>
+                    <div><em class="sev-media">Medio</em><b>Una marca dispersa</b>El azul por defecto de Google Sites, cuatro tipografías, todo el texto en negrita azul y un pie que dice «Google Sites · Report abuse». No transmite el nivel de un consultor que cobra US$ 700 la hora.</div>
+                    <div><em class="sev-seg">Privacidad</em><b>Sin aviso de privacidad</b>La web carga un chatbot externo, una cookie de Google y pagos de terceros, pero no tiene política de privacidad. En Panamá rige la Ley 81 de 2019 de protección de datos.</div>
+                </div>
+                <div class="reveal nota mt-5"><b class="text-slate-900">Lo que ya está bien y se conserva:</b> las fotos son propias (no de stock), el contenido se actualiza, los precios están publicados, Calendly y los botones de PagueloFácil funcionan y el certificado de seguridad está vigente. El problema no es el contenido, es la plataforma: Google Sites no deja cambiar títulos, descripciones, velocidad ni código.</div>
+            </section>
+
+            <!-- ============ REDISEÑO ============ -->
+            <section id="rediseno" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Rediseño</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Tres direcciones para elegir</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <p class="reveal keep text-sm text-slate-600 leading-relaxed max-w-2xl mb-6">Las tres conservan su logo 3A y su foto, y ponen arriba lo que hoy queda escondido: quién es, a quién ayuda y cómo pedir una cita. Son maquetas generadas con IA para mostrar la dirección; la web final se diseña con su logo y sus fotos originales.</p>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 overflow-hidden mb-5">
+                    <img src="img/variante-a-800.webp" srcset="img/variante-a-800.webp 800w, img/variante-a-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 832px" width="1600" height="893" loading="lazy" decoding="async" alt="Maqueta A: portada en azul marino y dorado con la foto de Arturo Arango, botones Agendar una cita y WhatsApp, franja de medios y cuatro servicios" class="w-full h-auto block">
+                    <div class="p-5 sm:p-6"><p class="text-[11px] font-bold text-blue-700 uppercase tracking-wider mb-1">Variante A · Marino y dorado</p><h3 class="display text-xl font-bold text-slate-900 mb-1">Ejecutiva, con autoridad</h3><p class="text-sm text-slate-600 leading-relaxed">Toma el azul y el dorado de su logo. Titular claro, su foto a la derecha, dos formas de contacto arriba y los medios donde aparece justo debajo.</p></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 overflow-hidden mb-5">
+                    <img src="img/variante-b-800.webp" srcset="img/variante-b-800.webp 800w, img/variante-b-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 832px" width="1600" height="893" loading="lazy" decoding="async" alt="Maqueta B: portada clara en marfil y azul con la foto de Arturo Arango, tres servicios, el libro con botón a Amazon y la sección de podcast y videos" class="w-full h-auto block">
+                    <div class="p-5 sm:p-6"><p class="text-[11px] font-bold text-violet-700 uppercase tracking-wider mb-1">Variante B · Clara y cercana</p><h3 class="display text-xl font-bold text-slate-900 mb-1">El asesor a su lado</h3><p class="text-sm text-slate-600 leading-relaxed">Fondo claro y tono cercano, pensado para el dueño de una MYPE. El libro y MYPE Tips tienen su propio espacio en la portada, no una franja amarilla.</p></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 overflow-hidden mb-5">
+                    <img src="img/variante-c-800.webp" srcset="img/variante-c-800.webp 800w, img/variante-c-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 832px" width="1600" height="893" loading="lazy" decoding="async" alt="Maqueta C: tres celulares con la portada, la página de seguros y fianzas y el formulario de contacto con botón de WhatsApp" class="w-full h-auto block">
+                    <div class="p-5 sm:p-6"><p class="text-[11px] font-bold text-teal-700 uppercase tracking-wider mb-1">Variante C · Primero el celular</p><h3 class="display text-xl font-bold text-slate-900 mb-1">Así se vería en el teléfono</h3><p class="text-sm text-slate-600 leading-relaxed">La misma línea de la variante A vista en el celular: portada, una página de servicio con cada cobertura explicada en una línea y un contacto corto con WhatsApp siempre a mano.</p></div>
+                </div>
+            </section>
+
+            <!-- ============ ESTRUCTURA ============ -->
+            <section id="estructura" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Estructura</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Una web informativa de 9 páginas</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal pasos mb-6">
+                    <div><b>Inicio</b>Quién es, a quién ayuda y cómo pedir una cita, en la primera pantalla. Medios, libro y servicios debajo.</div>
+                    <div><b>Sobre Arturo</b>Trayectoria en banca, AMPYME, Capital Semilla, gremios y medios, en una sola voz.</div>
+                    <div><b>Asesoría de negocios</b>Crédito, plan de negocios, estudio de mercado y asesoría estratégica, cada uno con lo que incluye.</div>
+                    <div><b>Seguros y fianzas</b>Socios, persona clave, vida y salud, generales y fianzas, explicados en lenguaje simple.</div>
+                    <div><b>Capacitación y conferencias</b>Temas, formatos y para qué empresas sirve, con un botón para cotizar.</div>
+                    <div><b>Mentoría 1 a 1</b>Cómo funciona el acompañamiento mensual y para quién es.</div>
+                    <div><b>Medios y libro</b>Columnas, MYPE Tips, Totalmente Seguros y el libro, ordenados en una sola página.</div>
+                    <div><b>Contacto y citas</b>Formulario corto, WhatsApp y su Calendly integrado. Los pagos siguen por PagueloFácil.</div>
+                    <div><b>Privacidad</b>Aviso de privacidad y de cookies conforme a la Ley 81 de 2019.</div>
+                </div>
+                <p class="reveal text-sm font-semibold text-slate-900 mb-3">Incluido en todas las páginas</p>
+                <div class="reveal chips"><span>Título y descripción propios</span><span>Datos estructurados (persona, servicio, libro)</span><span>Idioma español declarado</span><span>Sitemap y robots</span><span>Dominio con y sin «www»</span><span>Imágenes livianas con texto alternativo</span><span>Botón de WhatsApp</span><span>Google Analytics y Search Console a su nombre</span><span>Una sola tipografía y su paleta</span><span>Diseño para celular primero</span></div>
+            </section>
+
+            <!-- ============ PLAN ============ -->
+            <section id="plan" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Plan de trabajo</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Tres semanas, sin dejar de estar en línea</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal pasos">
+                    <div><b>Semana 1 · Diseño</b>Elige la variante. Recibimos fotos en alta resolución y el logo original. Presentamos la portada en celular y computadora.</div>
+                    <div><b>Semana 2 · Páginas y textos</b>Montamos las 9 páginas, redactamos los textos a partir de lo que ya tiene publicado y usted los revisa.</div>
+                    <div><b>Semana 3 · Publicación</b>Pruebas, dominio con y sin «www», Search Console y Analytics. Su Google Sites sigue en línea hasta el cambio.</div>
+                </div>
+            </section>
+
+            <!-- ============ INVERSIÓN ============ -->
+            <section id="inversion" class="mb-10">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Inversión</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Proyecto, desglosado</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal"><div class="bg-white/70 rounded-2xl border border-slate-100 overflow-x-auto mb-5"><table class="tbl"><thead><tr><th>#</th><th>Servicio</th><th style="text-align:right">Inversión</th></tr></thead><tbody>
+                    <tr><td><b>1</b></td><td><b>Web informativa (web empresarial)</b><small>Diseño en la variante que elija, 9 páginas, versión para celular, SEO técnico de base, datos estructurados, formulario, WhatsApp, Calendly integrado, aviso de privacidad, Analytics y Search Console, y el paso del dominio desde Google Sites.</small></td><td style="text-align:right;white-space:nowrap"><b>US$ 1,250</b></td></tr>
+                    <tr><td><b>2</b></td><td><b>Redacción de textos con IA y revisión humana</b><small>Textos nuevos de las 9 páginas a partir de lo que ya tiene publicado, en una sola voz, con título y descripción para Google en cada una.</small></td><td style="text-align:right;white-space:nowrap"><b>US$ 200</b></td></tr>
+                    <tr><td></td><td><b>Total del proyecto</b></td><td style="text-align:right;white-space:nowrap"><b>US$ 1,450</b></td></tr>
+                </tbody></table></div></div>
+            </section>
+
+            <!-- ============ RESUMEN ============ -->
+            <div class="reveal avoid sumblock rounded-[24px] p-7 sm:p-9 text-white shadow-2xl mb-14 relative overflow-hidden" style="background:linear-gradient(150deg,#0b1220,#15254d 55%,#1e3a8a);">
+                <div class="orb2 absolute -bottom-20 -right-16 w-64 h-64 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(124,58,237,.4),transparent 70%);"></div>
+                <div class="relative z-10">
+                    <h2 class="display text-2xl font-bold mb-6">Resumen de Inversión</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-xs font-semibold text-blue-300 uppercase tracking-wider mb-3">Proyecto (pago único)</h4>
+                            <div class="space-y-0.5 text-sm">
+                                <div class="flex justify-between items-center gap-4 py-2.5 border-b border-white/10"><span class="text-blue-100">Web informativa</span><span class="font-semibold whitespace-nowrap">US$ 1,250</span></div>
+                                <div class="flex justify-between items-center gap-4 py-2.5 border-b border-white/10"><span class="text-blue-100">Redacción de textos</span><span class="font-semibold whitespace-nowrap">US$ 200</span></div>
+                                <div class="flex justify-between items-center gap-4 py-2.5 border-b border-white/10"><span class="text-blue-100">ITBMS (7%)</span><span class="font-semibold whitespace-nowrap">US$ 101.50</span></div>
+                                <div class="flex justify-between items-center gap-4 py-3 mt-1"><span class="font-bold text-blue-200">Total con ITBMS</span><span class="text-xl font-bold text-blue-300 whitespace-nowrap">US$ 1,551.50</span></div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-semibold text-blue-300 uppercase tracking-wider mb-3">Para que la web esté en línea</h4>
+                            <div class="space-y-0.5 text-sm">
+                                <div class="flex justify-between items-center gap-4 py-2.5 border-b border-white/10"><span class="text-blue-100">Hosting Cloud con SSL y respaldos</span><span class="font-semibold whitespace-nowrap">US$ 350 <span class="text-xs font-normal text-blue-300/70">/año</span></span></div>
+                                <div class="flex justify-between items-center gap-4 py-2.5 border-b border-white/10"><span class="text-blue-100">Mantenimiento (opcional)</span><span class="font-semibold whitespace-nowrap">desde US$ 99 <span class="text-xs font-normal text-blue-300/70">/mes</span></span></div>
+                                <p class="text-[11px] text-blue-300/70 pt-2">El hosting es necesario al salir de Google Sites; se cobra al publicar, más ITBMS. El dominio sigue a su nombre en GoDaddy.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4" style="background:linear-gradient(135deg,rgba(59,130,246,.25),rgba(124,58,237,.25));border:1px solid rgba(255,255,255,.18);">
+                        <div>
+                            <p class="text-blue-200 text-xs uppercase tracking-wider mb-1">Para iniciar · anticipo 50%</p>
+                            <p class="display text-4xl font-extrabold shine">US$ 775.75</p>
+                            <p class="text-blue-200 text-xs mt-1 max-w-md">30% al aprobar el diseño (US$ 465.45) y 20% al publicar (US$ 310.30).</p>
+                        </div>
+                        <a href="https://wa.me/50761903007?text=Hola%2C%20vimos%20la%20propuesta%20EW-AAA-2026-01%20del%20redise%C3%B1o%20de%20arturoarango.com%20y%20queremos%20avanzar." target="_blank" rel="noopener" class="btn-primary text-white font-semibold rounded-xl px-6 py-3.5 text-sm text-center whitespace-nowrap no-print">Aceptar y comenzar →</a>
+                    </div>
+                    <p class="text-[11px] text-blue-300/70 mt-3">Precios en USD. Los tres pagos ya incluyen el ITBMS.</p>
+                </div>
+            </div>
+
+            <!-- ============ RECOMENDADOS ============ -->
+            <section id="recomendados" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Servicios recomendados · aparte</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Para cuando la web ya esté en línea</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <p class="reveal keep text-sm text-slate-600 leading-relaxed max-w-2xl mb-5">No están incluidos en el proyecto. Se contratan por separado, cuando le convenga, y cada uno se cotiza por escrito antes de empezar.</p>
+                <div class="reveal grid sm:grid-cols-2 gap-4">
+                    <div class="item-card avoid bg-white rounded-2xl p-5 border-2 border-blue-500 shadow-lg shadow-blue-500/10"><p class="text-[11px] font-bold text-violet-700 uppercase tracking-wider mb-1">Recomendado primero</p><h3 class="display text-lg font-bold text-slate-900 mb-1">Agente con IA en WhatsApp</h3><p class="display text-xl font-bold text-slate-900 mb-2">desde US$ 349 <span class="text-sm font-medium text-slate-500">/mes</span></p><p class="text-sm text-slate-600 leading-relaxed">Responde a cualquier hora, explica cada servicio y sus precios publicados, y deja la cita lista en su Calendly. Reemplaza el chatbot actual. El consumo de Meta va aparte.</p></div>
+                    <div class="item-card avoid bg-white/80 rounded-2xl p-5 border border-slate-100"><p class="text-[11px] font-bold text-blue-700 uppercase tracking-wider mb-1">Que la IA lo nombre</p><h3 class="display text-lg font-bold text-slate-900 mb-1">Auditoría de GEO</h3><p class="display text-xl font-bold text-slate-900 mb-2">US$ 490 <span class="text-sm font-medium text-slate-500">una vez</span></p><p class="text-sm text-slate-600 leading-relaxed">Qué responden ChatGPT, Gemini y Perplexity cuando alguien pregunta por un asesor de MYPE o de seguros en Panamá, y qué hacer para que lo citen.</p></div>
+                    <div class="item-card avoid bg-white/80 rounded-2xl p-5 border border-slate-100"><p class="text-[11px] font-bold text-blue-700 uppercase tracking-wider mb-1">Google y las IA, cada mes</p><h3 class="display text-lg font-bold text-slate-900 mb-1">SEO y GEO mensual</h3><p class="display text-xl font-bold text-slate-900 mb-2">US$ 850 <span class="text-sm font-medium text-slate-500">/mes</span></p><p class="text-sm text-slate-600 leading-relaxed">Ficha de Google y reseñas, contenido del mes y trabajo para aparecer en respuestas de IA, con reporte mensual. Sin permanencia.</p></div>
+                    <div class="item-card avoid bg-white/80 rounded-2xl p-5 border border-slate-100"><p class="text-[11px] font-bold text-blue-700 uppercase tracking-wider mb-1">Su contenido, en su web</p><h3 class="display text-lg font-bold text-slate-900 mb-1">Biblioteca de columnas y videos</h3><p class="display text-xl font-bold text-slate-900 mb-2">US$ 350 <span class="text-sm font-medium text-slate-500">una vez</span></p><p class="text-sm text-slate-600 leading-relaxed">Llevar las columnas de Metro Libre y Capital Financiero y los episodios de MYPE Tips a páginas propias, con resumen y su enlace original, para que el posicionamiento quede en arturoarango.com.</p></div>
+                    <div class="item-card avoid bg-white/80 rounded-2xl p-5 border border-slate-100"><p class="text-[11px] font-bold text-blue-700 uppercase tracking-wider mb-1">MyPEs Proactivas</p><h3 class="display text-lg font-bold text-slate-900 mb-1">Newsletter por correo</h3><p class="display text-xl font-bold text-slate-900 mb-2">desde US$ 200 <span class="text-sm font-medium text-slate-500">/mes</span></p><p class="text-sm text-slate-600 leading-relaxed">Pasar el newsletter a una lista propia, con suscripción desde la web y un envío al mes. La plataforma de envío se paga aparte. Precio de referencia, se confirma al cotizar.</p></div>
+                    <div class="item-card avoid bg-white/80 rounded-2xl p-5 border border-slate-100"><p class="text-[11px] font-bold text-blue-700 uppercase tracking-wider mb-1">Para redes y la web</p><h3 class="display text-lg font-bold text-slate-900 mb-1">Videos publicitarios con IA</h3><p class="display text-xl font-bold text-slate-900 mb-2">US$ 500 <span class="text-sm font-medium text-slate-500">por paquete</span></p><p class="text-sm text-slate-600 leading-relaxed">Piezas cortas para promover el libro, la mentoría o una capacitación, en formatos para Instagram, TikTok y la web.</p></div>
+                </div>
+                <p class="reveal text-xs text-slate-500 mt-4">Precios más ITBMS. Los mensuales se cobran por mes adelantado y se pueden cancelar con aviso de un mes.</p>
+            </section>
+
+            <!-- ============ CONDICIONES ============ -->
+            <div class="reveal glass rounded-2xl p-7 sm:p-8 avoid terms-box mb-8">
+                <h3 class="display text-lg font-bold text-slate-900 mb-5">Condiciones Comerciales</h3>
+                <div class="terms grid sm:grid-cols-2 gap-x-8 gap-y-4 text-sm text-slate-700">
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Pago:</strong> 50% para iniciar (US$ 775.75), 30% al aprobar el diseño (US$ 465.45) y 20% al publicar (US$ 310.30). Transferencia, tarjeta o Yappy.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Plazo:</strong> 3 semanas desde el anticipo, si las fotos y el logo original llegan en la primera semana.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Revisiones:</strong> dos rondas de cambios en el diseño y una en los textos, incluidas.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Sin apagón:</strong> su web actual sigue en línea hasta que la nueva esté aprobada. El correo de Microsoft 365 no se toca.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Propiedad:</strong> la web, el dominio, los textos y las cuentas de Analytics y Search Console son de Arturo Arango &amp; Asociados.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Garantía:</strong> 30 días después de publicar para corregir sin costo cualquier falla del trabajo entregado.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Fuera del alcance:</strong> tienda en línea, pagos dentro de la web y los servicios recomendados. Si hicieran falta, se cotizan aparte.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Validez:</strong> hasta el 16 de diciembre de 2026.</span></p>
+                </div>
+            </div>
+
+            <!-- ============ CTA ============ -->
+            <div class="reveal avoid cta-box text-center rounded-2xl p-8 sm:p-10 relative overflow-hidden" style="background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #e0e7ff;">
+                <h3 class="display text-2xl font-bold text-slate-900 mb-2">¿Cuál de las tres variantes le gusta?</h3>
+                <p class="text-sm text-slate-600 max-w-lg mx-auto mb-6">Respóndanos por WhatsApp o por correo con la letra de la variante. Con el anticipo arrancamos esa misma semana y en tres semanas su web nueva está en línea.</p>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 justify-center no-print">
+                    <a href="https://wa.me/50761903007?text=Hola%2C%20vimos%20la%20propuesta%20EW-AAA-2026-01%20del%20redise%C3%B1o%20de%20arturoarango.com.%20Nos%20gusta%20la%20variante%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl px-6 py-3.5 text-sm transition shadow-lg shadow-green-500/30">Responder por WhatsApp</a>
+                    <a href="mailto:info@elementoweb.com?subject=Propuesta%20EW-AAA-2026-01%3A%20redise%C3%B1o%20de%20arturoarango.com&amp;body=Hola%2C%20nos%20gusta%20la%20variante%20" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-semibold rounded-xl px-6 py-3.5 text-sm transition border border-slate-200">Responder por correo</a>
+                </div>
+                <p class="hidden print:block text-sm text-slate-600 mt-2">WhatsApp +507 6190-3007 · info@elementoweb.com</p>
+            </div>
+            <div class="reveal avoid sources text-[11px] text-slate-500 leading-relaxed border-t border-slate-200 pt-5 mt-10"><strong class="text-slate-600">Fuentes y supuestos.</strong> Mediciones con Google Lighthouse 13.5 en celular y computadora sobre la portada de www.arturoarango.com, el 2 de diciembre de 2026, sin sesión iniciada; el «Contenido principal» de 47,4 s es la simulación de Lighthouse en 4G lenta y cambia entre corridas. Títulos, descripciones, imágenes, datos estructurados y redirecciones salen del código público de las 18 páginas del menú leído ese mismo día. La trayectoria y los precios citados son los que publica su web. Las maquetas son ilustraciones generadas con IA a partir de su logo y su retrato publicados; no son la web final. Los valores de «Meta» son el objetivo del trabajo, no una medición. Precios de Elemento Web en dólares.</div>
+        </div>
+
+        <!-- ============ FOOTER ============ -->
+        <footer class="fullbleed-footer px-7 sm:px-10 py-8 text-white relative overflow-hidden" style="background:linear-gradient(135deg,#0b1220,#122043);">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 relative z-10">
+                <div>
+                    <p class="display font-bold">elementoweb<span class="text-violet-300">.com</span></p>
+                    <p class="text-[11px] text-blue-200/70">Documento confidencial · Propuesta para Arturo Arango &amp; Asociados · EW-AAA-2026-01</p>
+                </div>
+                <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-blue-100">
+                    <a href="mailto:info@elementoweb.com" class="hover:text-white transition">info@elementoweb.com</a>
+                    <a href="https://wa.me/50761903007" target="_blank" rel="noopener" class="hover:text-white transition whitespace-nowrap">+507 6190-3007</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <a href="https://wa.me/50761903007?text=Hola%2C%20tengo%20una%20consulta%20sobre%20la%20propuesta%20EW-AAA-2026-01%20del%20redise%C3%B1o%20de%20arturoarango.com." target="_blank" rel="noopener" class="wa-float no-print fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-green-500 grid place-items-center wa-pulse" aria-label="Escríbanos por WhatsApp">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.26-.1-.46-.15-.65.15-.19.28-.74.94-.9 1.130-.17.19-.33.21-.62.07-.29-.15-1.23-.45-2.35-1.44-.87-.78-1.45-1.730-1.62-2.020-.17-.29-.02-.44.13-.59.13-.13.29-.34.43-.5.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.15-.65-1.57-.9-2.15-.24-.57-.48-.49-.65-.5h-.56c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.4 0 1.41 1.03 2.78 1.17 2.97.14.19 2.02 3.08 4.9 4.32.68.29 1.22.47 1.63.6.69.22 1.31.19 1.81.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.34zM12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.25-1.24A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+    </a>
+
+    <script>
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transitionDelay = Math.min(i * 40, 200) + 'ms';
+            io.observe(el);
+        });
+    </script>
+</body>
+</html>

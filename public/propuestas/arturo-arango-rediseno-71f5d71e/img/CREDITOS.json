@@ -1,0 +1,9 @@
+{
+  "nota": "Maquetas generadas con IA para la propuesta EW-AAA-2026-01. Usan como referencia el logo y el retrato publicados en arturoarango.com; no son la web final.",
+  "imagenes": [
+    { "archivo": "variante-a-800.webp / variante-a-1600.webp", "modelo": "fal.ai google/nano-banana-2.1/edit", "request_ids": ["01a237cb-ba2c-7e30-8399-bc438b60e0f0", "01a237cc-b997-7a71-a339-add9095084e7"], "fecha": "2026-12-02" },
+    { "archivo": "variante-b-800.webp / variante-b-1600.webp", "modelo": "fal.ai google/nano-banana-2.1/edit", "request_ids": ["01a237cb-ba66-7d00-981e-91efc11e8d41", "01a237cc-b995-7d21-b631-7dc42fced947"], "fecha": "2026-12-02" },
+    { "archivo": "variante-c-800.webp / variante-c-1600.webp", "modelo": "fal.ai google/nano-banana-2.1/edit", "request_ids": ["01a237cb-ba61-7142-976e-38c7a352aaaf", "01a237cc-b997-7b33-9087-83d44a10e675"], "fecha": "2026-12-02" }
+  ],
+  "referencias": "Logo 3A Arturo Arango & Asociados y retrato de Arturo Arango, tomados de arturoarango.com (propiedad del cliente)."
+}

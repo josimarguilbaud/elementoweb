@@ -122,6 +122,8 @@
         .pasos b { display:block; color:#0f172a; font-size:14.5px; margin-bottom:3px; font-family:'Bricolage Grotesque', Inter, sans-serif; }
         .chips { display:flex; flex-wrap:wrap; gap:6px; }
         .chips span { font-size:12px; font-weight:500; color:#1e3a8a; background:#eff6ff; border:1px solid #dbeafe; border-radius:999px; padding:5px 10px; }
+        .diag { overflow-x:auto; }
+        @media (max-width: 640px) { .diag svg { min-width:520px; } }
         .nota { background:linear-gradient(135deg,#eff6ff,#f5f3ff); border:1px solid #e0e7ff; border-radius:16px; padding:14px 18px; font-size:13.5px; color:#334155; line-height:1.6; }
         @media (max-width: 640px) {
             .tbl-stack thead { display:none; }
@@ -186,7 +188,7 @@
                             <div><dt>Propuesta para</dt><dd>Legal Compass</dd></div>
                             <div><dt>Referencia</dt><dd>EW-LGC-2026-01 · COT-1012</dd></div>
                             <div><dt>Fecha</dt><dd>16 nov 2026</dd></div>
-                            <div><dt>Válida hasta</dt><dd>1 dic 2026</dd></div>
+                            <div><dt>Válida hasta</dt><dd>16 dic 2026</dd></div>
                         </dl>
                     </div>
                     <div class="relative pt-4 no-print">
@@ -214,7 +216,7 @@
                 <p class="no-print text-[11px] text-blue-200/80 mt-5 md:text-right">Los valores de «Hoy» son mediciones reales del 16 de noviembre de 2026; la columna de la derecha es la meta.</p>
                 <nav class="toc mt-8 pt-6 border-t border-white/15 no-print" aria-label="Contenido de la propuesta">
                     <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-blue-200/80 mb-3">En esta propuesta</p>
-                    <ul class="flex flex-wrap gap-2"><li><a href="#medicion"><i style="background:#ef4444"></i>Medición</a></li><li><a href="#hallazgos"><i style="background:#f59e0b"></i>Hallazgos</a></li><li><a href="#plugins"><i style="background:#7c3aed"></i>Plugins</a></li><li><a href="#plan"><i style="background:#2563eb"></i>Plan de trabajo</a></li><li><a href="#inversion"><i style="background:#e11d48"></i>Inversión</a></li><li><a href="#mantenimiento"><i style="background:#0f766e"></i>Mantenimiento</a></li></ul>
+                    <ul class="flex flex-wrap gap-2"><li><a href="#medicion"><i style="background:#ef4444"></i>Medición</a></li><li><a href="#hallazgos"><i style="background:#f59e0b"></i>Hallazgos</a></li><li><a href="#plugins"><i style="background:#7c3aed"></i>Plugins</a></li><li><a href="#plan"><i style="background:#2563eb"></i>Plan de trabajo</a></li><li><a href="#inversion"><i style="background:#e11d48"></i>Inversión</a></li><li><a href="#mantenimiento"><i style="background:#0f766e"></i>Mantenimiento</a></li><li><a href="#trafico"><i style="background:#3b82f6"></i>Tráfico: SEO y Google Ads</a></li></ul>
                 </nav>
             </div>
         </header>
@@ -350,6 +352,138 @@
                 <p class="reveal text-xs text-slate-500 mt-4">Los planes se cobran por mes adelantado, más ITBMS.</p>
             </section>
 
+            <!-- ============ TRÁFICO ============ -->
+            <section id="trafico" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Generación de tráfico · opcional</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Con la web rápida, que lleguen más clientes</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <p class="reveal keep text-sm text-slate-600 leading-relaxed max-w-2xl mb-6">La velocidad es la base: Google muestra primero las webs que cargan rápido, y un anuncio que lleva a una página lenta se paga y se pierde. Con esa base lista, hay dos formas de traer a quien busca un abogado: <b class="text-slate-900">SEO</b>, que construye una posición que se mantiene, y <b class="text-slate-900">Google Ads</b>, que los pone arriba desde la primera semana. Se pueden contratar por separado o juntas.</p>
+
+                <!-- Opción A: SEO -->
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 overflow-hidden mb-6">
+                    <img src="img/trafico-seo-800.webp" srcset="img/trafico-seo-800.webp 800w, img/trafico-seo-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 832px" width="1600" height="893" loading="lazy" decoding="async" alt="Ilustración: un celular muestra una búsqueda de consulta legal en línea en Panamá con Legal Compass como primer resultado y citado en una respuesta de IA" class="w-full h-auto block">
+                    <div class="p-6 sm:p-7">
+                        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-4">
+                            <div>
+                                <p class="text-[11px] font-bold text-blue-700 uppercase tracking-wider mb-1">Opción A · SEO y GEO</p>
+                                <h3 class="display text-2xl font-bold text-slate-900">Aparecer en Google y en las respuestas de IA</h3>
+                            </div>
+                            <div class="sm:text-right shrink-0">
+                                <p class="display text-2xl font-bold text-slate-900 whitespace-nowrap">US$ 850 <span class="text-sm font-medium text-slate-500">/mes</span></p>
+                                <p class="text-xs text-slate-500">más US$ 490 de arranque, una vez</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">Quien escribe «abogado en línea Panamá» o le pregunta a ChatGPT por una consulta legal ya decidió que lo necesita. El objetivo es que encuentre a Legal Compass, entre a la página de la consulta correcta y la reserve y pague ahí mismo.</p>
+                        <div class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-slate-600 mb-5">
+                            <p><b class="text-slate-900">Arranque (US$ 490):</b> auditoría de SEO y GEO con las búsquedas reales de sus clientes, la competencia y cómo los nombran hoy las IA.</p>
+                            <p><b class="text-slate-900">Mensualidad (US$ 850):</b> una página por consulta con su búsqueda principal, ficha de Google y reseñas, contenido del mes, datos estructurados y trabajo de GEO.</p>
+                            <p><b class="text-slate-900">Reporte mensual:</b> consultas, búsquedas que crecen y lo que se hará el mes siguiente. Search Console y Analytics quedan a nombre de Legal Compass.</p>
+                            <p><b class="text-slate-900">Sin permanencia:</b> se cancela con aviso de un mes. Lo publicado se queda en su web.</p>
+                        </div>
+                        <figure class="diag bg-white rounded-2xl border border-slate-100 p-4 sm:p-5">
+                            <svg viewBox="0 0 560 432" role="img" aria-labelledby="lgc-seo-title lgc-seo-desc" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+                                <title id="lgc-seo-title">Plan de SEO y GEO mes a mes</title>
+                                <desc id="lgc-seo-desc">Línea de tiempo de seis meses: auditoría en el mes 1, una página por consulta en el mes 2, ficha de Google y contenido desde el mes 3, y búsquedas competidas entre los meses 3 y 6, con reporte cada mes.</desc>
+                                <rect width="560" height="432" fill="#ffffff"/>
+                                <line x1="96" y1="36" x2="96" y2="396" stroke="#cbd5e1" stroke-width="1"/>
+                                <g font-family="'Geist Mono', monospace" font-size="11" fill="#64748b" text-anchor="end" letter-spacing="0.06em">
+                                    <text x="78" y="60">MES 1</text><text x="78" y="124">MES 2</text><text x="78" y="188">MES 3</text><text x="78" y="252">MES 4</text><text x="78" y="316">MES 5</text><text x="78" y="380">MES 6</text>
+                                </g>
+                                <g stroke="#cbd5e1" stroke-width="1"><line x1="90" y1="56" x2="102" y2="56"/><line x1="90" y1="120" x2="102" y2="120"/><line x1="90" y1="184" x2="102" y2="184"/><line x1="90" y1="248" x2="102" y2="248"/><line x1="90" y1="312" x2="102" y2="312"/><line x1="90" y1="376" x2="102" y2="376"/></g>
+                                <rect x="93" y="184" width="6" height="192" rx="3" fill="#7c3aed"/>
+                                <g fill="#ffffff" stroke="#3b82f6" stroke-width="2"><circle cx="96" cy="56" r="5"/><circle cx="96" cy="120" r="5"/></g>
+                                <circle cx="96" cy="184" r="6" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+                                <g font-family="Inter, sans-serif">
+                                    <text x="124" y="52" font-size="15" font-weight="600" fill="#0f172a">Auditoría SEO y GEO</text>
+                                    <text x="124" y="70" font-size="12" fill="#475569">Búsquedas reales, competencia y cómo los nombra la IA</text>
+                                    <text x="124" y="116" font-size="15" font-weight="600" fill="#0f172a">Una página por cada consulta</text>
+                                    <text x="124" y="134" font-size="12" fill="#475569">Videoconsulta, dictamen y Diagnóstico 360, cada una con su búsqueda</text>
+                                    <text x="124" y="180" font-size="15" font-weight="600" fill="#0f172a">Ficha de Google y contenido del mes</text>
+                                    <text x="124" y="198" font-size="12" fill="#475569">Reseñas, datos iguales en toda la web y guías que responden dudas</text>
+                                    <text x="124" y="286" font-size="15" font-weight="700" fill="#7c3aed">Búsquedas competidas</text>
+                                    <text x="124" y="304" font-size="12" fill="#475569">Plazo habitual: de 3 a 6 meses. Nadie puede garantizar posiciones.</text>
+                                    <text x="124" y="322" font-size="12" fill="#475569">Lo que llega por aquí no se paga por clic.</text>
+                                </g>
+                                <line x1="24" y1="404" x2="536" y2="404" stroke="rgba(15,23,42,0.10)" stroke-width="0.8"/>
+                                <text x="24" y="422" font-family="'Geist Mono', monospace" font-size="10" fill="#64748b" letter-spacing="0.1em">CADA MES · REPORTE CON SEARCH CONSOLE Y ANALYTICS A SU NOMBRE</text>
+                            </svg>
+                        </figure>
+                    </div>
+                </div>
+
+                <!-- Opción B: Google Ads -->
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 overflow-hidden mb-6">
+                    <img src="img/trafico-ads-800.webp" srcset="img/trafico-ads-800.webp 800w, img/trafico-ads-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 832px" width="1600" height="893" loading="lazy" decoding="async" alt="Ilustración: una laptop muestra un anuncio patrocinado de Legal Compass para la búsqueda abogado laboral Panamá, y un celular confirma una consulta reservada" class="w-full h-auto block">
+                    <div class="p-6 sm:p-7">
+                        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-4">
+                            <div>
+                                <p class="text-[11px] font-bold text-violet-700 uppercase tracking-wider mb-1">Opción B · Google Ads</p>
+                                <h3 class="display text-2xl font-bold text-slate-900">Arriba en las búsquedas desde la primera semana</h3>
+                            </div>
+                            <div class="sm:text-right shrink-0">
+                                <p class="display text-2xl font-bold text-slate-900 whitespace-nowrap">US$ 300 <span class="text-sm font-medium text-slate-500">/mes</span></p>
+                                <p class="text-xs text-slate-500">gestión; la inversión en Google va aparte</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">Campañas de búsqueda para cada consulta, con el anuncio llevando directo a la página donde se reserva y se paga. El día que se deja de pagar, el anuncio deja de salir: por eso conviene acompañarlo con SEO.</p>
+                        <div class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-slate-600 mb-5">
+                            <p><b class="text-slate-900">Primer mes:</b> montaje de la cuenta a nombre de Legal Compass, medición de cada reserva pagada como conversión, palabras clave y anuncios por consulta. Incluido en la gestión.</p>
+                            <p><b class="text-slate-900">Cada mes:</b> ajuste de búsquedas, anuncios y presupuesto según las reservas, y reporte con el costo de cada consulta conseguida.</p>
+                            <p><b class="text-slate-900">Inversión en Google:</b> la definen ustedes y se carga a su tarjeta, directo a Google, sin margen nuestro.</p>
+                            <p><b class="text-slate-900">La cuenta que importa:</b> una consulta de 60 minutos cuesta US$ 100. Conseguir cada reserva por anuncio tiene que costar menos que eso, y eso es lo que medimos.</p>
+                        </div>
+                        <figure class="diag bg-white rounded-2xl border border-slate-100 p-4 sm:p-5">
+                            <svg viewBox="0 0 600 340" role="img" aria-labelledby="lgc-ads-title lgc-ads-desc" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+                                <title id="lgc-ads-title">Del anuncio a la consulta pagada</title>
+                                <desc id="lgc-ads-desc">Embudo esquemático de Google Ads en cuatro pasos: búsqueda con intención, anuncio, página de la consulta y reserva pagada, con lo que se mide en cada paso, terminando en el costo por consulta pagada.</desc>
+                                <rect width="600" height="340" fill="#ffffff"/>
+                                <g stroke-width="1" stroke-dasharray="3,3">
+                                    <line x1="362" y1="48" x2="384" y2="48" stroke="#94a3b8"/>
+                                    <line x1="332" y1="120" x2="384" y2="120" stroke="#94a3b8"/>
+                                    <line x1="302" y1="192" x2="384" y2="192" stroke="#94a3b8"/>
+                                    <line x1="272" y1="264" x2="384" y2="264" stroke="#7c3aed"/>
+                                </g>
+                                <polygon points="30,16 370,16 345,80 55,80" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                                <polygon points="60,88 340,88 315,152 85,152" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+                                <polygon points="90,160 310,160 285,224 115,224" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+                                <polygon points="120,232 280,232 255,296 145,296" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+                                <g text-anchor="middle">
+                                    <text x="200" y="46" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Buscan un abogado</text>
+                                    <text x="200" y="64" font-family="'Geist Mono', monospace" font-size="10" fill="#64748b">«abogado laboral panamá»</text>
+                                    <text x="200" y="118" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Ven su anuncio</text>
+                                    <text x="200" y="136" font-family="'Geist Mono', monospace" font-size="10" fill="#64748b">un anuncio por consulta</text>
+                                    <text x="200" y="190" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Página de la consulta</text>
+                                    <text x="200" y="208" font-family="'Geist Mono', monospace" font-size="10" fill="#64748b">carga en menos de 2,5 s</text>
+                                    <text x="200" y="262" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#5b21b6">Reserva pagada</text>
+                                    <text x="200" y="280" font-family="'Geist Mono', monospace" font-size="10" fill="#6d28d9">LatePoint + tarjeta</text>
+                                </g>
+                                <g font-family="Inter, sans-serif" font-size="12.5">
+                                    <text x="392" y="44" font-family="'Geist Mono', monospace" font-size="9" fill="#94a3b8" letter-spacing="0.12em">MEDIMOS</text>
+                                    <text x="392" y="60" fill="#334155">Búsquedas e impresiones</text>
+                                    <text x="392" y="116" font-family="'Geist Mono', monospace" font-size="9" fill="#94a3b8" letter-spacing="0.12em">MEDIMOS</text>
+                                    <text x="392" y="132" fill="#334155">Clics y costo por clic</text>
+                                    <text x="392" y="188" font-family="'Geist Mono', monospace" font-size="9" fill="#94a3b8" letter-spacing="0.12em">MEDIMOS</text>
+                                    <text x="392" y="204" fill="#334155">Visitas que empiezan a reservar</text>
+                                    <text x="392" y="260" font-family="'Geist Mono', monospace" font-size="9" fill="#7c3aed" letter-spacing="0.12em">LO QUE DECIDE</text>
+                                    <text x="392" y="276" fill="#5b21b6" font-weight="700">Costo por consulta pagada</text>
+                                </g>
+                                <line x1="24" y1="312" x2="576" y2="312" stroke="rgba(15,23,42,0.10)" stroke-width="0.8"/>
+                                <text x="24" y="330" font-family="'Geist Mono', monospace" font-size="10" fill="#64748b" letter-spacing="0.1em">ESQUEMA: EL ANCHO DE CADA PASO NO REPRESENTA CIFRAS REALES</text>
+                            </svg>
+                        </figure>
+                    </div>
+                </div>
+
+                <!-- Resumen de las dos opciones -->
+                <div class="reveal"><div class="bg-white/70 rounded-2xl border border-slate-100 overflow-x-auto mb-5"><table class="tbl tbl-stack"><thead><tr><th>Opción</th><th style="text-align:right">Arranque</th><th style="text-align:right">Mensual</th></tr></thead><tbody>
+                    <tr><td><b>A · SEO y GEO</b><small>Resultados que se sostienen; posiciones competidas en 3 a 6 meses.</small></td><td style="text-align:right;white-space:nowrap"><b><span class="sm:hidden font-normal text-slate-500">Arranque: </span>US$ 490</b></td><td style="text-align:right;white-space:nowrap"><b><span class="sm:hidden font-normal text-slate-500">Mensual: </span>US$ 850</b></td></tr>
+                    <tr><td><b>B · Google Ads</b><small>Visitas desde la primera semana. Montaje incluido; más la inversión en Google.</small></td><td style="text-align:right;white-space:nowrap"><b><span class="sm:hidden font-normal text-slate-500">Arranque: </span>Incluido</b></td><td style="text-align:right;white-space:nowrap"><b><span class="sm:hidden font-normal text-slate-500">Mensual: </span>US$ 300</b></td></tr>
+                    <tr><td><b>A + B juntas · recomendado</b><small>Los anuncios traen reservas mientras el SEO madura; después se baja la inversión en anuncios.</small></td><td style="text-align:right;white-space:nowrap"><b><span class="sm:hidden font-normal text-slate-500">Arranque: </span>US$ 490</b></td><td style="text-align:right;white-space:nowrap"><b><span class="sm:hidden font-normal text-slate-500">Mensual: </span>US$ 1,150</b></td></tr>
+                </tbody></table></div></div>
+                <div class="reveal nota"><b class="text-slate-900">Cómo se cobra:</b> el arranque al aceptar y la mensualidad por mes adelantado, más ITBMS. Sin permanencia: se cancela con aviso de un mes. Conviene empezar cuando la web ya esté rápida, para no pagar visitas que se van antes de que cargue.</div>
+            </section>
+
             <!-- ============ CONDICIONES ============ -->
             <div class="reveal glass rounded-2xl p-7 sm:p-8 avoid terms-box mb-8">
                 <h3 class="display text-lg font-bold text-slate-900 mb-5">Condiciones Comerciales</h3>
@@ -361,7 +495,7 @@
                     <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Garantía:</strong> 30 días después de la entrega para corregir sin costo cualquier falla causada por el trabajo.</span></p>
                     <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Meta medible:</strong> 85 o más en celular y contenido principal en menos de 2,5 s, medidos con la misma herramienta. El hosting actual se mantiene.</span></p>
                     <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Fuera del alcance:</strong> rediseño, textos nuevos o cambio de hosting. Si hicieran falta, se cotizan aparte antes de hacerlos.</span></p>
-                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Validez:</strong> hasta el 1 de diciembre de 2026.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Validez:</strong> hasta el 16 de diciembre de 2026.</span></p>
                 </div>
             </div>
 
@@ -375,7 +509,7 @@
                 </div>
                 <p class="hidden print:block text-sm text-slate-600 mt-2">WhatsApp +507 6190-3007 · info@elementoweb.com</p>
             </div>
-            <div class="reveal avoid sources text-[11px] text-slate-500 leading-relaxed border-t border-slate-200 pt-5 mt-10"><strong class="text-slate-600">Fuentes y supuestos.</strong> Mediciones con Google Lighthouse en celular y computadora sobre la portada y Consulta Online de legalcompass.co, el 16 de noviembre de 2026, sin sesión iniciada. El inventario de plugins, las versiones pendientes, el tamaño de la base de datos y las revisiones salen del panel de WordPress ese mismo día. Los valores de la columna «Meta» son el objetivo del trabajo, no una medición. Precios de Elemento Web en dólares.</div>
+            <div class="reveal avoid sources text-[11px] text-slate-500 leading-relaxed border-t border-slate-200 pt-5 mt-10"><strong class="text-slate-600">Fuentes y supuestos.</strong> Mediciones con Google Lighthouse en celular y computadora sobre la portada y Consulta Online de legalcompass.co, el 16 de noviembre de 2026, sin sesión iniciada. El inventario de plugins, las versiones pendientes, el tamaño de la base de datos y las revisiones salen del panel de WordPress ese mismo día. Los valores de la columna «Meta» son el objetivo del trabajo, no una medición. Precios de Elemento Web en dólares. Las imágenes de la sección de tráfico son ilustraciones generadas con IA, no capturas reales de Google; los plazos de SEO son habituales, no una garantía de posición.</div>
         </div>
 
         <!-- ============ FOOTER ============ -->

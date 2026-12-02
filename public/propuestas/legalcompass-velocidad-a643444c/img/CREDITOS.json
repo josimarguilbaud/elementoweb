@@ -1,0 +1,7 @@
+{
+  "nota": "Ilustraciones generadas con IA para la propuesta EW-LGC-2026-01 (sección de tráfico). No son capturas reales de Google ni del sitio.",
+  "imagenes": [
+    { "archivo": "trafico-seo-800.webp / trafico-seo-1600.webp", "modelo": "fal.ai google/nano-banana-2.1", "request_id": "01a237ac-9431-7731-84f5-e195020187c9", "fecha": "2026-12-02", "licencia": "generada por Elemento Web con fal.ai; uso comercial permitido según los términos de fal" },
+    { "archivo": "trafico-ads-800.webp / trafico-ads-1600.webp", "modelo": "fal.ai google/nano-banana-2.1", "request_id": "01a237ac-9438-7280-b23c-91be8e4b540d", "fecha": "2026-12-02", "licencia": "generada por Elemento Web con fal.ai; uso comercial permitido según los términos de fal" }
+  ]
+}

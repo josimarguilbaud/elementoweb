@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotización de mejoras · Legal Compass — elementoweb.com</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --brand: #3b82f6; --brand-deep: #1e3a8a; --violet: #7c3aed; --ink: #0f172a; }
+        * { -webkit-font-smoothing: antialiased; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background: #eef2fb;
+            background-image:
+                radial-gradient(60rem 60rem at 110% -10%, rgba(124,58,237,0.10), transparent 60%),
+                radial-gradient(50rem 50rem at -15% 10%, rgba(59,130,246,0.12), transparent 55%),
+                radial-gradient(45rem 45rem at 50% 120%, rgba(37,99,235,0.08), transparent 60%);
+            background-attachment: fixed;
+        }
+        h1, h2, h3, h4, .display { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; letter-spacing: -0.02em; }
+        .gradient-text {
+            background: linear-gradient(100deg, #60a5fa, #3b82f6 45%, #7c3aed);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .glass {
+            background: rgba(255,255,255,0.72);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 20px 40px -24px rgba(30,58,138,0.28);
+        }
+        .item-card { position: relative; transition: transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s ease; overflow: hidden; }
+        .item-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(30,58,138,0.35); }
+        .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); }
+        .reveal.in { opacity: 1; transform: none; }
+        @keyframes float1 { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(20px,-16px) scale(1.08);} }
+        @keyframes float2 { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(-24px,14px) scale(1.12);} }
+        .orb1 { animation: float1 11s ease-in-out infinite; }
+        .orb2 { animation: float2 14s ease-in-out infinite; }
+        @keyframes shine { to { background-position: 200% center; } }
+        .shine {
+            background: linear-gradient(90deg,#93c5fd,#e0e7ff,#93c5fd,#c4b5fd);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        .wa-float { box-shadow: 0 14px 30px -8px rgba(22,163,74,0.6); transition: transform .25s ease, box-shadow .25s ease; }
+        .wa-float:hover { transform: translateY(-3px) scale(1.04); }
+        @keyframes waPulse { 0%{ box-shadow:0 0 0 0 rgba(34,197,94,.5);} 70%{ box-shadow:0 0 0 16px rgba(34,197,94,0);} 100%{ box-shadow:0 0 0 0 rgba(34,197,94,0);} }
+        .wa-pulse { animation: waPulse 2.4s infinite; }
+        .btn-primary {
+            background: linear-gradient(135deg,#3b82f6,#7c3aed);
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+            box-shadow: 0 14px 28px -10px rgba(59,130,246,0.7);
+        }
+        .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 20px 34px -10px rgba(124,58,237,0.6); }
+        .section-tag { background: linear-gradient(135deg,#0b1220,#1e3a8a); }
+        .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        .tbl th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #64748b; background: #f8fafc; padding: 10px 14px; border-bottom: 1px solid #e2e8f0; }
+        .tbl td { padding: 11px 14px; border-top: 1px solid #f1f5f9; vertical-align: top; color: #475569; line-height: 1.5; }
+        .tbl td b { color: #0f172a; font-weight: 600; }
+        .tbl td small { display: block; color: #64748b; font-size: 12.5px; margin-top: 2px; }
+        .act { display:inline-block; font-size:11.5px; font-weight:700; border-radius:999px; padding:3px 9px; white-space:nowrap; }
+        .act.out { background:#fee2e2; color:#991b1b; }
+        .act.on { background:#dcfce7; color:#166534; }
+        .act.rev { background:#eff6ff; color:#1e3a8a; }
+        /* ---------- hero ---------- */
+        .hero-eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:#bfdbfe; }
+        .hero-eyebrow::before { content:""; width:22px; height:1px; background:#93c5fd; }
+        .doc-meta > div { background:rgba(11,18,32,.45); padding:12px 14px; }
+        .doc-meta dt { font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#93c5fd; margin-bottom:3px; }
+        .doc-meta dd { font-size:13px; font-weight:600; color:#fff; line-height:1.3; }
+        .toc a { display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:#e0e7ff; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:7px 13px; transition:background .2s, border-color .2s; }
+        .toc a:hover { background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.3); }
+        .toc a:focus-visible { outline:2px solid #93c5fd; outline-offset:2px; }
+        .toc i { width:7px; height:7px; border-radius:2px; display:block; }
+        /* tarjeta de medición (ilustración) */
+        .gauge-card { background:#fff; color:#0f172a; border-radius:18px; overflow:hidden; box-shadow:0 34px 70px -24px rgba(2,6,23,.85), 0 0 0 1px rgba(255,255,255,.14); }
+        .gauge-top { padding:14px 16px 6px; display:flex; justify-content:space-between; align-items:center; }
+        .gauge-top span { font-size:11px; font-weight:600; color:#64748b; letter-spacing:.04em; }
+        .gauge-top em { font-style:normal; font-family:'Geist Mono', monospace; font-size:10.5px; font-weight:600; color:#1e3a8a; background:#eff6ff; border-radius:999px; padding:3px 8px; }
+        .rings { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:6px 16px 4px; }
+        .ring { text-align:center; }
+        .ring svg { width:100%; max-width:120px; height:auto; display:block; margin:0 auto; }
+        .ring p { font-size:11.5px; font-weight:600; color:#64748b; margin-top:2px; }
+        .ring b { display:block; font-family:'Bricolage Grotesque', Inter, sans-serif; font-size:13.5px; color:#0f172a; }
+        .gauge-rows { padding:8px 16px 16px; display:grid; gap:7px; }
+        .gauge-rows div { display:flex; justify-content:space-between; font-size:12.5px; color:#475569; border-top:1px solid #f1f5f9; padding-top:7px; }
+        .gauge-rows b { font-family:'Geist Mono', monospace; font-size:12px; color:#0f172a; }
+        .gauge-rows .bad { color:#b91c1c; }
+        .gauge-rows .good { color:#15803d; }
+        .gauge-toast { position:absolute; right:-12px; top:-18px; display:flex; gap:10px; align-items:flex-start; background:rgba(255,255,255,.97); color:#0f172a; border-radius:14px; padding:10px 13px; box-shadow:0 20px 40px -16px rgba(2,6,23,.75); font-size:12px; line-height:1.35; max-width:240px; }
+        .gauge-toast .dot { width:9px; height:9px; border-radius:50%; background:#22c55e; margin-top:4px; flex:none; box-shadow:0 0 0 4px rgba(34,197,94,.18); }
+        @media (max-width: 640px) { .gauge-toast { position:static; margin-top:10px; max-width:none; } }
+        /* bloques propios */
+        .obj { display:grid; gap:12px; }
+        @media (min-width: 768px) { .obj { grid-template-columns: repeat(4, 1fr); } }
+        .obj div { background:rgba(255,255,255,.75); border:1px solid #eef2f7; border-radius:18px; padding:16px 18px; }
+        .obj em { font-style:normal; font-family:'Geist Mono', monospace; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#64748b; display:block; margin-bottom:6px; }
+        .obj b { display:block; font-family:'Bricolage Grotesque', Inter, sans-serif; font-size:30px; line-height:1; color:#0f172a; margin-bottom:6px; }
+        .obj b small { font-size:14px; font-weight:600; color:#64748b; }
+        .obj b.red { color:#b91c1c; }
+        .obj b.amber { color:#b45309; }
+        .obj b.green { color:#15803d; }
+        @media (max-width: 480px) { .tbl-mant th, .tbl-mant td { padding:10px 8px; } }
+        .obj p { font-size:13px; color:#475569; line-height:1.5; }
+        .hallazgos { display:grid; gap:12px; }
+        @media (min-width: 640px) { .hallazgos { grid-template-columns: repeat(2, 1fr); } }
+        .hallazgos div { background:rgba(255,255,255,.8); border:1px solid #eef2f7; border-radius:16px; padding:16px 18px; font-size:13.5px; color:#475569; line-height:1.55; }
+        .hallazgos b { display:block; color:#0f172a; font-size:16px; margin-bottom:4px; font-family:'Bricolage Grotesque', Inter, sans-serif; }
+        .hallazgos em { font-style:normal; font-family:'Geist Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; display:inline-block; border-radius:999px; padding:3px 8px; margin-bottom:8px; }
+        .sev-alta { color:#991b1b; background:#fee2e2; }
+        .sev-media { color:#92400e; background:#fef3c7; }
+        .sev-ok { color:#166534; background:#dcfce7; }
+        .sev-seg { color:#5b21b6; background:#f5f3ff; }
+        .pasos { display:grid; gap:10px; counter-reset: paso; }
+        @media (min-width: 640px) { .pasos { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 900px) { .pasos { grid-template-columns: repeat(3, 1fr); } }
+        .pasos div { position:relative; background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:16px 16px 15px; font-size:13px; color:#475569; line-height:1.5; }
+        .pasos div::before { counter-increment: paso; content: counter(paso); display:grid; place-items:center; width:28px; height:28px; border-radius:9px; color:#fff; font-weight:800; font-size:13px; margin-bottom:10px; background:linear-gradient(135deg,#60a5fa,#3b82f6 55%,#7c3aed); }
+        .pasos b { display:block; color:#0f172a; font-size:14.5px; margin-bottom:3px; font-family:'Bricolage Grotesque', Inter, sans-serif; }
+        .chips { display:flex; flex-wrap:wrap; gap:6px; }
+        .chips span { font-size:12px; font-weight:500; color:#1e3a8a; background:#eff6ff; border:1px solid #dbeafe; border-radius:999px; padding:5px 10px; }
+        .diag { overflow-x:auto; }
+        @media (max-width: 640px) { .diag svg { min-width:520px; } }
+        .nota { background:linear-gradient(135deg,#eff6ff,#f5f3ff); border:1px solid #e0e7ff; border-radius:16px; padding:14px 18px; font-size:13.5px; color:#334155; line-height:1.6; }
+        @media (max-width: 640px) {
+            .tbl-stack thead { display:none; }
+            .tbl-stack, .tbl-stack tbody, .tbl-stack tr, .tbl-stack td { display:block; width:100%; }
+            .tbl-stack tr { border-top:1px solid #f1f5f9; padding:10px 14px; }
+            .tbl-stack td { border:0; padding:2px 0; }
+        }
+        @page { size: Letter; margin: 12mm 0; }
+        @page :first { margin-top: 0; }
+        @media print {
+            body { background: #fff; }
+            .no-print { display: none !important; }
+            .reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+            main { box-shadow:none !important; margin: 0 !important; max-width: none !important; border-radius: 0 !important; border: 0 !important; background: #fff !important; }
+            .glass { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #fff !important; box-shadow: none !important; border-color: #e2e8f0 !important; }
+            .item-card { box-shadow: none !important; }
+            .orb1, .orb2, .shine { animation: none !important; }
+            .avoid, .item-card, .tbl tr, .obj div, .hallazgos div, .pasos div { break-inside: avoid; }
+            .sec-head { break-inside: avoid; break-after: avoid; }
+            .shine { background: none !important; -webkit-text-fill-color: #c7d2fe !important; color: #c7d2fe !important; }
+            .gradient-text { background: none !important; -webkit-text-fill-color: #4338ca !important; color: #4338ca !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 selection:bg-violet-200 selection:text-violet-900">
+
+    <main class="max-w-4xl mx-auto my-6 sm:my-10 glass rounded-[28px] overflow-hidden">
+
+        <!-- ============ HEADER ============ -->
+        <header class="relative overflow-hidden text-white px-7 sm:px-10 pt-8 pb-10"
+                style="background: linear-gradient(135deg,#0b1220 0%,#122043 45%,#1e3a8a 100%);">
+            <div class="orb1 absolute -top-16 -right-10 w-64 h-64 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(124,58,237,.55),transparent 70%);"></div>
+            <div class="orb2 absolute -bottom-24 -left-10 w-72 h-72 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(59,130,246,.5),transparent 70%);"></div>
+            <div class="absolute inset-0 opacity-[0.06]" style="background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:32px 32px;"></div>
+
+            <div class="relative z-10">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-8 border-b border-white/15">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl grid place-items-center shrink-0" style="background:linear-gradient(135deg,#60a5fa,#3b82f6 55%,#7c3aed);box-shadow:0 10px 24px -8px rgba(59,130,246,.7);">
+                            <svg width="26" height="26" viewBox="0 0 50 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 38 L25 15 L35 38" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.6 30 H31.4" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="15" r="3.2" fill="#fff"/><circle cx="37.5" cy="13" r="2.3" fill="#c4b5fd"/></svg>
+                        </div>
+                        <div class="leading-tight">
+                            <p class="display text-lg font-bold tracking-tight">elementoweb<span class="text-violet-300">.com</span></p>
+                            <p class="text-[11px] text-blue-200/80 tracking-wide">Desarrollo Web · IA · Automatización</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-sm sm:justify-end">
+                        <a href="mailto:info@elementoweb.com" class="text-blue-100 hover:text-white transition">info@elementoweb.com</a>
+                        <a href="https://wa.me/50761903007" target="_blank" rel="noopener" class="text-blue-100 hover:text-white transition">WhatsApp 6190-3007</a>
+                    </div>
+                </div>
+
+                <div class="pt-9">
+                    <p class="hero-eyebrow mb-4">Cotización · Mejoras solicitadas</p>
+                    <p class="text-sm text-blue-100/90 mb-3">Para <b class="text-white tracking-wide">LEGAL COMPASS</b> · legalcompass.co</p>
+                    <h1 class="display text-[2.3rem] sm:text-[3.15rem] font-extrabold leading-[1.03] tracking-tight max-w-[760px]">Su lista, bloque por bloque: <span class="shine">qué cuesta y cuándo queda</span></h1>
+                </div>
+                <div class="mt-7 grid md:grid-cols-[1fr_1fr] gap-10 md:gap-8 items-center">
+                    <div>
+                        <p class="text-blue-100/90 text-[15px] leading-relaxed mb-6">Recibimos su documento de mejoras (30 de noviembre, revisado el 3 de diciembre). Lo revisamos punto por punto y probamos la web el 3 de diciembre. Aquí está lo que ya estaba cubierto, lo que hacemos sin costo y la cotización con fechas de cada bloque nuevo.</p>
+                        <dl class="doc-meta grid grid-cols-2 gap-px rounded-2xl overflow-hidden border border-white/15 bg-white/15">
+                            <div><dt>Cotización para</dt><dd>Legal Compass</dd></div>
+                            <div><dt>Referencia</dt><dd>EW-LGC-2026-03</dd></div>
+                            <div><dt>Fecha</dt><dd>3 dic 2026</dd></div>
+                            <div><dt>Válida hasta</dt><dd>17 dic 2026</dd></div>
+                        </dl>
+                    </div>
+                    <div class="relative pt-4 no-print">
+                        <div class="gauge-card" aria-label="Resumen de los bloques y sus precios">
+                            <div class="gauge-top"><span>Por bloque, más ITBMS</span></div>
+                            <div class="gauge-rows">
+                                <div><span>Velocidad (ya cotizada)</span><span><b class="good">US$ 900</b></span></div>
+                                <div><span>A · Web que lleva al pago</span><span><b class="good">US$ 440</b></span></div>
+                                <div><span>B · Agenda y correos</span><span><b class="good">US$ 275</b></span></div>
+                                <div><span>C · Limpieza, SEO e inglés</span><span><b class="good">US$ 770</b></span></div>
+                                <div><span>D · Medición y cookies</span><span><b class="good">US$ 275</b></span></div>
+                                <div><span>E · Yappy y PayPal</span><span><b class="good">US$ 440</b></span></div>
+                            </div>
+                        </div>
+                        <div class="gauge-toast"><span class="dot wa-pulse"></span><span><b>Reserva pagada</b><br><span style="color:#64748b">Consulta de 60 minutos</span></span></div>
+                    </div>
+                </div>
+                <nav class="toc mt-8 pt-6 border-t border-white/15 no-print" aria-label="Contenido de la cotización">
+                    <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-blue-200/80 mb-3">En esta cotización</p>
+                    <ul class="flex flex-wrap gap-2"><li><a href="#antes"><i style="background:#f59e0b"></i>Antes de cotizar</a></li><li><a href="#cubierto"><i style="background:#16a34a"></i>Ya cubierto</a></li><li><a href="#bloques"><i style="background:#2563eb"></i>Bloques A a E</a></li><li><a href="#mantenimiento"><i style="background:#7c3aed"></i>Mantenimiento</a></li><li><a href="#fechas"><i style="background:#0f766e"></i>Fechas</a></li><li><a href="#inversion"><i style="background:#ef4444"></i>Inversión</a></li></ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="px-7 sm:px-10 py-12">
+
+            <!-- ============ ANTES DE COTIZAR ============ -->
+            <section id="antes" class="mb-14">
+                <div class="reveal text-center max-w-2xl mx-auto mb-7">
+                    <h2 class="display text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Cuatro puntos que <span class="gradient-text">cambian la solución</span></h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Probamos la web el 3 de diciembre de 2026, como la ve un visitante. Casi toda su lista es correcta. Estos cuatro puntos los resolvemos distinto, y por eso cuestan menos.</p>
+                </div>
+                <div class="reveal obj mb-6">
+                    <div><em>Celular hoy</em><b class="amber">61<small> /100</small></b><p>Medición del 3 de diciembre. Ustedes midieron 63 el 26 de noviembre.</p></div>
+                    <div><em>Contenido principal</em><b class="red">8,1<small> s</small></b><p>Google pide menos de 2,5 segundos.</p></div>
+                    <div><em>Servidor</em><b class="green">70<small> ms</small></b><p>El caché de página ya está encendido. Ya no es el problema.</p></div>
+                    <div><em>Botón de agenda</em><b class="green">Funciona</b><p>Abre la agenda de LatePoint y termina en el pago.</p></div>
+                </div>
+                <div class="reveal hallazgos">
+                    <div><em class="sev-ok">Ya funciona</em><b>Los botones «Agendar consulta» sí llevan al pago</b>Su dirección es «#» porque no abren otra página: abren la ventana de LatePoint, que pide tema, resumen y documentos, después fecha y hora, y al final cobra con tarjeta. Si los enlazamos al producto 3032 como dice el punto 1.1, el cliente pagaría sin elegir fecha, que es justo el problema del punto 3.</div>
+                    <div><em class="sev-ok">Más simple</em><b>Sin Calendly ni Cal.com</b>La agenda ya ocurre antes del pago. Proponemos completarla dentro de LatePoint (país, urgencia, zona horaria, videollamada y recordatorios) en lugar de sumar otro calendario. Con dos, habría dos correos y dos registros para la misma cita.</div>
+                    <div><em class="sev-media">A confirmar</em><b>Lo que se vende son dos consultas</b>En LatePoint están la de 60 minutos a US$ 100 y la de 30 minutos a US$ 50, que son las que cobra la pasarela. El producto «45 minutos» de la tienda es un sobrante y se retira cuando confirmen los productos definitivos.</div>
+                    <div><em class="sev-media">A decidir</em><b>La tienda no forma parte del cobro</b>Ninguno de los 22 productos interviene en la reserva. Recomendamos ocultar la tienda y llevar /tienda/ a la página de la consulta, en lugar de categorizar y poner imagen a 22 productos. Si más adelante venden documentos a precio fijo, la armamos para esos.</div>
+                </div>
+                <div class="reveal nota mt-5"><b class="text-slate-900">Si prefieren la tienda completa</b> (categorías Consultas, Documentos y Empresas e imagen en cada producto), se suma al bloque C: unas 4 horas, US$ 220 más ITBMS.</div>
+            </section>
+
+            <!-- ============ YA CUBIERTO ============ -->
+            <section id="cubierto" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Ya cubierto</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Lo que ya les cotizamos o hacemos sin costo</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal"><div class="bg-white/70 rounded-2xl border border-slate-100 overflow-x-auto mb-5"><table class="tbl tbl-stack"><thead><tr><th>Su punto</th><th>Dónde está</th><th>Costo</th></tr></thead><tbody>
+                    <tr><td><b>2 · Velocidad en celular</b><small>Partículas, CSS y JavaScript sin usar, fuentes, WebP y fotos en tamaño móvil.</small></td><td>Propuesta de velocidad EW-LGC-2026-01: los cinco puntos están dentro de su alcance.</td><td style="white-space:nowrap"><b>US$ 900</b><small>ya cotizado</small></td></tr>
+                    <tr><td><b>4.4 · Retirar plugins sin uso</b></td><td>Propuesta de velocidad, tabla de plugins.</td><td><b>Incluido</b></td></tr>
+                    <tr><td><b>4.3 · Usuario «admin» y doble factor</b></td><td>Lo sumamos a la actualización segura de la propuesta de velocidad.</td><td><b>Sin costo adicional</b></td></tr>
+                    <tr><td><b>4.1 · Reembolso de US$ 3.21 y limpieza de pruebas</b></td><td>Informe de pago EW-LGC-2026-02. Se hace cuando Banco General confirme la validación.</td><td><b>Sin costo</b></td></tr>
+                    <tr><td><b>4.2 · ITBMS de las consultas</b></td><td>Informe de pago. Lo activamos el mismo día que nos digan si va incluido o desglosado.</td><td><b>Sin costo</b></td></tr>
+                </tbody></table></div></div>
+                <div class="reveal nota"><b class="text-slate-900">La velocidad, con la medición de hoy.</b> Desde nuestra propuesta del 16 de noviembre el caché de página quedó encendido: el servidor pasó de 2,1 s a 70 ms. Lo que frena la web hoy es lo que ustedes señalan: el fondo de partículas del bloque principal y los complementos de Elementor. El alcance y el precio se mantienen, la meta sigue siendo 85 o más en celular y les compartimos el PageSpeed móvil antes y después de cada cambio, como piden.</div>
+            </section>
+
+            <!-- ============ BLOQUES ============ -->
+            <section id="bloques" class="mb-14">
+                <div class="reveal text-center max-w-2xl mx-auto mb-8">
+                    <h2 class="display text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Lo nuevo, <span class="gradient-text">en cinco bloques</span></h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Cada bloque se contrata por separado. El precio sale de las horas estimadas a US$ 55 la hora, y cada bloque dice qué puntos de su documento cubre.</p>
+                </div>
+
+                <!-- A -->
+                <div class="reveal sec-head mb-5">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Bloque A · su sección 1</span></div>
+                    <div class="flex items-center gap-3"><h3 class="display text-xl sm:text-2xl font-bold text-slate-900">Que la web lleve al pago</h3><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 p-5 sm:p-6 mb-4">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><p class="text-[11px] font-bold text-blue-700 uppercase tracking-wider">Esta semana · 8 horas</p><p class="display text-2xl font-bold text-slate-900">US$ 440 <span class="text-sm font-medium text-slate-500">pago único</span></p></div>
+                    <p class="text-sm text-slate-600 leading-relaxed">Que todo lo visible empuje a reservar, que no quede nada a medio hacer y que el pago cumpla lo que piden Visa y Mastercard.</p>
+                </div>
+                <div class="reveal pasos mb-4">
+                    <div><b>Precio y botón arriba</b>«Pagar y agendar» con el precio en la primera pantalla de la portada, abriendo la consulta en LatePoint.</div>
+                    <div><b>Botones sin destino</b>«Aplicar al Diagnóstico 360», «Solicitar cotización» y «Solicitar servicio» van a WhatsApp con el servicio ya escrito.</div>
+                    <div><b>Nada a medio hacer</b>Fuera el bloque con Lorem ipsum en las cuatro páginas y los dos idiomas, y los caracteres «X» y «A文».</div>
+                    <div><b>Tienda en orden</b>Productos a 0.00 y el «OLD» ocultos, el de 45 minutos retirado y /tienda/ llevando a la consulta.</div>
+                    <div><b>WhatsApp flotante</b>En todas las páginas, en español y en inglés.</div>
+                    <div><b>Políticas y checkout</b>Privacidad, Términos, Reembolsos y Cookies publicadas con sus textos, enlaces del pie conectados, casilla obligatoria de aceptación y otra opcional para promociones.</div>
+                </div>
+                <div class="reveal chips mb-12"><span>Cubre sus puntos 1.1 a 1.9</span><span>Legal Compass envía los textos de las políticas</span><span>Se publican en los idiomas en que lleguen</span></div>
+
+                <!-- B -->
+                <div class="reveal sec-head mb-5">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Bloque B · su sección 3</span></div>
+                    <div class="flex items-center gap-3"><h3 class="display text-xl sm:text-2xl font-bold text-slate-900">Agenda y correos completos</h3><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 p-5 sm:p-6 mb-4">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><p class="text-[11px] font-bold text-blue-700 uppercase tracking-wider">Esta semana · 5 horas</p><p class="display text-2xl font-bold text-slate-900">US$ 275 <span class="text-sm font-medium text-slate-500">pago único</span></p></div>
+                    <p class="text-sm text-slate-600 leading-relaxed">La agenda ya existe y ya va antes del pago. Lo que falta es que el cliente sepa todo lo que necesita sin escribirles, y que los correos lleguen.</p>
+                </div>
+                <div class="reveal pasos mb-4">
+                    <div><b>Cuatro preguntas</b>El formulario ya pide tema y documentos. Sumamos país y urgencia.</div>
+                    <div><b>Su hora, no la nuestra</b>El calendario muestra los horarios en la zona horaria del cliente.</div>
+                    <div><b>Videollamada sola</b>Cada cita crea su enlace de Google Meet o Zoom.</div>
+                    <div><b>Correos que guían</b>Confirmación con fecha, enlace, qué preparar y cómo reprogramar, y recordatorios 24 horas y 1 hora antes.</div>
+                    <div><b>Que lleguen</b>SPF, DKIM y DMARC del dominio, y prueba real de que los correos caen en la bandeja de entrada.</div>
+                </div>
+                <div class="reveal chips mb-12"><span>Cubre sus puntos 3.1 a 3.4</span><span>Todo dentro de LatePoint</span><span>Si hace falta un complemento pago de LatePoint, su licencia va aparte y se avisa antes</span></div>
+
+                <!-- C -->
+                <div class="reveal sec-head mb-5">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Bloque C · sus secciones 5 y 7</span></div>
+                    <div class="flex items-center gap-3"><h3 class="display text-xl sm:text-2xl font-bold text-slate-900">Limpieza, SEO e inglés</h3><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 p-5 sm:p-6 mb-4">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><p class="text-[11px] font-bold text-blue-700 uppercase tracking-wider">Próximas 2 semanas · 14 horas</p><p class="display text-2xl font-bold text-slate-900">US$ 770 <span class="text-sm font-medium text-slate-500">pago único</span></p></div>
+                    <p class="text-sm text-slate-600 leading-relaxed">Lo que Google ve de la web, lo que lee quien llega en inglés y los textos que hoy restan confianza. Cubre su sección 5 y los ajustes de la revisión del 3 de diciembre.</p>
+                </div>
+                <div class="reveal pasos mb-4">
+                    <div><b>Lo que Google no debe ver</b>/test/, /hello-world/ y customer-cabinet fuera o en noindex; carrito, pago y Mi cuenta en noindex; mapa del sitio reenviado en Search Console.</div>
+                    <div><b>Direcciones limpias</b>Una sola página de contacto, y /nosotros-lecalcompass/, /contacto-2026/ y /en/home-2/ corregidas con redirección 301.</div>
+                    <div><b>SEO de base</b>Imagen para compartir, textos alternativos en todas las imágenes y datos estructurados de servicio legal.</div>
+                    <div><b>Inglés de verdad</b>Pie traducido, título y descripción para Google, «Learn More» y los cuatro pasos hacia /en/online-consultation/ y los espacios después de punto.</div>
+                    <div><b>Textos sin errores</b>Ortografía en los dos idiomas, Nosotros, íconos cruzados y «Más información» en Consulta Online, título duplicado y la foto real del equipo en lugar de la imagen de Copilot.</div>
+                    <div><b>Consultas claras</b>Cada consulta dice qué incluye, qué no, el entregable, el plazo y qué pasa al pagar; cuatro preguntas frecuentes con datos estructurados; formulario corto y mapa en Contacto.</div>
+                </div>
+                <div class="reveal chips mb-12"><span>Redactamos las fichas de consulta y las preguntas frecuentes</span><span>Ustedes aprueban antes de publicar</span><span>Diagnóstico 360 según lo que decidan</span><span>Foto del equipo: la envían ustedes</span></div>
+
+                <!-- D -->
+                <div class="reveal sec-head mb-5">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Bloque D · su sección 6</span></div>
+                    <div class="flex items-center gap-3"><h3 class="display text-xl sm:text-2xl font-bold text-slate-900">Medición y cookies</h3><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 p-5 sm:p-6 mb-4">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><p class="text-[11px] font-bold text-blue-700 uppercase tracking-wider">Diciembre · 5 horas</p><p class="display text-2xl font-bold text-slate-900">US$ 275 <span class="text-sm font-medium text-slate-500">pago único</span></p></div>
+                    <p class="text-sm text-slate-600 leading-relaxed">Saber de dónde viene cada consulta pagada, con el permiso del visitante. Va al final, con la web ya rápida y limpia, para medir lo que queda.</p>
+                </div>
+                <div class="reveal pasos mb-4">
+                    <div><b>Aviso de cookies</b>Complianz o CookieYes en su versión gratuita, bloqueando la analítica hasta que el visitante acepte.</div>
+                    <div><b>Google Analytics 4</b>Con el evento de compra de WooCommerce y el modo de consentimiento de Google.</div>
+                    <div><b>Píxel de Meta</b>Con el mismo evento de compra.</div>
+                    <div><b>Prueba real</b>Una compra de prueba para confirmar que el evento llega a los dos.</div>
+                </div>
+                <div class="reveal chips mb-12"><span>Cubre sus puntos 6.1 a 6.3</span><span>Cuentas a nombre de Legal Compass</span><span>Si contratan Google Ads, la misma medición sirve para los anuncios</span></div>
+
+                <!-- E -->
+                <div class="reveal sec-head mb-5">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Bloque E · su punto 4.5</span></div>
+                    <div class="flex items-center gap-3"><h3 class="display text-xl sm:text-2xl font-bold text-slate-900">Yappy y PayPal</h3><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 p-5 sm:p-6 mb-4">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><p class="text-[11px] font-bold text-blue-700 uppercase tracking-wider">Enero · 8 horas</p><p class="display text-2xl font-bold text-slate-900">US$ 440 <span class="text-sm font-medium text-slate-500">pago único, estimado</span></p></div>
+                    <p class="text-sm text-slate-600 leading-relaxed">Dos formas de pago más junto a la tarjeta. Es un estimado: lo confirmamos cuando veamos lo que pide Banco General para conectar Yappy.</p>
+                </div>
+                <div class="reveal pasos mb-4">
+                    <div><b>Yappy</b>Botón de pago de Banco General en WooCommerce, con las credenciales de su comercio Yappy.</div>
+                    <div><b>PayPal</b>Con el plugin oficial PayPal Payments para WooCommerce.</div>
+                    <div><b>Probado de verdad</b>Una compra real y su reembolso con cada uno, con el ITBMS revisado.</div>
+                </div>
+                <div class="reveal chips"><span>Las comisiones las cobra cada plataforma</span><span>Legal Compass abre sus cuentas de comercio</span><span>Desde el 11 de enero</span></div>
+            </section>
+
+            <!-- ============ MANTENIMIENTO ============ -->
+            <section id="mantenimiento" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Su pregunta</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">¿Qué cubre el mantenimiento mensual?</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <p class="reveal text-sm sm:text-base text-slate-600 leading-relaxed mb-5">Respuesta corta: ningún bloque de este documento. Son arreglos que se hacen una vez. El mantenimiento sirve para que, una vez hechos, no se vuelvan a romper.</p>
+                <div class="reveal"><div class="bg-white/70 rounded-2xl border border-slate-100 overflow-x-auto mb-5"><table class="tbl tbl-mant"><thead><tr><th>Cada mes</th><th>Básico<br>US$ 59</th><th>Prioritario<br>US$ 99</th></tr></thead><tbody>
+                    <tr><td><b>Actualizaciones</b><small>WordPress y plugins, con una compra de prueba después.</small></td><td>Sí</td><td>Sí</td></tr>
+                    <tr><td><b>Respaldos, monitoreo de caídas y SSL</b></td><td>Sí</td><td>Sí</td></tr>
+                    <tr><td><b>Usuarios del panel y doble factor al día</b></td><td>Sí</td><td>Sí</td></tr>
+                    <tr><td><b>Cambios pequeños</b><small>Un texto, un precio, una consulta nueva.</small></td><td>Ajustes menores</td><td>1 hora al mes</td></tr>
+                    <tr><td><b>Revisión de velocidad en el reporte</b></td><td>—</td><td>Sí</td></tr>
+                    <tr><td><b>Respuesta</b></td><td>Horario laboral</td><td>El mismo día</td></tr>
+                </tbody></table></div></div>
+                <div class="reveal nota">Para una web que cobra en línea recomendamos el <b class="text-slate-900">Prioritario</b>, desde el mes siguiente a la entrega. Se cobra por mes adelantado, más ITBMS, y se cancela cuando quieran.</div>
+            </section>
+
+            <!-- ============ FECHAS ============ -->
+            <section id="fechas" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Fechas</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Su orden de prioridad, con fecha</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal"><div class="bg-white/70 rounded-2xl border border-slate-100 overflow-x-auto mb-5"><table class="tbl tbl-stack"><thead><tr><th>Fechas</th><th>Bloque</th><th>Lo que necesitamos de ustedes</th></tr></thead><tbody>
+                    <tr><td><b>7 al 11 dic</b></td><td><b>A · Web que lleva al pago</b> y <b>B · Agenda y correos</b><small>Lo que marcaron para esta semana.</small></td><td>Textos de las políticas, productos y precios definitivos.</td></tr>
+                    <tr><td><b>14 al 18 dic</b></td><td><b>Velocidad</b><small>Cinco días hábiles, con PageSpeed antes y después de cada cambio.</small></td><td>—</td></tr>
+                    <tr><td><b>14 al 23 dic</b></td><td><b>C · Limpieza, SEO e inglés</b><small>En paralelo con la velocidad.</small></td><td>Foto real del equipo y decisión sobre el Diagnóstico 360.</td></tr>
+                    <tr><td><b>28 al 30 dic</b></td><td><b>D · Medición y cookies</b></td><td>Acceso a Google Analytics y a Meta.</td></tr>
+                    <tr><td><b>Desde el 11 ene</b></td><td><b>E · Yappy y PayPal</b></td><td>Cuentas de comercio de Yappy y PayPal.</td></tr>
+                    <tr><td><b>Cuando decidan</b></td><td><b>ITBMS</b> (sin costo)</td><td>Respuesta de su contador.</td></tr>
+                </tbody></table></div></div>
+                <div class="reveal nota">Las fechas cuentan desde el anticipo del lunes 7 de diciembre. Si llega después, corren igual desde ese día. El orden importa: primero los botones y la limpieza, después la velocidad, y la medición al final, con la web ya terminada.</div>
+            </section>
+
+            <!-- ============ INVERSIÓN ============ -->
+            <section id="inversion" class="mb-10">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Inversión</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Cada bloque, por separado</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal"><div class="bg-white/70 rounded-2xl border border-slate-100 overflow-x-auto mb-5"><table class="tbl"><thead><tr><th>Bloque</th><th style="text-align:right">Precio</th></tr></thead><tbody>
+                    <tr><td><b>Velocidad y actualización segura</b><small>Propuesta EW-LGC-2026-01, ahora con doble factor y usuario «admin». Con ITBMS: US$ 963.</small></td><td style="text-align:right;white-space:nowrap"><b>US$ 900</b></td></tr>
+                    <tr><td><b>A · Que la web lleve al pago</b><small>8 horas. Con ITBMS: US$ 470.80.</small></td><td style="text-align:right;white-space:nowrap"><b>US$ 440</b></td></tr>
+                    <tr><td><b>B · Agenda y correos completos</b><small>5 horas. Con ITBMS: US$ 294.25.</small></td><td style="text-align:right;white-space:nowrap"><b>US$ 275</b></td></tr>
+                    <tr><td><b>C · Limpieza, SEO e inglés</b><small>14 horas. Con ITBMS: US$ 823.90.</small></td><td style="text-align:right;white-space:nowrap"><b>US$ 770</b></td></tr>
+                    <tr><td><b>D · Medición y cookies</b><small>5 horas. Con ITBMS: US$ 294.25.</small></td><td style="text-align:right;white-space:nowrap"><b>US$ 275</b></td></tr>
+                    <tr><td><b>E · Yappy y PayPal</b><small>8 horas, estimado. Con ITBMS: US$ 470.80. Enero.</small></td><td style="text-align:right;white-space:nowrap"><b>US$ 440</b></td></tr>
+                    <tr><td><b>Reembolso, limpieza de pruebas e ITBMS</b><small>Compromisos del informe de pago.</small></td><td style="text-align:right;white-space:nowrap"><b>Sin costo</b></td></tr>
+                </tbody></table></div></div>
+            </section>
+
+            <!-- ============ RESUMEN ============ -->
+            <div class="reveal avoid sumblock rounded-[24px] p-7 sm:p-9 text-white shadow-2xl mb-14 relative overflow-hidden" style="background:linear-gradient(150deg,#0b1220,#15254d 55%,#1e3a8a);">
+                <div class="orb2 absolute -bottom-20 -right-16 w-64 h-64 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(124,58,237,.4),transparent 70%);"></div>
+                <div class="relative z-10">
+                    <h2 class="display text-2xl font-bold mb-6">Tres formas de empezar</h2>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="rounded-2xl p-5" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">Esta semana</p>
+                            <h3 class="display text-lg font-bold mb-1">Lo urgente</h3>
+                            <p class="text-sm text-blue-100 mb-3">Bloques A y B: la web lleva al pago y la cita queda completa.</p>
+                            <p class="display text-xl font-bold">US$ 765.05</p>
+                            <p class="text-[11px] text-blue-300/80">con ITBMS</p>
+                        </div>
+                        <div class="rounded-2xl p-5" style="background:linear-gradient(135deg,rgba(59,130,246,.3),rgba(124,58,237,.3));border:1px solid rgba(255,255,255,.25);">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-violet-200 mb-1">Recomendado</p>
+                            <h3 class="display text-lg font-bold mb-1">Diciembre completo</h3>
+                            <p class="text-sm text-blue-100 mb-3">Velocidad y bloques A, B, C y D: toda su lista de diciembre, en orden.</p>
+                            <p class="display text-xl font-bold shine">US$ 2,846.20</p>
+                            <p class="text-[11px] text-blue-300/80">con ITBMS</p>
+                        </div>
+                        <div class="rounded-2xl p-5" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">Con enero</p>
+                            <h3 class="display text-lg font-bold mb-1">Todo</h3>
+                            <p class="text-sm text-blue-100 mb-3">Diciembre completo más Yappy y PayPal en enero.</p>
+                            <p class="display text-xl font-bold">US$ 3,317</p>
+                            <p class="text-[11px] text-blue-300/80">con ITBMS; el bloque E es estimado</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4" style="background:linear-gradient(135deg,rgba(59,130,246,.25),rgba(124,58,237,.25));border:1px solid rgba(255,255,255,.18);">
+                        <div>
+                            <p class="text-blue-200 text-xs uppercase tracking-wider mb-1">Para iniciar «Diciembre completo» · anticipo 50%</p>
+                            <p class="display text-4xl font-extrabold shine">US$ 1,423.10</p>
+                            <p class="text-blue-200 text-xs mt-1 max-w-md">El otro 50% (US$ 1,423.10) al terminar el bloque D, con el informe de velocidad de antes y después.</p>
+                        </div>
+                        <a href="https://wa.me/50761903007?text=Hola%2C%20revisamos%20la%20cotizaci%C3%B3n%20EW-LGC-2026-03%20de%20Legal%20Compass%20y%20queremos%20empezar." target="_blank" rel="noopener" class="btn-primary text-white font-semibold rounded-xl px-6 py-3.5 text-sm text-center whitespace-nowrap no-print">Aceptar y comenzar →</a>
+                    </div>
+                    <p class="text-[11px] text-blue-300/70 mt-3">Precios en USD. Los montos de esta caja ya incluyen el ITBMS.</p>
+                </div>
+            </div>
+
+            <!-- ============ CONDICIONES ============ -->
+            <div class="reveal glass rounded-2xl p-7 sm:p-8 avoid terms-box mb-8">
+                <h3 class="display text-lg font-bold text-slate-900 mb-5">Condiciones Comerciales</h3>
+                <div class="terms grid sm:grid-cols-2 gap-x-8 gap-y-4 text-sm text-slate-700">
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Pago por bloque:</strong> 50% para iniciar y 50% a la entrega de ese bloque. En «Diciembre completo», US$ 1,423.10 al iniciar y US$ 1,423.10 al terminar.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Formas de pago:</strong> transferencia, tarjeta o Yappy. Todos los precios, más ITBMS.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Lo que aporta Legal Compass:</strong> textos de las políticas, decisión del ITBMS, productos y precios definitivos, foto del equipo e idoneidad de los abogados (tarea 10 de su resumen).</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Respaldo:</strong> copia completa antes de cada bloque. La web sigue recibiendo reservas mientras trabajamos.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Licencias:</strong> si algún paso necesita un complemento pago (LatePoint, aviso de cookies), lo avisamos antes y su costo va aparte.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Garantía:</strong> 30 días después de cada entrega para corregir sin costo cualquier falla causada por el trabajo.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Fuera del alcance:</strong> rediseño, traducción de las políticas y la tienda con categorías e imágenes. Si hacen falta, se cotizan antes.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Validez:</strong> hasta el 17 de diciembre de 2026. La propuesta de velocidad queda con esta misma fecha.</span></p>
+                </div>
+            </div>
+
+            <!-- ============ CTA ============ -->
+            <div class="reveal avoid cta-box text-center rounded-2xl p-8 sm:p-10 relative overflow-hidden" style="background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #e0e7ff;">
+                <h3 class="display text-2xl font-bold text-slate-900 mb-2">¿Arrancamos el lunes 7?</h3>
+                <p class="text-sm text-slate-600 max-w-lg mx-auto mb-6">Respóndannos con los bloques que eligen. Con el anticipo y los textos de las políticas, esa misma semana la web lleva al pago.</p>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 justify-center no-print">
+                    <a href="https://wa.me/50761903007?text=Hola%2C%20revisamos%20la%20cotizaci%C3%B3n%20EW-LGC-2026-03%20de%20Legal%20Compass%20y%20elegimos%20los%20bloques%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl px-6 py-3.5 text-sm transition shadow-lg shadow-green-500/30">Responder por WhatsApp</a>
+                    <a href="mailto:info@elementoweb.com?subject=Cotizaci%C3%B3n%20EW-LGC-2026-03%3A%20Legal%20Compass" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-semibold rounded-xl px-6 py-3.5 text-sm transition border border-slate-200">Responder por correo</a>
+                </div>
+                <p class="hidden print:block text-sm text-slate-600 mt-2">WhatsApp +507 6190-3007 · info@elementoweb.com</p>
+            </div>
+            <div class="reveal avoid sources text-[11px] text-slate-500 leading-relaxed border-t border-slate-200 pt-5 mt-10"><strong class="text-slate-600">Fuentes y supuestos.</strong> Documento «Legal Compass: mejoras solicitadas a Evolution PMC» del 30 de noviembre de 2026, con la revisión del 3 de diciembre. Dos mediciones con Google Lighthouse en celular sobre la portada de legalcompass.co el 3 de diciembre de 2026 (60 y 61 puntos; contenido principal entre 8,1 y 8,7 s; servidor entre 70 y 80 ms). Prueba del botón «Agendar consulta» de la portada el mismo día. Los precios salen de horas estimadas a US$ 55 la hora; el del bloque E es un estimado que se confirma con los requisitos de Banco General para Yappy. Las fechas suponen el anticipo el 7 de diciembre. Precios de Elemento Web en dólares, más ITBMS.</div>
+        </div>
+
+        <!-- ============ FOOTER ============ -->
+        <footer class="fullbleed-footer px-7 sm:px-10 py-8 text-white relative overflow-hidden" style="background:linear-gradient(135deg,#0b1220,#122043);">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 relative z-10">
+                <div>
+                    <p class="display font-bold">elementoweb<span class="text-violet-300">.com</span></p>
+                    <p class="text-[11px] text-blue-200/70">Documento confidencial · Cotización para Legal Compass · EW-LGC-2026-03</p>
+                </div>
+                <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-blue-100">
+                    <a href="mailto:info@elementoweb.com" class="hover:text-white transition">info@elementoweb.com</a>
+                    <a href="https://wa.me/50761903007" target="_blank" rel="noopener" class="hover:text-white transition whitespace-nowrap">+507 6190-3007</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <a href="https://wa.me/50761903007?text=Hola%2C%20tengo%20una%20consulta%20sobre%20la%20cotizaci%C3%B3n%20EW-LGC-2026-03%20de%20Legal%20Compass." target="_blank" rel="noopener" class="wa-float no-print fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-green-500 grid place-items-center wa-pulse" aria-label="Escríbanos por WhatsApp">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.26-.1-.46-.15-.65.15-.19.28-.74.94-.9 1.130-.17.19-.33.21-.62.07-.29-.15-1.23-.45-2.35-1.44-.87-.78-1.45-1.730-1.62-2.020-.17-.29-.02-.44.13-.59.13-.13.29-.34.43-.5.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.15-.65-1.57-.9-2.15-.24-.57-.48-.49-.65-.5h-.56c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.4 0 1.41 1.03 2.78 1.17 2.97.14.19 2.02 3.08 4.9 4.32.68.29 1.22.47 1.63.6.69.22 1.31.19 1.81.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.34zM12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.25-1.24A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+    </a>
+
+    <script>
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transitionDelay = Math.min(i * 40, 200) + 'ms';
+            io.observe(el);
+        });
+    </script>
+</body>
+</html>

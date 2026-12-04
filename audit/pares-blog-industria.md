@@ -11,7 +11,7 @@ Las 30 páginas de `/industrias/` tienen una guía de blog cada una (creadas el 
 1. Con 8–12 semanas de datos, comparar por sector: consultas, clics e impresiones de cada URL del par.
 2. Si las dos compiten por las mismas consultas y una gana con claridad → diferenciar la otra (ángulo distinto, ejemplos propios) antes de plantear fusión.
 3. Fusionar solo pares sin utilidad diferenciada, con 301 directa, mapa origen→destino, enlaces/schema/sitemap actualizados y aprobación explícita.
-4. Empezar por turismo, logística y contabilidad: son los sectores donde hay proyectos propios que aportar (San Blas Full, Panama International Movers, KL Contable) y casos enlazables.
+4. Empezar por turismo, logística y contabilidad: son los sectores donde hay proyectos de clientes que aportar (San Blas Full, Panama International Movers, KL Contable) y casos enlazables.
 
 ## Pares detectados (palabras en el HTML de cada página)
 | Industria | Palabras industria | Guía de blog | Palabras blog |

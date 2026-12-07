@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NousCRM explicado para KL Contable — elementoweb.com</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --brand: #3b82f6; --brand-deep: #1e3a8a; --violet: #7c3aed; --ink: #0f172a; }
+        * { -webkit-font-smoothing: antialiased; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background: #eef2fb;
+            background-image:
+                radial-gradient(60rem 60rem at 110% -10%, rgba(124,58,237,0.10), transparent 60%),
+                radial-gradient(50rem 50rem at -15% 10%, rgba(59,130,246,0.12), transparent 55%),
+                radial-gradient(45rem 45rem at 50% 120%, rgba(37,99,235,0.08), transparent 60%);
+            background-attachment: fixed;
+        }
+        h1, h2, h3, h4, .display { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; letter-spacing: -0.02em; }
+        .gradient-text {
+            background: linear-gradient(100deg, #60a5fa, #3b82f6 45%, #7c3aed);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .glass {
+            background: rgba(255,255,255,0.72);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 20px 40px -24px rgba(30,58,138,0.28);
+        }
+        .item-card { position: relative; transition: transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s ease; overflow: hidden; }
+        .item-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(30,58,138,0.35); }
+        .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); }
+        .reveal.in { opacity: 1; transform: none; }
+        @keyframes float1 { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(20px,-16px) scale(1.08);} }
+        @keyframes float2 { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(-24px,14px) scale(1.12);} }
+        .orb1 { animation: float1 11s ease-in-out infinite; }
+        .orb2 { animation: float2 14s ease-in-out infinite; }
+        @keyframes shine { to { background-position: 200% center; } }
+        .shine {
+            background: linear-gradient(90deg,#93c5fd,#e0e7ff,#93c5fd,#c4b5fd);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        .wa-float { box-shadow: 0 14px 30px -8px rgba(22,163,74,0.6); transition: transform .25s ease, box-shadow .25s ease; }
+        .wa-float:hover { transform: translateY(-3px) scale(1.04); }
+        @keyframes waPulse { 0%{ box-shadow:0 0 0 0 rgba(34,197,94,.5);} 70%{ box-shadow:0 0 0 16px rgba(34,197,94,0);} 100%{ box-shadow:0 0 0 0 rgba(34,197,94,0);} }
+        .wa-pulse { animation: waPulse 2.4s infinite; }
+        .btn-primary {
+            background: linear-gradient(135deg,#3b82f6,#7c3aed);
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+            box-shadow: 0 14px 28px -10px rgba(59,130,246,0.7);
+        }
+        .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 20px 34px -10px rgba(124,58,237,0.6); }
+        .section-tag { background: linear-gradient(135deg,#0b1220,#1e3a8a); }
+        .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        .tbl th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #64748b; background: #f8fafc; padding: 10px 14px; border-bottom: 1px solid #e2e8f0; }
+        .tbl td { padding: 11px 14px; border-top: 1px solid #f1f5f9; vertical-align: top; color: #475569; line-height: 1.5; }
+        .tbl td b { color: #0f172a; font-weight: 600; }
+        .tbl td small { display: block; color: #64748b; font-size: 12.5px; margin-top: 2px; }
+        .act { display:inline-block; font-size:11.5px; font-weight:700; border-radius:999px; padding:3px 9px; white-space:nowrap; }
+        .act.out { background:#fee2e2; color:#991b1b; }
+        .act.on { background:#dcfce7; color:#166534; }
+        .act.rev { background:#eff6ff; color:#1e3a8a; }
+        /* ---------- hero ---------- */
+        .hero-eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:#bfdbfe; }
+        .hero-eyebrow::before { content:""; width:22px; height:1px; background:#93c5fd; }
+        .doc-meta > div { background:rgba(11,18,32,.45); padding:12px 14px; }
+        .doc-meta dt { font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#93c5fd; margin-bottom:3px; }
+        .doc-meta dd { font-size:13px; font-weight:600; color:#fff; line-height:1.3; }
+        .toc a { display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:#e0e7ff; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:7px 13px; transition:background .2s, border-color .2s; }
+        .toc a:hover { background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.3); }
+        .toc a:focus-visible { outline:2px solid #93c5fd; outline-offset:2px; }
+        .toc i { width:7px; height:7px; border-radius:2px; display:block; }
+        /* tarjeta de medición (ilustración) */
+        .gauge-card { background:#fff; color:#0f172a; border-radius:18px; overflow:hidden; box-shadow:0 34px 70px -24px rgba(2,6,23,.85), 0 0 0 1px rgba(255,255,255,.14); }
+        .gauge-top { padding:14px 16px 6px; display:flex; justify-content:space-between; align-items:center; }
+        .gauge-top span { font-size:11px; font-weight:600; color:#64748b; letter-spacing:.04em; }
+        .gauge-top em { font-style:normal; font-family:'Geist Mono', monospace; font-size:10.5px; font-weight:600; color:#1e3a8a; background:#eff6ff; border-radius:999px; padding:3px 8px; }
+        .rings { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:6px 16px 4px; }
+        .ring { text-align:center; }
+        .ring svg { width:100%; max-width:120px; height:auto; display:block; margin:0 auto; }
+        .ring p { font-size:11.5px; font-weight:600; color:#64748b; margin-top:2px; }
+        .ring b { display:block; font-family:'Bricolage Grotesque', Inter, sans-serif; font-size:13.5px; color:#0f172a; }
+        .gauge-rows { padding:8px 16px 16px; display:grid; gap:7px; }
+        .gauge-rows div { display:flex; justify-content:space-between; font-size:12.5px; color:#475569; border-top:1px solid #f1f5f9; padding-top:7px; }
+        .gauge-rows b { font-family:'Geist Mono', monospace; font-size:12px; color:#0f172a; }
+        .gauge-rows .bad { color:#b91c1c; }
+        .gauge-rows .good { color:#15803d; }
+        .gauge-toast { position:absolute; right:-12px; top:-18px; display:flex; gap:10px; align-items:flex-start; background:rgba(255,255,255,.97); color:#0f172a; border-radius:14px; padding:10px 13px; box-shadow:0 20px 40px -16px rgba(2,6,23,.75); font-size:12px; line-height:1.35; max-width:240px; }
+        .gauge-toast .dot { width:9px; height:9px; border-radius:50%; background:#22c55e; margin-top:4px; flex:none; box-shadow:0 0 0 4px rgba(34,197,94,.18); }
+        @media (max-width: 640px) { .gauge-toast { position:static; margin-top:10px; max-width:none; } }
+        /* bloques propios */
+        .obj { display:grid; gap:12px; }
+        @media (min-width: 768px) { .obj { grid-template-columns: repeat(4, 1fr); } }
+        .obj div { background:rgba(255,255,255,.75); border:1px solid #eef2f7; border-radius:18px; padding:16px 18px; }
+        .obj em { font-style:normal; font-family:'Geist Mono', monospace; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#64748b; display:block; margin-bottom:6px; }
+        .obj b { display:block; font-family:'Bricolage Grotesque', Inter, sans-serif; font-size:30px; line-height:1; color:#0f172a; margin-bottom:6px; }
+        .obj b small { font-size:14px; font-weight:600; color:#64748b; }
+        .obj b.red { color:#b91c1c; }
+        .obj b.amber { color:#b45309; }
+        .obj b.green { color:#15803d; }
+        @media (max-width: 480px) { .tbl-mant th, .tbl-mant td { padding:10px 8px; } }
+        .obj p { font-size:13px; color:#475569; line-height:1.5; }
+        .hallazgos { display:grid; gap:12px; }
+        @media (min-width: 640px) { .hallazgos { grid-template-columns: repeat(2, 1fr); } }
+        .hallazgos div { background:rgba(255,255,255,.8); border:1px solid #eef2f7; border-radius:16px; padding:16px 18px; font-size:13.5px; color:#475569; line-height:1.55; }
+        .hallazgos b { display:block; color:#0f172a; font-size:16px; margin-bottom:4px; font-family:'Bricolage Grotesque', Inter, sans-serif; }
+        .hallazgos em { font-style:normal; font-family:'Geist Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; display:inline-block; border-radius:999px; padding:3px 8px; margin-bottom:8px; }
+        .sev-alta { color:#991b1b; background:#fee2e2; }
+        .sev-media { color:#92400e; background:#fef3c7; }
+        .sev-ok { color:#166534; background:#dcfce7; }
+        .sev-seg { color:#5b21b6; background:#f5f3ff; }
+        .pasos { display:grid; gap:10px; counter-reset: paso; }
+        @media (min-width: 640px) { .pasos { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 900px) { .pasos { grid-template-columns: repeat(3, 1fr); } }
+        .pasos div { position:relative; background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:16px 16px 15px; font-size:13px; color:#475569; line-height:1.5; }
+        .pasos div::before { counter-increment: paso; content: counter(paso); display:grid; place-items:center; width:28px; height:28px; border-radius:9px; color:#fff; font-weight:800; font-size:13px; margin-bottom:10px; background:linear-gradient(135deg,#60a5fa,#3b82f6 55%,#7c3aed); }
+        .pasos b { display:block; color:#0f172a; font-size:14.5px; margin-bottom:3px; font-family:'Bricolage Grotesque', Inter, sans-serif; }
+        .chips { display:flex; flex-wrap:wrap; gap:6px; }
+        .chips span { font-size:12px; font-weight:500; color:#1e3a8a; background:#eff6ff; border:1px solid #dbeafe; border-radius:999px; padding:5px 10px; }
+        .diag { overflow-x:auto; }
+        @media (max-width: 640px) { .diag svg { min-width:520px; } }
+        .nota { background:linear-gradient(135deg,#eff6ff,#f5f3ff); border:1px solid #e0e7ff; border-radius:16px; padding:14px 18px; font-size:13.5px; color:#334155; line-height:1.6; }
+        @media (max-width: 640px) {
+            .tbl-stack thead { display:none; }
+            .tbl-stack, .tbl-stack tbody, .tbl-stack tr, .tbl-stack td { display:block; width:100%; }
+            .tbl-stack tr { border-top:1px solid #f1f5f9; padding:10px 14px; }
+            .tbl-stack td { border:0; padding:2px 0; }
+        }
+        @page { size: Letter; margin: 12mm 0; }
+        @page :first { margin-top: 0; }
+        @media print {
+            body { background: #fff; }
+            .no-print { display: none !important; }
+            .reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+            main { box-shadow:none !important; margin: 0 !important; max-width: none !important; border-radius: 0 !important; border: 0 !important; background: #fff !important; }
+            .glass { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #fff !important; box-shadow: none !important; border-color: #e2e8f0 !important; }
+            .item-card { box-shadow: none !important; }
+            .orb1, .orb2, .shine { animation: none !important; }
+            .avoid, .item-card, .tbl tr, .obj div, .hallazgos div, .pasos div { break-inside: avoid; }
+            .sec-head { break-inside: avoid; break-after: avoid; }
+            .shine { background: none !important; -webkit-text-fill-color: #c7d2fe !important; color: #c7d2fe !important; }
+            .gradient-text { background: none !important; -webkit-text-fill-color: #4338ca !important; color: #4338ca !important; }
+        }
+        /* ---------- KL: lectura cómoda ---------- */
+        .lectura { font-size:16.5px; }
+        .lectura .tbl-big { font-size:15px; }
+        .lectura .tbl-big td small { font-size:13.5px; }
+        .lectura .hallazgos div { font-size:15px; }
+        .lectura .pasos div { font-size:14.5px; }
+        .lectura .obj p { font-size:14px; }
+        .lectura .nota { font-size:15px; }
+        .paso-hoy { display:grid; grid-template-columns:44px 1fr; gap:16px; margin-bottom:44px; }
+        .paso-num { width:44px; height:44px; border-radius:14px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:19px; font-family:'Bricolage Grotesque', Inter, sans-serif; background:linear-gradient(135deg,#60a5fa,#3b82f6 55%,#7c3aed); box-shadow:0 10px 22px -10px rgba(59,130,246,.7); }
+        @media (max-width: 640px) { .paso-hoy { grid-template-columns:1fr; gap:10px; } }
+        .shot { background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden; box-shadow:0 18px 36px -24px rgba(30,58,138,.35); margin:0; }
+        .shot img { display:block; width:100%; height:auto; cursor:zoom-in; }
+        .shot-bar { display:flex; align-items:center; gap:6px; padding:8px 12px; background:#f8fafc; border-bottom:1px solid #e2e8f0; }
+        .shot-bar i { width:9px; height:9px; border-radius:50%; background:#cbd5e1; display:block; }
+        .shot-bar span { margin-left:8px; font-family:'Geist Mono', monospace; font-size:11.5px; color:#64748b; }
+        .shot-doc { max-width:360px; margin:0 auto; width:100%; }
+        .shot figcaption { font-size:13px; color:#475569; text-align:center; padding:8px 10px; border-top:1px solid #f1f5f9; }
+        .en-conta { margin-top:14px; background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #16a34a; border-radius:12px; padding:12px 16px; font-size:15.5px; color:#14532d; line-height:1.6; }
+        .en-conta b { color:#166534; }
+        .obj-3 { display:grid; gap:12px; }
+        @media (min-width: 768px) { .obj.obj-3 { grid-template-columns: repeat(3, 1fr); } }
+        .fases { display:grid; gap:12px; }
+        .fases div { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:16px 18px; }
+        .fases b { display:block; font-family:'Bricolage Grotesque', Inter, sans-serif; font-size:18px; color:#0f172a; margin:6px 0 4px; }
+        .fases p { font-size:15px; color:#475569; line-height:1.55; }
+        .fase-tag { font-family:'Geist Mono', monospace; font-size:11.5px; font-weight:600; letter-spacing:.04em; color:#1e3a8a; background:#eff6ff; border:1px solid #dbeafe; border-radius:999px; padding:3px 10px; display:inline-block; }
+        #lightbox { position:fixed; inset:0; z-index:60; background:rgba(2,6,23,.85); display:grid; place-items:center; padding:20px; cursor:zoom-out; }
+        #lightbox[hidden] { display:none; }
+        #lightbox img { max-width:100%; max-height:92vh; border-radius:10px; }
+        #lightbox button { position:absolute; top:14px; right:18px; color:#fff; font-size:34px; line-height:1; background:none; border:0; cursor:pointer; }
+        @media print { .paso-hoy, .shot, .en-conta, .fases div { break-inside: avoid; } }
+    </style>
+</head>
+<body class="text-slate-800 selection:bg-violet-200 selection:text-violet-900">
+
+    <main class="max-w-4xl mx-auto my-6 sm:my-10 glass rounded-[28px] overflow-hidden">
+
+        <!-- ============ HEADER ============ -->
+        <header class="relative overflow-hidden text-white px-7 sm:px-10 pt-8 pb-10"
+                style="background: linear-gradient(135deg,#0b1220 0%,#122043 45%,#1e3a8a 100%);">
+            <div class="orb1 absolute -top-16 -right-10 w-64 h-64 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(124,58,237,.55),transparent 70%);"></div>
+            <div class="orb2 absolute -bottom-24 -left-10 w-72 h-72 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(59,130,246,.5),transparent 70%);"></div>
+            <div class="absolute inset-0 opacity-[0.06]" style="background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:32px 32px;"></div>
+
+            <div class="relative z-10">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-8 border-b border-white/15">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl grid place-items-center shrink-0" style="background:linear-gradient(135deg,#60a5fa,#3b82f6 55%,#7c3aed);box-shadow:0 10px 24px -8px rgba(59,130,246,.7);">
+                            <svg width="26" height="26" viewBox="0 0 50 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 38 L25 15 L35 38" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.6 30 H31.4" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="15" r="3.2" fill="#fff"/><circle cx="37.5" cy="13" r="2.3" fill="#c4b5fd"/></svg>
+                        </div>
+                        <div class="leading-tight">
+                            <p class="display text-lg font-bold tracking-tight">elementoweb<span class="text-violet-300">.com</span></p>
+                            <p class="text-[11px] text-blue-200/80 tracking-wide">Desarrollo Web · IA · Automatización</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-sm sm:justify-end">
+                        <a href="mailto:info@elementoweb.com" class="text-blue-100 hover:text-white transition">info@elementoweb.com</a>
+                        <a href="https://wa.me/50761903007" target="_blank" rel="noopener" class="text-blue-100 hover:text-white transition">WhatsApp 6190-3007</a>
+                    </div>
+                </div>
+
+                <div class="pt-9">
+                    <p class="hero-eyebrow mb-4">NousCRM · Explicado para contadores</p>
+                    <p class="text-sm text-blue-100/90 mb-3">Para <b class="text-white tracking-wide">KL CONTABLE</b></p>
+                    <h1 class="display text-[2.3rem] sm:text-[3.15rem] font-extrabold leading-[1.03] tracking-tight max-w-[780px]">Lo que hace NousCRM hoy, y cómo convertirlo en <span class="shine">su sistema contable con IA</span></h1>
+                </div>
+                <div class="mt-7 grid md:grid-cols-[1fr_1fr] gap-10 md:gap-8 items-center">
+                    <div>
+                        <p class="text-blue-100/90 text-[16px] leading-relaxed mb-6">Nos preguntaron qué hace NousCRM y qué le falta para llevar la contabilidad completa de sus clientes. Aquí está, con capturas del sistema real y explicado en los términos que ustedes usan todos los días: lo que ya funciona, lo que falta y dónde la IA les ahorra horas.</p>
+                        <dl class="doc-meta grid grid-cols-2 gap-px rounded-2xl overflow-hidden border border-white/15 bg-white/15">
+                            <div><dt>Preparado para</dt><dd>KL Contable</dd></div>
+                            <div><dt>Sistema</dt><dd>NousCRM · nouscrm.app</dd></div>
+                            <div><dt>Fecha</dt><dd>7 dic 2026</dd></div>
+                            <div><dt>Tipo</dt><dd>Explicación y plan</dd></div>
+                        </dl>
+                    </div>
+                    <div class="relative pt-4 no-print">
+                        <div class="gauge-card" aria-label="Resumen: qué tiene NousCRM y qué le falta">
+                            <div class="gauge-top"><span>Del lado contable, hoy</span></div>
+                            <div class="gauge-rows">
+                                <div><span>Ventas, facturas y abonos</span><span><b class="good">Funciona</b></span></div>
+                                <div><span>Cuentas por cobrar</span><span><b class="good">Funciona</b></span></div>
+                                <div><span>ITBMS de cada venta</span><span><b class="good">Funciona</b></span></div>
+                                <div><span>Compras y gastos</span><span><b class="bad">Falta</b></span></div>
+                                <div><span>Bancos y conciliación</span><span><b class="bad">Falta</b></span></div>
+                                <div><span>Libro diario y estados</span><span><b class="bad">Falta</b></span></div>
+                            </div>
+                        </div>
+                        <div class="gauge-toast"><span class="dot wa-pulse"></span><span><b>La IA propone, la contadora aprueba</b><br><span style="color:#64748b">Nada se declara solo</span></span></div>
+                    </div>
+                </div>
+                <nav class="toc mt-8 pt-6 border-t border-white/15 no-print" aria-label="Contenido del documento">
+                    <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-blue-200/80 mb-3">En este documento</p>
+                    <ul class="flex flex-wrap gap-2"><li><a href="#resumen"><i style="background:#f59e0b"></i>En pocas palabras</a></li><li><a href="#hoy"><i style="background:#16a34a"></i>Lo que hace hoy</a></li><li><a href="#como"><i style="background:#0f766e"></i>Cómo lo hace</a></li><li><a href="#falta"><i style="background:#ef4444"></i>Lo que falta</a></li><li><a href="#ia"><i style="background:#7c3aed"></i>La IA</a></li><li><a href="#fases"><i style="background:#2563eb"></i>Fases</a></li><li><a href="#servicio"><i style="background:#db2777"></i>Como servicio</a></li></ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="px-6 sm:px-10 py-12 lectura">
+
+            <!-- ============ RESUMEN ============ -->
+            <section id="resumen" class="mb-16">
+                <div class="reveal text-center max-w-2xl mx-auto mb-8">
+                    <h2 class="display text-[1.75rem] sm:text-[2.1rem] font-bold text-slate-900 mb-3 leading-tight">NousCRM en pocas palabras: <span class="gradient-text">hoy lleva las ventas</span></h2>
+                    <p class="text-slate-600 leading-relaxed">NousCRM es un programa en internet para que un negocio cotice, facture y cobre. Dicho en términos contables, hoy es un <b class="text-slate-900">auxiliar de ventas y cuentas por cobrar</b>: sabe qué se vendió, a quién, con qué ITBMS, cuánto le han abonado y cuánto le deben. Todavía no registra compras ni bancos, y no lleva el libro diario.</p>
+                </div>
+                <div class="reveal obj mb-6">
+                    <div><em>Ya funciona</em><b class="green">Ventas</b><p>Cotizaciones, facturas, abonos y saldos, con ITBMS, RUC y DV.</p></div>
+                    <div><em>Ya funciona</em><b class="green">Varias empresas</b><p>Cada empresa con su RUC, su numeración y sus informes por separado.</p></div>
+                    <div><em>Falta</em><b class="red">Compras y bancos</b><p>Facturas de proveedores, cuentas por pagar y conciliación.</p></div>
+                    <div><em>Falta</em><b class="red">Libros</b><p>Catálogo de cuentas, diario, mayor y estados financieros.</p></div>
+                </div>
+                <div class="reveal nota"><b class="text-slate-900">La buena noticia:</b> la mitad más difícil de un sistema contable, que es tener los datos de las ventas limpios, numerados y sin poder borrarse, ya existe y ya se usa todos los días. Lo que falta se construye encima, y la IA hace que ese trabajo nuevo se sienta como revisar en lugar de digitar.</div>
+            </section>
+
+            <!-- ============ LO QUE HACE HOY ============ -->
+            <section id="hoy" class="mb-16">
+                <div class="reveal sec-head mb-4">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Lo que hace hoy</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-[1.6rem] sm:text-[1.9rem] font-bold text-slate-900 leading-tight">El recorrido de una venta, paso a paso</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <p class="reveal text-slate-600 leading-relaxed mb-8">Todas las imágenes son capturas del sistema real con una cuenta de demostración: un dueño con tres negocios inventados (Metales del Istmo, Climas del Pacífico y Estudio Marea). Debajo de cada paso hay un recuadro que dice qué es eso <b class="text-slate-900">en contabilidad</b>.</p>
+
+                <!-- Paso 1 -->
+                <article class="reveal paso-hoy">
+                    <div class="paso-num">1</div>
+                    <div>
+                        <h3 class="display text-xl sm:text-2xl font-bold text-slate-900 mb-2">Cada empresa, con sus propios datos</h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">Una misma persona puede tener varias empresas. Cada una lleva su nombre, su RUC con dígito verificador, su logo y su propia serie de facturas. Se cambia de empresa con un clic, arriba a la derecha, y lo que se registra en una no se mezcla con la otra.</p>
+                        <figure class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>nouscrm.app/configuracion</span></div><img src="img/marcas.webp" width="1600" height="1000" loading="lazy" alt="Pantalla de configuración de NousCRM con tres empresas, cada una con su color y su logo"></figure>
+                        <p class="en-conta"><b>En contabilidad:</b> es como tener un juego de libros por cada RUC. Ustedes podrían llevar a cada cliente de KL como una empresa separada dentro de la misma cuenta.</p>
+                    </div>
+                </article>
+
+                <!-- Paso 2 -->
+                <article class="reveal paso-hoy">
+                    <div class="paso-num">2</div>
+                    <div>
+                        <h3 class="display text-xl sm:text-2xl font-bold text-slate-900 mb-2">La cotización: el precio antes de vender</h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">El negocio arma la cotización con los servicios de su lista de precios, que ya traen su ITBMS. El cliente la recibe por WhatsApp o correo con un enlace que abre sin contraseña. Si la acepta, con un clic se convierte en factura, con las mismas líneas.</p>
+                        <div class="grid sm:grid-cols-[1.6fr_1fr] gap-4 items-start">
+                            <figure class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>nouscrm.app/cotizaciones</span></div><img src="img/cotizacion.webp" width="1600" height="1000" loading="lazy" alt="Pantalla de una cotización en NousCRM con sus líneas, subtotal e impuesto"></figure>
+                            <figure class="shot shot-doc"><img src="img/doc-cotizacion-marea.webp" width="1240" height="1754" loading="lazy" alt="El PDF de la cotización que recibe el cliente, con la marca de la empresa"><figcaption>El PDF que recibe el cliente</figcaption></figure>
+                        </div>
+                        <p class="en-conta"><b>En contabilidad:</b> la cotización no es un registro contable. Sirve porque, cuando se factura, los montos ya vienen revisados y no hay que volver a digitarlos.</p>
+                    </div>
+                </article>
+
+                <!-- Paso 3 -->
+                <article class="reveal paso-hoy">
+                    <div class="paso-num">3</div>
+                    <div>
+                        <h3 class="display text-xl sm:text-2xl font-bold text-slate-900 mb-2">La factura y sus abonos</h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">Cada factura muestra el subtotal, el ITBMS y el total. Cuando el cliente paga, se registra el abono con su fecha, su forma de pago (transferencia, Yappy, efectivo, cheque o tarjeta) y su comprobante. El sistema calcula solo el saldo y el estado: pendiente, abonada, pagada o vencida. Nadie lo marca a mano.</p>
+                        <div class="grid sm:grid-cols-[1.6fr_1fr] gap-4 items-start">
+                            <figure class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>nouscrm.app/facturas</span></div><img src="img/factura.webp" width="1600" height="1000" loading="lazy" alt="Factura en NousCRM con total, abono recibido y saldo pendiente"></figure>
+                            <figure class="shot shot-doc"><img src="img/doc-factura-metales.webp" width="1240" height="1754" loading="lazy" alt="El PDF de la factura con lo abonado y el saldo pendiente"><figcaption>El PDF muestra abonos y saldo</figcaption></figure>
+                        </div>
+                        <p class="en-conta"><b>En contabilidad:</b> la factura es el ingreso y la cuenta por cobrar; el abono es el recibo de caja. El ITBMS de cada línea queda separado, que es lo que luego se suma para la declaración. Ojo: hoy es una factura comercial, todavía no es la factura electrónica de la DGI.</p>
+                    </div>
+                </article>
+
+                <!-- Paso 4 -->
+                <article class="reveal paso-hoy">
+                    <div class="paso-num">4</div>
+                    <div>
+                        <h3 class="display text-xl sm:text-2xl font-bold text-slate-900 mb-2">Lo que se cobra todos los meses</h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">Las igualas y los contratos mensuales viven en una plantilla. NousCRM muestra qué meses toca facturar y se emiten con un clic. El mismo mes no se puede facturar dos veces, y cada factura dice su periodo, por ejemplo «Contabilidad mensual, noviembre 2026».</p>
+                        <figure class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>nouscrm.app/recurrentes</span></div><img src="img/mensualidades.webp" width="1600" height="1000" loading="lazy" alt="Lista de mensualidades en NousCRM con el periodo que toca facturar"></figure>
+                        <p class="en-conta"><b>En contabilidad:</b> son los ingresos recurrentes. A KL le sirve hoy mismo para facturar el fee mensual de cada cliente sin olvidar ninguno.</p>
+                    </div>
+                </article>
+
+                <!-- Paso 5 -->
+                <article class="reveal paso-hoy">
+                    <div class="paso-num">5</div>
+                    <div>
+                        <h3 class="display text-xl sm:text-2xl font-bold text-slate-900 mb-2">Lo que le deben, en una sola lista</h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">La pantalla «Cobrar» junta lo vencido de todas las empresas, de lo más viejo a lo más nuevo, con el saldo y los días de mora de cada factura. El botón «Recordar por WhatsApp» abre el WhatsApp del dueño con el mensaje listo; lo envía él, desde su número.</p>
+                        <figure class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>nouscrm.app/cobrar</span></div><img src="img/cobrar.webp" width="1600" height="1000" loading="lazy" alt="Pantalla Cobrar con las facturas vencidas, su saldo y los días de mora"></figure>
+                        <p class="en-conta"><b>En contabilidad:</b> es la antigüedad de saldos de cuentas por cobrar, siempre al día, sin armarla en Excel.</p>
+                    </div>
+                </article>
+
+                <!-- Paso 6 -->
+                <article class="reveal paso-hoy">
+                    <div class="paso-num">6</div>
+                    <div>
+                        <h3 class="display text-xl sm:text-2xl font-bold text-slate-900 mb-2">Los números del negocio</h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">Los informes comparan lo facturado contra lo cobrado mes a mes, dicen cuánto generan las mensualidades y quién compra más. Cada empresa por separado.</p>
+                        <figure class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>nouscrm.app/informes</span></div><img src="img/informes.webp" width="1600" height="1000" loading="lazy" alt="Informes de NousCRM con lo facturado y lo cobrado por mes"></figure>
+                        <p class="en-conta"><b>En contabilidad:</b> son informes de gestión de ventas y cobros. Todavía no son estados financieros: para eso faltan los gastos, los bancos y el catálogo de cuentas.</p>
+                    </div>
+                </article>
+
+                <!-- Paso 7 -->
+                <article class="reveal paso-hoy">
+                    <div class="paso-num">7</div>
+                    <div>
+                        <h3 class="display text-xl sm:text-2xl font-bold text-slate-900 mb-2">El contador entra, y la IA también</h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">El dueño puede invitar a su contador con acceso de solo lectura, sin costo. El contador ve lo mismo que el dueño y descarga clientes, facturas, cotizaciones y abonos en CSV, que abre en Excel. Además, NousCRM se conecta con Claude, un asistente de inteligencia artificial: se le pregunta con palabras normales y contesta con los datos del sistema. Antes de conectarlo, el dueño elige si solo puede consultar o también operar.</p>
+                        <div class="grid sm:grid-cols-[1fr_1fr] gap-4 items-start">
+                            <figure class="shot shot-doc"><img src="img/permiso.webp" width="900" height="1266" loading="lazy" alt="Pantalla de permiso para conectar Claude con NousCRM, con la opción de solo consultar"><figcaption>Lo que se ve al conectar la IA</figcaption></figure>
+                            <figure class="shot shot-doc"><img src="img/tel-factura.webp" width="780" height="1688" loading="lazy" alt="Una factura de NousCRM vista en el teléfono"><figcaption>Funciona en el teléfono, sin instalar nada</figcaption></figure>
+                        </div>
+                        <p class="en-conta"><b>En contabilidad:</b> hoy ya se le puede preguntar «¿cuánto ITBMS se facturó en Metales del Istmo en octubre?» o «¿qué facturas siguen abiertas?». Esa misma conexión es la base de todo lo que la IA hará en la parte contable.</p>
+                    </div>
+                </article>
+
+                <div class="reveal mt-2">
+                    <h3 class="display text-lg font-bold text-slate-900 mb-3">Diccionario rápido: lo que ustedes conocen y cómo se llama en NousCRM</h3>
+                    <div class="bg-white/70 rounded-2xl border border-slate-100 overflow-x-auto"><table class="tbl tbl-stack tbl-big"><thead><tr><th>En contabilidad</th><th>En NousCRM</th></tr></thead><tbody>
+                        <tr><td><b>Auxiliar de clientes</b></td><td>Clientes, con RUC y DV</td></tr>
+                        <tr><td><b>Ingresos por ventas</b></td><td>Facturas (lo «facturado» en informes)</td></tr>
+                        <tr><td><b>Recibo de caja</b></td><td>Abono, en «Pagos y abonos»</td></tr>
+                        <tr><td><b>Cuentas por cobrar y antigüedad</b></td><td>«Cobrar»: saldo y días de mora</td></tr>
+                        <tr><td><b>ITBMS por pagar (débito fiscal)</b></td><td>El impuesto de cada línea de factura</td></tr>
+                        <tr><td><b>Igualas o ingresos recurrentes</b></td><td>Mensualidades</td></tr>
+                        <tr><td><b>Pista de auditoría</b></td><td>La bitácora de cada documento</td></tr>
+                    </tbody></table></div>
+                </div>
+            </section>
+
+            <!-- ============ CÓMO LO HACE ============ -->
+            <section id="como" class="mb-16">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Cómo lo hace</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-[1.6rem] sm:text-[1.9rem] font-bold text-slate-900 leading-tight">Por dentro: las reglas que un contador quiere ver</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal hallazgos">
+                    <div><em class="sev-ok">No se borra</em><b>Las facturas se anulan, no desaparecen</b>Cada documento lleva su número de serie y una bitácora: quién lo emitió, lo editó, lo anuló o le registró un abono, y cuándo. Igual que en un libro, si algo está mal se corrige dejando rastro.</div>
+                    <div><em class="sev-ok">Separado</em><b>Una empresa no ve a la otra</b>La base de datos separa la información de cada empresa con una regla que no depende del programa: aunque hubiera un error en una pantalla, los datos de un cliente no aparecen en otro.</div>
+                    <div><em class="sev-ok">Respaldado</em><b>Copia de todo, todos los días</b>Cada noche se hace una copia completa de la información y se guarda en otro servidor, en otro lugar.</div>
+                    <div><em class="sev-ok">Con permisos</em><b>Cada quien ve lo que le toca</b>Por cada empresa, una persona puede ser dueña, administradora o solo lectura. El contador entra en solo lectura y la IA entra con los mismos permisos de quien la conecta, nunca más.</div>
+                </div>
+            </section>
+
+            <!-- ============ LO QUE FALTA ============ -->
+            <section id="falta" class="mb-16">
+                <div class="reveal text-center max-w-2xl mx-auto mb-8">
+                    <h2 class="display text-[1.75rem] sm:text-[2.1rem] font-bold text-slate-900 mb-3 leading-tight">Lo que le falta para ser <span class="gradient-text">un sistema contable completo</span></h2>
+                    <p class="text-slate-600 leading-relaxed">Esta es la lista de piezas que lleva un sistema contable para Panamá, y en qué estado está cada una en NousCRM. Lo marcado como «falta» hay que construirlo.</p>
+                </div>
+                <div class="reveal bg-white/70 rounded-2xl border border-slate-100 overflow-x-auto mb-5"><table class="tbl tbl-stack tbl-big"><thead><tr><th>Pieza</th><th>Para qué sirve</th><th>Hoy</th></tr></thead><tbody>
+                    <tr><td><b>Ventas, cuentas por cobrar e ITBMS de ventas</b></td><td>Facturar, cobrar y saber quién debe.</td><td><span class="act on">Funciona</span></td></tr>
+                    <tr><td><b>Catálogo de cuentas</b><small>Plantilla para Panamá, ajustable por cliente.</small></td><td>La lista de cuentas donde cae cada movimiento (caja, bancos, ingresos, gastos, ITBMS).</td><td><span class="act out">Falta</span></td></tr>
+                    <tr><td><b>Libro diario y mayor</b><small>Partida doble.</small></td><td>Cada factura y cada abono generaría su asiento solo. Los ajustes se hacen a mano.</td><td><span class="act out">Falta</span></td></tr>
+                    <tr><td><b>Compras, gastos y cuentas por pagar</b></td><td>Registrar las facturas de proveedores, con su ITBMS (crédito fiscal), y saber a quién se le debe.</td><td><span class="act out">Falta</span></td></tr>
+                    <tr><td><b>Bancos y conciliación</b></td><td>Subir el estado de cuenta del banco y emparejar cada movimiento con su factura o su gasto.</td><td><span class="act out">Falta</span></td></tr>
+                    <tr><td><b>ITBMS mensual</b></td><td>El informe de compras y ventas y el borrador de la declaración del mes.</td><td><span class="act rev">A medias</span><small>las ventas ya están</small></td></tr>
+                    <tr><td><b>Estados financieros</b></td><td>Situación financiera y resultados por mes o por año, para revisar y firmar.</td><td><span class="act out">Falta</span></td></tr>
+                    <tr><td><b>Cierre de mes y de año</b></td><td>Bloquear un mes ya revisado para que nadie lo cambie, y preparar la renta.</td><td><span class="act out">Falta</span></td></tr>
+                    <tr><td><b>Tablero de la firma</b></td><td>Que KL vea a todos sus clientes juntos: qué documentos faltan, qué vence y qué está listo.</td><td><span class="act out">Falta</span></td></tr>
+                    <tr><td><b>Portal del cliente</b></td><td>Que el cliente de KL suba sus facturas de compra y estados de cuenta, o los mande por WhatsApp.</td><td><span class="act out">Falta</span></td></tr>
+                    <tr><td><b>Factura electrónica de la DGI</b></td><td>Emitir la factura fiscal a través de un PAC autorizado.</td><td><span class="act rev">Plan listo</span><small>sin construir</small></td></tr>
+                    <tr><td><b>Planilla</b><small>CSS, SIPE, décimo y vacaciones.</small></td><td>Calcular salarios, cuotas y el pago de la planilla.</td><td><span class="act out">Falta</span><small>va al final</small></td></tr>
+                </tbody></table></div>
+                <div class="reveal nota"><b class="text-slate-900">Sobre la factura electrónica:</b> NousCRM no puede ser PAC (la DGI pide una fianza de B/. 250,000 y certificaciones que no tiene sentido sacar). El camino es conectarse con un PAC ya autorizado, como hacen otros programas. Ese plan ya está hecho, con The Factory HKA como primera opción.</div>
+            </section>
+
+            <!-- ============ LA IA ============ -->
+            <section id="ia" class="mb-16">
+                <div class="reveal text-center max-w-2xl mx-auto mb-8">
+                    <h2 class="display text-[1.75rem] sm:text-[2.1rem] font-bold text-slate-900 mb-3 leading-tight">Dónde la IA les ahorra tiempo: <span class="gradient-text">de digitar a revisar</span></h2>
+                    <p class="text-slate-600 leading-relaxed">La idea es simple: la inteligencia artificial hace el trabajo de digitar y ordenar, y la contadora revisa y aprueba. La IA nunca firma, nunca declara y nunca cambia un mes cerrado. Así funcionaría con una factura de compra:</p>
+                </div>
+
+                <div class="reveal diag bg-white/80 rounded-2xl border border-slate-100 p-4 sm:p-6 mb-8">
+                    <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flujo-t flujo-d" style="width:100%;height:auto;display:block">
+                        <title id="flujo-t">Cómo entra una factura de compra con IA</title>
+                        <desc id="flujo-d">El cliente manda la foto, la IA la lee, propone el asiento, la contadora lo aprueba y queda en los libros.</desc>
+                        <defs>
+                            <marker id="fl" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#64748b"/></marker>
+                            <linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+                        </defs>
+                        <g font-family="Inter, sans-serif">
+                            <line x1="140" y1="95" x2="168" y2="95" stroke="#64748b" stroke-width="1.6" marker-end="url(#fl)"/>
+                            <line x1="292" y1="95" x2="320" y2="95" stroke="#64748b" stroke-width="1.6" marker-end="url(#fl)"/>
+                            <line x1="444" y1="95" x2="472" y2="95" stroke="#64748b" stroke-width="1.6" marker-end="url(#fl)"/>
+                            <line x1="596" y1="95" x2="624" y2="95" stroke="#64748b" stroke-width="1.6" marker-end="url(#fl)"/>
+
+                            <rect x="16" y="40" width="124" height="110" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+                            <text x="78" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b" letter-spacing="1">1 · CLIENTE</text>
+                            <text x="78" y="98" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0f172a">Manda la foto</text>
+                            <text x="78" y="116" text-anchor="middle" font-size="12" fill="#475569">por WhatsApp</text>
+                            <text x="78" y="132" text-anchor="middle" font-size="12" fill="#475569">o la sube</text>
+
+                            <rect x="168" y="40" width="124" height="110" rx="12" fill="#f5f3ff" stroke="#a78bfa"/>
+                            <text x="230" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9" letter-spacing="1">2 · IA</text>
+                            <text x="230" y="98" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0f172a">La lee</text>
+                            <text x="230" y="116" text-anchor="middle" font-size="12" fill="#475569">proveedor, RUC,</text>
+                            <text x="230" y="132" text-anchor="middle" font-size="12" fill="#475569">fecha, ITBMS, total</text>
+
+                            <rect x="320" y="40" width="124" height="110" rx="12" fill="#f5f3ff" stroke="#a78bfa"/>
+                            <text x="382" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9" letter-spacing="1">3 · IA</text>
+                            <text x="382" y="98" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0f172a">Propone</text>
+                            <text x="382" y="116" text-anchor="middle" font-size="12" fill="#475569">la cuenta y</text>
+                            <text x="382" y="132" text-anchor="middle" font-size="12" fill="#475569">el asiento</text>
+
+                            <rect x="472" y="32" width="124" height="126" rx="12" fill="#ffffff" stroke="url(#gv)" stroke-width="2.4"/>
+                            <text x="534" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a" letter-spacing="1">4 · CONTADORA</text>
+                            <text x="534" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Revisa y</text>
+                            <text x="534" y="110" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">aprueba</text>
+                            <text x="534" y="130" text-anchor="middle" font-size="12" fill="#475569">o corrige</text>
+
+                            <rect x="624" y="40" width="120" height="110" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+                            <text x="684" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d" letter-spacing="1">5 · LIBROS</text>
+                            <text x="684" y="98" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0f172a">Queda al día</text>
+                            <text x="684" y="116" text-anchor="middle" font-size="12" fill="#475569">diario, ITBMS</text>
+                            <text x="684" y="132" text-anchor="middle" font-size="12" fill="#475569">y estados</text>
+
+                            <path d="M534 158 V200 Q534 210 524 210 H240 Q230 210 230 200 V158" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#fl)"/>
+                            <rect x="282" y="200" width="200" height="22" rx="6" fill="#ffffff"/>
+                            <text x="382" y="215" text-anchor="middle" font-size="12" fill="#6d28d9" font-weight="600">Si corrige, la IA aprende para la próxima</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <h3 class="reveal display text-xl font-bold text-slate-900 mb-4">Las tareas que más horas les quitan, y cómo quedarían</h3>
+                <div class="reveal bg-white/70 rounded-2xl border border-slate-100 overflow-x-auto mb-5"><table class="tbl tbl-stack tbl-big"><thead><tr><th>Tarea</th><th>Hoy</th><th>Con NousCRM contable</th></tr></thead><tbody>
+                    <tr><td><b>Digitar facturas de compra</b></td><td>Copiar a mano proveedor, RUC, fecha, ITBMS y total de cada papel o foto.</td><td>La IA las lee y las deja listas. La contadora revisa la lista y aprueba.</td></tr>
+                    <tr><td><b>Clasificar gastos</b></td><td>Decidir la cuenta de cada gasto, uno por uno.</td><td>La IA propone la cuenta según lo que ustedes hicieron antes con ese proveedor.</td></tr>
+                    <tr><td><b>Conciliar el banco</b></td><td>Cotejar el estado de cuenta línea por línea con facturas y gastos.</td><td>Se sube el PDF o el archivo del banco; la IA empareja y deja aparte solo lo que no cuadra.</td></tr>
+                    <tr><td><b>Pedir documentos al cliente</b></td><td>Escribirle a cada cliente qué le falta, por WhatsApp.</td><td>El tablero muestra qué falta de cada cliente y prepara el mensaje; KL lo envía.</td></tr>
+                    <tr><td><b>Preparar el ITBMS del mes</b></td><td>Sumar ventas y compras en Excel y pasar los totales.</td><td>El borrador sale de lo ya aprobado. La contadora lo revisa y lo presenta ella en e-Tax.</td></tr>
+                    <tr><td><b>Detectar errores</b></td><td>Se encuentran al cierre, si se encuentran.</td><td>Avisa al momento: factura repetida, RUC o DV que no cuadra, ITBMS mal calculado.</td></tr>
+                    <tr><td><b>Contestar preguntas del cliente</b></td><td>Buscar en archivos para responder «¿cuánto vendí este trimestre?».</td><td>Se le pregunta a la IA con palabras normales y contesta con los datos del sistema.</td></tr>
+                </tbody></table></div>
+                <div class="reveal obj obj-3 mb-5">
+                    <div><em>Ejemplo · estimado</em><b>75<small> documentos</small></b><p>Un cliente con el plan de «hasta 75 documentos» al mes.</p></div>
+                    <div><em>Digitándolos · estimado</em><b class="amber">2–3<small> horas</small></b><p>A unos 2 minutos por documento, entre leer, digitar y revisar.</p></div>
+                    <div><em>Revisando lo de la IA · estimado</em><b class="green">30–45<small> min</small></b><p>Mirar cada propuesta y aprobar o corregir.</p></div>
+                </div>
+                <div class="reveal nota"><b class="text-slate-900">Estos tiempos son estimados</b>, para dar una idea del tamaño del ahorro. Los medimos de verdad en el piloto con dos o tres clientes de KL. Lo que sí es seguro: la responsabilidad profesional sigue siendo de la contadora, y por eso el sistema está pensado para que ella apruebe cada paso.</div>
+            </section>
+
+            <!-- ============ FASES ============ -->
+            <section id="fases" class="mb-16">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Cómo llegamos</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-[1.6rem] sm:text-[1.9rem] font-bold text-slate-900 leading-tight">Por fases, y KL lo usa desde la primera</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <p class="reveal text-slate-600 leading-relaxed mb-6">No hace falta esperar al sistema completo. Cada fase deja algo que KL puede usar con clientes reales, y lo que aprendemos en una cambia la siguiente. Los tiempos son estimados de construcción.</p>
+                <div class="reveal fases">
+                    <div><span class="fase-tag">Fase 1 · 6 a 8 semanas</span><b>La base contable</b><p>Catálogo de cuentas para Panamá, libro diario y mayor. Cada factura y abono que ya existe genera su asiento solo. Registro de compras y gastos con su ITBMS.</p></div>
+                    <div><span class="fase-tag">Fase 2 · 4 a 6 semanas</span><b>La IA que lee y concilia</b><p>Lectura de facturas de compra por foto o PDF, la cuenta propuesta y conciliación con el estado de cuenta del banco.</p></div>
+                    <div><span class="fase-tag">Fase 3 · 4 a 6 semanas</span><b>Informes y cierre</b><p>Informe de compras y ventas, borrador del ITBMS, estados financieros y cierre de mes que bloquea lo revisado.</p></div>
+                    <div><span class="fase-tag">Fase 4 · 4 a 8 semanas</span><b>La firma y sus clientes</b><p>Tablero de KL con todos sus clientes, portal para que suban documentos y factura electrónica de la DGI a través del PAC.</p></div>
+                    <div><span class="fase-tag">Fase 5 · por definir</span><b>Planilla</b><p>Salarios, cuotas de la CSS, SIPE, décimo y vacaciones. Va al final porque tiene sus propias reglas y cambia seguido.</p></div>
+                </div>
+            </section>
+
+            <!-- ============ COMO SERVICIO ============ -->
+            <section id="servicio" class="mb-14">
+                <div class="reveal text-center max-w-2xl mx-auto mb-8">
+                    <h2 class="display text-[1.75rem] sm:text-[2.1rem] font-bold text-slate-900 mb-3 leading-tight">Cómo lo ofrece KL <span class="gradient-text">a sus clientes</span></h2>
+                    <p class="text-slate-600 leading-relaxed">La propuesta para los clientes de KL: «su contabilidad con el sistema incluido». El cliente factura y cobra en NousCRM, y sus ventas llegan solas a los libros que lleva KL. Sus compras las manda por foto. KL revisa, cierra y presenta.</p>
+                </div>
+                <div class="reveal hallazgos mb-6">
+                    <div><em class="sev-seg">Para el cliente</em><b>Factura, cobra y ve sus números</b>Tiene su sistema de facturación y cobro sin pagar otro programa, y ve en cualquier momento cuánto vendió y cuánto le deben.</div>
+                    <div><em class="sev-seg">Para KL</em><b>Más clientes con el mismo equipo</b>Menos digitación, nada de Excel ni fotos sueltas por WhatsApp, y cada cliente ordenado en el mismo sistema.</div>
+                    <div><em class="sev-seg">Para KL</em><b>Clientes que se quedan</b>Cuando la facturación y la contabilidad del cliente viven en el mismo lugar, cambiar de contador es más difícil que quedarse.</div>
+                    <div><em class="sev-seg">A decidir</em><b>Con la marca de KL, si quieren</b>NousCRM puede mostrarse con el nombre y el logo de KL en su propia dirección de internet. Esa parte se construye antes de usarla con clientes.</div>
+                </div>
+                <h3 class="reveal display text-xl font-bold text-slate-900 mb-4">Lo que necesitamos de KL para empezar</h3>
+                <div class="reveal pasos mb-2">
+                    <div><b>¿Qué programa usan hoy?</b>Excel, QuickBooks, Peachtree u otro, y su catálogo de cuentas, para que la plantilla se parezca a lo que ya conocen.</div>
+                    <div><b>Dos o tres clientes piloto</b>Clientes reales con pocos documentos al mes, para probar cada fase y medir el ahorro de verdad.</div>
+                    <div><b>Las tareas que más les pesan</b>De la lista de arriba, cuáles les quitan más horas. Eso decide qué se construye primero.</div>
+                    <div><b>Sus bancos</b>En qué bancos tienen cuenta sus clientes y en qué formato bajan los estados (PDF, Excel o CSV).</div>
+                    <div><b>Una sesión de una hora</b>Sentarnos con la contadora y ver su mes de trabajo, de punta a punta, para no construir nada que no use.</div>
+                    <div><b>Marca propia o NousCRM</b>Si prefieren que sus clientes vean el nombre de KL o el de NousCRM.</div>
+                </div>
+            </section>
+
+            <!-- ============ CTA ============ -->
+            <div class="reveal avoid cta-box text-center rounded-2xl p-8 sm:p-10 relative overflow-hidden" style="background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #e0e7ff;">
+                <h3 class="display text-2xl font-bold text-slate-900 mb-2">¿Lo vemos juntos en el sistema?</h3>
+                <p class="text-slate-600 max-w-lg mx-auto mb-6">Les mostramos NousCRM funcionando en una llamada o en persona, y en esa misma sesión vemos su mes de trabajo para decidir por dónde empieza la fase 1.</p>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 justify-center no-print">
+                    <a href="https://wa.me/50761903007?text=Hola%2C%20revisamos%20la%20explicaci%C3%B3n%20de%20NousCRM%20para%20KL%20Contable%20y%20queremos%20verlo%20funcionando." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl px-6 py-3.5 transition shadow-lg shadow-green-500/30">Agendar la demostración</a>
+                    <a href="mailto:info@elementoweb.com?subject=NousCRM%20contable%20para%20KL%20Contable" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-semibold rounded-xl px-6 py-3.5 transition border border-slate-200">Escribir por correo</a>
+                </div>
+                <p class="hidden print:block text-sm text-slate-600 mt-2">WhatsApp +507 6190-3007 · info@elementoweb.com</p>
+            </div>
+            <div class="reveal avoid sources text-[12px] text-slate-500 leading-relaxed border-t border-slate-200 pt-5 mt-10"><strong class="text-slate-600">Fuentes y supuestos.</strong> Las capturas son del sistema real con una cuenta de demostración y datos inventados; ningún dato es de un cliente. Lo descrito como «funciona» está en uso en nouscrm.app al 7 de diciembre de 2026. Lo marcado como «falta» o «plan» todavía no existe y no debe ofrecerse a clientes hasta que esté construido y probado. Los tiempos de construcción y los de ahorro con IA son estimados; los de ahorro se miden en el piloto. Requisitos para ser PAC según la DGI (dgi.mef.gob.pa, consultado el 27 de septiembre de 2026). NousCRM lo desarrolla Elemento Web, la misma agencia que hizo la web de KL Contable.</div>
+        </div>
+
+        <!-- ============ FOOTER ============ -->
+        <footer class="fullbleed-footer px-7 sm:px-10 py-8 text-white relative overflow-hidden" style="background:linear-gradient(135deg,#0b1220,#122043);">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 relative z-10">
+                <div>
+                    <p class="display font-bold">elementoweb<span class="text-violet-300">.com</span></p>
+                    <p class="text-[11px] text-blue-200/70">Documento confidencial · Preparado para KL Contable · NousCRM</p>
+                </div>
+                <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-blue-100">
+                    <a href="mailto:info@elementoweb.com" class="hover:text-white transition">info@elementoweb.com</a>
+                    <a href="https://wa.me/50761903007" target="_blank" rel="noopener" class="hover:text-white transition whitespace-nowrap">+507 6190-3007</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <div id="lightbox" class="no-print" hidden><button type="button" aria-label="Cerrar">×</button></div>
+
+    <a href="https://wa.me/50761903007?text=Hola%2C%20tengo%20una%20consulta%20sobre%20NousCRM%20para%20KL%20Contable." target="_blank" rel="noopener" class="wa-float no-print fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-green-500 grid place-items-center wa-pulse" aria-label="Escríbanos por WhatsApp">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.26-.1-.46-.15-.65.15-.19.28-.74.94-.9 1.13-.17.19-.33.21-.62.07-.29-.15-1.23-.45-2.35-1.44-.87-.78-1.45-1.73-1.62-2.02-.17-.29-.02-.44.13-.59.13-.13.29-.34.43-.5.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.15-.65-1.57-.9-2.15-.24-.57-.48-.49-.65-.5h-.56c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.4 0 1.41 1.03 2.78 1.17 2.97.14.19 2.02 3.08 4.9 4.32.68.29 1.22.47 1.63.6.69.22 1.31.19 1.81.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.34zM12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.25-1.24A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+    </a>
+
+    <script>
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transitionDelay = Math.min(i * 40, 200) + 'ms';
+            io.observe(el);
+        });
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.createElement("img"); lb.prepend(lbImg);
+        document.querySelectorAll('.shot img').forEach(img => {
+            img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.hidden = false; });
+        });
+        lb.addEventListener('click', () => { lb.hidden = true; });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
+    </script>
+</body>
+</html>

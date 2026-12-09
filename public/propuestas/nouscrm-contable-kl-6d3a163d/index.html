@@ -243,7 +243,7 @@
                 </div>
                 <nav class="toc mt-8 pt-6 border-t border-white/15 no-print" aria-label="Contenido del documento">
                     <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-blue-200/80 mb-3">En este documento</p>
-                    <ul class="flex flex-wrap gap-2"><li><a href="#resumen"><i style="background:#f59e0b"></i>En pocas palabras</a></li><li><a href="#ahora"><i style="background:#7c3aed"></i>Lo nuevo</a></li><li><a href="#hoy"><i style="background:#16a34a"></i>Las ventas</a></li><li><a href="#como"><i style="background:#0f766e"></i>Cómo lo hace</a></li><li><a href="#falta"><i style="background:#ef4444"></i>Antes y ahora</a></li><li><a href="#ia"><i style="background:#7c3aed"></i>La IA</a></li><li><a href="#fases"><i style="background:#2563eb"></i>Fases</a></li><li><a href="#servicio"><i style="background:#db2777"></i>Como servicio</a></li></ul>
+                    <ul class="flex flex-wrap gap-2"><li><a href="#resumen"><i style="background:#f59e0b"></i>En pocas palabras</a></li><li><a href="#ahora"><i style="background:#7c3aed"></i>Lo nuevo</a></li><li><a href="#hoy"><i style="background:#16a34a"></i>Las ventas</a></li><li><a href="#como"><i style="background:#0f766e"></i>Cómo lo hace</a></li><li><a href="#falta"><i style="background:#ef4444"></i>Antes y ahora</a></li><li><a href="#ia"><i style="background:#7c3aed"></i>La IA</a></li><li><a href="#fases"><i style="background:#2563eb"></i>Fases</a></li><li><a href="#siguiente"><i style="background:#0891b2"></i>Lo que viene</a></li><li><a href="#servicio"><i style="background:#db2777"></i>Como servicio</a></li></ul>
                 </nav>
             </div>
         </header>
@@ -262,7 +262,7 @@
                     <div><em>Nuevo</em><b class="green">Compras y bancos</b><p>Proveedores, cuentas por pagar, estados de cuenta y conciliación.</p></div>
                     <div><em>Nuevo</em><b class="green">La firma</b><p>Rol de contador, «Mis empresas» y un enlace para que el cliente suba sus facturas.</p></div>
                 </div>
-                <div class="reveal nota"><b class="text-slate-900">Lo que sigue siendo honesto decir:</b> todo esto está construido, probado con más de 1,500 pruebas automáticas y publicado en nouscrm.app, pero todavía nadie lo ha usado con un cliente real. El siguiente paso es el piloto con dos o tres clientes de KL, y de ahí salen los ajustes. Falta la factura electrónica de la DGI y, más adelante, la planilla.</div>
+                <div class="reveal nota"><b class="text-slate-900">Lo que sigue siendo honesto decir:</b> todo esto está construido, probado con más de 1,500 pruebas automáticas y publicado en nouscrm.app, pero todavía nadie lo ha usado con un cliente real. El siguiente paso es el piloto con dos o tres clientes de KL, y de ahí salen los ajustes. Falta la factura electrónica de la DGI. Recibir facturas por WhatsApp y la planilla ya tienen su plan aprobado, y para la planilla necesitamos primero sus respuestas (están <a href="#siguiente" class="text-blue-700 underline">más abajo</a>).</div>
             </section>
 
             <!-- ============ LO NUEVO ============ -->
@@ -472,9 +472,9 @@
                     <tr><td><b>Estados financieros</b></td><td>Resultados y situación financiera, en pantalla y en CSV.</td><td><span class="act out">Faltaba</span></td><td><span class="act on">Listo</span></td></tr>
                     <tr><td><b>Cierre de mes y de año</b></td><td>Bloquear lo revisado; reabrir solo con motivo.</td><td><span class="act out">Faltaba</span></td><td><span class="act on">Listo</span></td></tr>
                     <tr><td><b>Tablero de la firma</b></td><td>Todos los clientes de KL en una pantalla, con lo pendiente de cada uno.</td><td><span class="act out">Faltaba</span></td><td><span class="act on">Listo</span><small>«Mis empresas» y rol de contador</small></td></tr>
-                    <tr><td><b>Documentos del cliente</b></td><td>Que el cliente de KL suba sus facturas de compra.</td><td><span class="act out">Faltaba</span></td><td><span class="act on">Listo</span><small>por enlace; WhatsApp después</small></td></tr>
+                    <tr><td><b>Documentos del cliente</b></td><td>Que el cliente de KL suba sus facturas de compra.</td><td><span class="act out">Faltaba</span></td><td><span class="act on">Listo</span><small>por enlace; WhatsApp con plan aprobado</small></td></tr>
                     <tr><td><b>Factura electrónica de la DGI</b></td><td>Emitir la factura fiscal a través de un PAC autorizado.</td><td><span class="act rev">Plan listo</span></td><td><span class="act out">Falta</span><small>es lo siguiente</small></td></tr>
-                    <tr><td><b>Planilla</b><small>CSS, SIPE, décimo y vacaciones.</small></td><td>Calcular salarios, cuotas y el pago de la planilla.</td><td><span class="act out">Faltaba</span></td><td><span class="act out">Falta</span><small>va al final</small></td></tr>
+                    <tr><td><b>Planilla</b><small>CSS, SIPE, décimo y vacaciones.</small></td><td>Calcular salarios, cuotas y el pago de la planilla.</td><td><span class="act out">Faltaba</span></td><td><span class="act rev">Plan aprobado</span><small>espera sus respuestas</small></td></tr>
                 </tbody></table></div>
                 <div class="reveal nota"><b class="text-slate-900">Sobre la factura electrónica:</b> NousCRM no puede ser PAC (la DGI pide una fianza de B/. 250,000 y certificaciones que no tiene sentido sacar). El camino es conectarse con un PAC ya autorizado, como hacen otros programas. Ese plan ya está hecho, con The Factory HKA como primera opción.</div>
             </section>
@@ -559,7 +559,7 @@
             <section id="fases" class="mb-16">
                 <div class="reveal sec-head mb-6">
                     <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Cómo llegamos</span></div>
-                    <div class="flex items-center gap-3"><h2 class="display text-[1.6rem] sm:text-[1.9rem] font-bold text-slate-900 leading-tight">Las fases: cuatro listas, dos por hacer</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-[1.6rem] sm:text-[1.9rem] font-bold text-slate-900 leading-tight">Las fases: tres listas y tres en camino</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
                 </div>
                 <p class="reveal text-slate-600 leading-relaxed mb-6">El 7 de diciembre estimamos meses para las primeras fases. Se construyeron antes, y cada una está publicada en nouscrm.app. Lo que falta ahora no es construir, sino usarlo con clientes reales y ajustar lo que salga.</p>
                 <div class="reveal fases">
@@ -567,11 +567,32 @@
                     <div><span class="fase-tag">Fase 2 · lista</span><b>La IA que lee y concilia</b><p>Lectura de facturas de compra por foto o PDF, la cuenta propuesta, estados de cuenta en CSV o PDF y conciliación con sugerencias.</p></div>
                     <div><span class="fase-tag">Fase 3 · lista</span><b>Informes y cierre</b><p>ITBMS del mes con el borrador del 430, estados financieros y cierre de mes y de año.</p></div>
                     <div><span class="fase-tag">Fase 4 · casi lista</span><b>La firma y sus clientes</b><p>Listo: rol de contador, «Mis empresas» y el enlace para que el cliente suba sus facturas. Falta: la factura electrónica de la DGI a través de un PAC.</p></div>
-                    <div><span class="fase-tag">Fase 5 · por definir</span><b>Planilla</b><p>Salarios, cuotas de la CSS, SIPE, décimo y vacaciones. Va al final porque tiene sus propias reglas y cambia seguido.</p></div>
+                    <div><span class="fase-tag">Fase 4 · siguiente paso · plan aprobado</span><b>Facturas por WhatsApp</b><p>El cliente manda la foto o el PDF al WhatsApp de KL y llega a «Compras» como «Sin leer», igual que con el enlace. Primero se prueba en un número de prueba.</p></div>
+                    <div><span class="fase-tag">Fase 5 · plan aprobado</span><b>Planilla</b><p>Primero lo de cada mes: CSS, Seguro Educativo, ISR, décimo, vacaciones, comprobantes y Planilla 03. La liquidación viene después. Se construye con planillas reales de KL como ejemplo.</p></div>
                 </div>
             </section>
 
             <!-- ============ COMO SERVICIO ============ -->
+
+            <section id="siguiente" class="mb-16">
+                <div class="reveal mb-5">
+                    <div class="flex items-center gap-3"><h2 class="display text-[1.6rem] sm:text-[1.9rem] font-bold text-slate-900 leading-tight">Lo que viene, y lo que necesitamos <span class="gradient-text">de KL</span></h2></div>
+                </div>
+                <p class="reveal text-slate-600 leading-relaxed mb-6">Hay dos piezas con el plan ya aprobado. Ninguna se construye a ciegas: las dos dependen de cómo trabaja KL hoy.</p>
+                <div class="reveal hallazgos mb-6">
+                    <div><em class="sev-seg">Plan aprobado</em><b>Facturas por WhatsApp</b>El cliente manda la factura al WhatsApp de KL, como ya lo hace, y llega a «Compras» sin que nadie la reenvíe. Solo entra lo de números que KL dio de alta, y cada cliente confirma su número con un código que él mismo envía. A un número desconocido no se le responde nada. La IA sigue leyendo solo cuando la contadora pulsa «Leer».</div>
+                    <div><em class="sev-seg">Plan aprobado</em><b>Planilla</b>Primero lo de cada mes, para negocios de 1 a 20 empleados: CSS, Seguro Educativo, ISR, décimo, vacaciones, comprobantes de pago, lo que se cuadra con el SIPE y la Planilla 03, que hoy es mensual. Ojo: la cuota patronal de la CSS sube a 14.25 % el 1 de marzo de 2027, y el sistema guarda cada tasa con su fecha. Nada se presenta solo: el sistema prepara y la contadora revisa y aprueba.</div>
+                </div>
+                <h3 class="reveal display text-xl font-bold text-slate-900 mb-4">Las preguntas que frenan el trabajo</h3>
+                <div class="reveal pasos mb-4">
+                    <div><b>¿Qué número de WhatsApp?</b>Si les parece bien que el mismo número de la oficina reciba las facturas dentro de NousCRM (WhatsApp sigue en el teléfono, aunque cambian algunas funciones, como las listas de difusión), o si prefieren un número aparte solo para facturas.</div>
+                    <div><b>Una planilla real de ejemplo</b>Una de un mes y una del décimo, con nombres y cédulas tapados. Con ellas probamos que el sistema calcula igual que KL, centavo por centavo.</div>
+                    <div><b>El ISR de los salarios</b>¿Anualizan por 12 o por 13? ¿Retienen sobre el décimo? ¿Cómo ajustan en diciembre? ¿Lo pagan junto con la CSS o aparte en la DGI?</div>
+                    <div><b>CSS y SIPE</b>¿El SIPE redondea por empleado o sobre el total? ¿Las vacaciones llevan CSS y Seguro Educativo completos? ¿Nos muestran la preelaborada y la pantalla de novedades?</div>
+                </div>
+                <div class="reveal nota">Hay más preguntas, de menor prisa (riesgos profesionales, fondo de cesantía, cuentas de planilla, plazos y recargos). Se las mandamos aparte; con estas cuatro ya podemos empezar.</div>
+            </section>
+
             <section id="servicio" class="mb-14">
                 <div class="reveal text-center max-w-2xl mx-auto mb-8">
                     <h2 class="display text-[1.75rem] sm:text-[2.1rem] font-bold text-slate-900 mb-3 leading-tight">Cómo lo ofrece KL <span class="gradient-text">a sus clientes</span></h2>
@@ -586,7 +607,7 @@
                 <h3 class="reveal display text-xl font-bold text-slate-900 mb-4">Lo que necesitamos de KL para empezar</h3>
                 <div class="reveal pasos mb-2">
                     <div><b>¿Qué programa usan hoy?</b>Excel, QuickBooks, Peachtree u otro, y su catálogo de cuentas, para que la plantilla se parezca a lo que ya conocen.</div>
-                    <div><b>Dos o tres clientes piloto</b>Clientes reales con pocos documentos al mes, para probar cada fase y medir el ahorro de verdad.</div>
+                    <div><b>Dos o tres clientes piloto</b>Clientes reales con pocos documentos al mes, para probar cada fase y medir el ahorro de verdad. Si alguno tiene empleados, sirve también para la planilla.</div>
                     <div><b>Las tareas que más les pesan</b>De la lista de arriba, cuáles les quitan más horas. Eso decide qué se construye primero.</div>
                     <div><b>Sus bancos</b>En qué bancos tienen cuenta sus clientes y en qué formato bajan los estados (PDF, Excel o CSV).</div>
                     <div><b>Una sesión de una hora</b>Sentarnos con la contadora, llevar un mes de un cliente de punta a punta en el sistema y anotar lo que haya que ajustar.</div>

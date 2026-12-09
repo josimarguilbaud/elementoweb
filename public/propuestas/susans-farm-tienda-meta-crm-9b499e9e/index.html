@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta tienda, Meta, WazaCRM e integraciones · Susan's Coffee — elementoweb.com</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --brand: #3b82f6; --brand-deep: #1e3a8a; --violet: #7c3aed; --ink: #0f172a; }
+        * { -webkit-font-smoothing: antialiased; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background: #eef2fb;
+            background-image:
+                radial-gradient(60rem 60rem at 110% -10%, rgba(124,58,237,0.10), transparent 60%),
+                radial-gradient(50rem 50rem at -15% 10%, rgba(59,130,246,0.12), transparent 55%),
+                radial-gradient(45rem 45rem at 50% 120%, rgba(37,99,235,0.08), transparent 60%);
+            background-attachment: fixed;
+        }
+        h1, h2, h3, h4, .display { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; letter-spacing: -0.02em; }
+        .gradient-text {
+            background: linear-gradient(100deg, #60a5fa, #3b82f6 45%, #7c3aed);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .glass {
+            background: rgba(255,255,255,0.72);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 20px 40px -24px rgba(30,58,138,0.28);
+        }
+        .item-card { position: relative; transition: transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s ease; overflow: hidden; }
+        .item-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(30,58,138,0.35); }
+        .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); }
+        .reveal.in { opacity: 1; transform: none; }
+        @keyframes float1 { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(20px,-16px) scale(1.08);} }
+        @keyframes float2 { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(-24px,14px) scale(1.12);} }
+        .orb1 { animation: float1 11s ease-in-out infinite; }
+        .orb2 { animation: float2 14s ease-in-out infinite; }
+        @keyframes shine { to { background-position: 200% center; } }
+        .shine {
+            background: linear-gradient(90deg,#93c5fd,#e0e7ff,#93c5fd,#c4b5fd);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        .wa-float { box-shadow: 0 14px 30px -8px rgba(22,163,74,0.6); transition: transform .25s ease, box-shadow .25s ease; }
+        .wa-float:hover { transform: translateY(-3px) scale(1.04); }
+        @keyframes waPulse { 0%{ box-shadow:0 0 0 0 rgba(34,197,94,.5);} 70%{ box-shadow:0 0 0 16px rgba(34,197,94,0);} 100%{ box-shadow:0 0 0 0 rgba(34,197,94,0);} }
+        .wa-pulse { animation: waPulse 2.4s infinite; }
+        .btn-primary {
+            background: linear-gradient(135deg,#3b82f6,#7c3aed);
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+            box-shadow: 0 14px 28px -10px rgba(59,130,246,0.7);
+        }
+        .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 20px 34px -10px rgba(124,58,237,0.6); }
+        .section-tag { background: linear-gradient(135deg,#0b1220,#1e3a8a); }
+        .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        .tbl th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #64748b; background: #f8fafc; padding: 10px 14px; border-bottom: 1px solid #e2e8f0; }
+        .tbl td { padding: 11px 14px; border-top: 1px solid #f1f5f9; vertical-align: top; color: #475569; line-height: 1.5; }
+        .tbl td b { color: #0f172a; font-weight: 600; }
+        .tbl td small { display: block; color: #64748b; font-size: 12.5px; margin-top: 2px; }
+        .tbl tr.grupo td { background: #f8fafc; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1e3a8a; padding: 8px 14px; }
+        .num { text-align: right; white-space: nowrap; }
+        .sec-n { display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 6px; border-radius:7px; font-size:11.5px; font-weight:800; color:#fff; background:linear-gradient(135deg,#60a5fa,#3b82f6 55%,#7c3aed); }
+        /* ---------- hero ---------- */
+        .hero-eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:#bfdbfe; }
+        .hero-eyebrow::before { content:""; width:22px; height:1px; background:#93c5fd; }
+        .doc-meta > div { background:rgba(11,18,32,.45); padding:12px 14px; }
+        .doc-meta dt { font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#93c5fd; margin-bottom:3px; }
+        .doc-meta dd { font-size:13px; font-weight:600; color:#fff; line-height:1.3; }
+        .toc a { display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:#e0e7ff; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:7px 13px; transition:background .2s, border-color .2s; }
+        .toc a:hover { background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.3); }
+        .toc a:focus-visible { outline:2px solid #93c5fd; outline-offset:2px; }
+        .toc i { width:7px; height:7px; border-radius:2px; display:block; }
+        .gauge-card { background:#fff; color:#0f172a; border-radius:18px; overflow:hidden; box-shadow:0 34px 70px -24px rgba(2,6,23,.85), 0 0 0 1px rgba(255,255,255,.14); }
+        .gauge-top { padding:14px 16px 6px; display:flex; justify-content:space-between; align-items:center; }
+        .gauge-top span { font-size:11px; font-weight:600; color:#64748b; letter-spacing:.04em; }
+        .gauge-top em { font-style:normal; font-family:'Geist Mono', monospace; font-size:10.5px; font-weight:600; color:#1e3a8a; background:#eff6ff; border-radius:999px; padding:3px 8px; }
+        .gauge-rows { padding:8px 16px 16px; display:grid; gap:7px; }
+        .gauge-rows div { display:flex; justify-content:space-between; gap:10px; font-size:12.5px; color:#475569; border-top:1px solid #f1f5f9; padding-top:7px; }
+        .gauge-rows b { font-family:'Geist Mono', monospace; font-size:12px; color:#0f172a; white-space:nowrap; }
+        .gauge-rows .good { color:#15803d; }
+        .gauge-toast { position:absolute; right:-12px; top:-18px; display:flex; gap:10px; align-items:flex-start; background:rgba(255,255,255,.97); color:#0f172a; border-radius:14px; padding:10px 13px; box-shadow:0 20px 40px -16px rgba(2,6,23,.75); font-size:12px; line-height:1.35; max-width:250px; }
+        .gauge-toast .dot { width:9px; height:9px; border-radius:50%; background:#22c55e; margin-top:4px; flex:none; box-shadow:0 0 0 4px rgba(34,197,94,.18); }
+        @media (max-width: 640px) { .gauge-toast { position:static; margin-top:10px; max-width:none; } }
+        /* bloques propios */
+        .obj { display:grid; gap:12px; }
+        @media (min-width: 768px) { .obj { grid-template-columns: repeat(4, 1fr); } }
+        .obj div { background:rgba(255,255,255,.75); border:1px solid #eef2f7; border-radius:18px; padding:16px 18px; }
+        .obj em { font-style:normal; font-family:'Geist Mono', monospace; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#64748b; display:block; margin-bottom:6px; }
+        .obj b { display:block; font-family:'Bricolage Grotesque', Inter, sans-serif; font-size:30px; line-height:1; color:#0f172a; margin-bottom:6px; }
+        .obj b small { font-size:14px; font-weight:600; color:#64748b; }
+        .obj b.red { color:#b91c1c; }
+        .obj b.amber { color:#b45309; }
+        .obj b.green { color:#15803d; }
+        .obj p { font-size:13px; color:#475569; line-height:1.5; }
+        .hallazgos { display:grid; gap:12px; }
+        @media (min-width: 640px) { .hallazgos { grid-template-columns: repeat(2, 1fr); } }
+        .hallazgos div { background:rgba(255,255,255,.8); border:1px solid #eef2f7; border-radius:16px; padding:16px 18px; font-size:13.5px; color:#475569; line-height:1.55; }
+        .hallazgos b { display:block; color:#0f172a; font-size:16px; margin-bottom:4px; font-family:'Bricolage Grotesque', Inter, sans-serif; }
+        .hallazgos em { font-style:normal; font-family:'Geist Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; display:inline-block; border-radius:999px; padding:3px 8px; margin-bottom:8px; }
+        .hallazgos code { font-family:'Geist Mono', monospace; font-size:12px; background:#f1f5f9; border-radius:5px; padding:1px 5px; word-break:break-all; }
+        .sev-alta { color:#991b1b; background:#fee2e2; }
+        .sev-media { color:#92400e; background:#fef3c7; }
+        .sev-menor { color:#5b21b6; background:#f5f3ff; }
+        .pasos { display:grid; gap:10px; counter-reset: paso; }
+        @media (min-width: 640px) { .pasos { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 900px) { .pasos.tres { grid-template-columns: repeat(3, 1fr); } }
+        .pasos div { position:relative; background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:16px 16px 15px; font-size:13px; color:#475569; line-height:1.5; }
+        .pasos div::before { counter-increment: paso; content: counter(paso); display:grid; place-items:center; width:28px; height:28px; border-radius:9px; color:#fff; font-weight:800; font-size:13px; margin-bottom:10px; background:linear-gradient(135deg,#60a5fa,#3b82f6 55%,#7c3aed); }
+        .pasos b { display:block; color:#0f172a; font-size:14.5px; margin-bottom:3px; font-family:'Bricolage Grotesque', Inter, sans-serif; }
+        .pasos.letras div::before { content: attr(data-l); }
+        .chips { display:flex; flex-wrap:wrap; gap:6px; }
+        .chips span { font-size:12px; font-weight:500; color:#1e3a8a; background:#eff6ff; border:1px solid #dbeafe; border-radius:999px; padding:5px 10px; }
+        .diag { overflow-x:auto; }
+        @media (max-width: 640px) { .diag svg { min-width:680px; } }
+        .nota { background:linear-gradient(135deg,#eff6ff,#f5f3ff); border:1px solid #e0e7ff; border-radius:16px; padding:14px 18px; font-size:13.5px; color:#334155; line-height:1.6; }
+        .shot { background:#fff; border:1px solid #e2e8f0; border-radius:18px; overflow:hidden; box-shadow:0 18px 40px -28px rgba(30,58,138,.35); }
+        .shot img { display:block; width:100%; height:auto; border-bottom:1px solid #eef2f7; }
+        .shot figcaption { padding:11px 15px 13px; font-size:12.5px; color:#64748b; line-height:1.5; }
+        .shot figcaption b { color:#0f172a; font-weight:600; }
+        .shots { display:grid; gap:14px; }
+        @media (min-width: 768px) { .shots { grid-template-columns: 0.66fr 1fr; align-items:start; } }
+        .planes { display:grid; gap:12px; }
+        @media (min-width: 640px) { .planes { grid-template-columns: repeat(2, 1fr); } }
+        .planes > div { background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:18px 18px 16px; }
+        .planes > div.rec { border:2px solid #818cf8; box-shadow:0 20px 40px -28px rgba(79,70,229,.55); }
+        .planes h3 { font-size:18px; font-weight:700; color:#0f172a; }
+        .planes .precio { font-family:'Bricolage Grotesque', Inter, sans-serif; font-size:24px; font-weight:700; color:#0f172a; }
+        .planes .precio small { font-size:13px; font-weight:500; color:#64748b; }
+        .planes ul { margin-top:10px; display:grid; gap:5px; font-size:13px; color:#475569; line-height:1.45; }
+        .planes li { padding-left:16px; position:relative; }
+        .planes li::before { content:""; position:absolute; left:2px; top:7px; width:6px; height:6px; border-radius:2px; background:#818cf8; }
+        .planes li.no::before { background:#cbd5e1; }
+        @media (max-width: 640px) {
+            .tbl-stack thead { display:none; }
+            .tbl-stack, .tbl-stack tbody, .tbl-stack tr, .tbl-stack td { display:block; width:100%; }
+            .tbl-stack tr { border-top:1px solid #f1f5f9; padding:10px 14px; }
+            .tbl-stack td { border:0; padding:2px 0; }
+            .tbl-stack td.num { text-align:left; }
+            .tbl-stack tr.grupo { padding:0; }
+            .tbl-stack tr.grupo td { padding:8px 14px; }
+        }
+        @page { size: Letter; margin: 12mm 0; }
+        @page :first { margin-top: 0; }
+        @media print {
+            body { background: #fff; }
+            .no-print { display: none !important; }
+            .reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+            main { box-shadow:none !important; margin: 0 !important; max-width: none !important; border-radius: 0 !important; border: 0 !important; background: #fff !important; }
+            .glass { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #fff !important; box-shadow: none !important; border-color: #e2e8f0 !important; }
+            .item-card { box-shadow: none !important; }
+            .orb1, .orb2, .shine { animation: none !important; }
+            .avoid, .item-card, .tbl tr, .obj div, .hallazgos div, .pasos div, .shot, .planes > div { break-inside: avoid; }
+            .sec-head { break-inside: avoid; break-after: avoid; }
+            .shine { background: none !important; -webkit-text-fill-color: #c7d2fe !important; color: #c7d2fe !important; }
+            .gradient-text { background: none !important; -webkit-text-fill-color: #4338ca !important; color: #4338ca !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 selection:bg-violet-200 selection:text-violet-900">
+
+    <main class="max-w-4xl mx-auto my-6 sm:my-10 glass rounded-[28px] overflow-hidden">
+
+        <!-- ============ HEADER ============ -->
+        <header class="relative overflow-hidden text-white px-7 sm:px-10 pt-8 pb-10"
+                style="background: linear-gradient(135deg,#0b1220 0%,#122043 45%,#1e3a8a 100%);">
+            <div class="orb1 absolute -top-16 -right-10 w-64 h-64 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(124,58,237,.55),transparent 70%);"></div>
+            <div class="orb2 absolute -bottom-24 -left-10 w-72 h-72 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(59,130,246,.5),transparent 70%);"></div>
+            <div class="absolute inset-0 opacity-[0.06]" style="background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:32px 32px;"></div>
+
+            <div class="relative z-10">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-8 border-b border-white/15">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl grid place-items-center shrink-0" style="background:linear-gradient(135deg,#60a5fa,#3b82f6 55%,#7c3aed);box-shadow:0 10px 24px -8px rgba(59,130,246,.7);">
+                            <svg width="26" height="26" viewBox="0 0 50 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 38 L25 15 L35 38" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.6 30 H31.4" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="15" r="3.2" fill="#fff"/><circle cx="37.5" cy="13" r="2.3" fill="#c4b5fd"/></svg>
+                        </div>
+                        <div class="leading-tight">
+                            <p class="display text-lg font-bold tracking-tight">elementoweb<span class="text-violet-300">.com</span></p>
+                            <p class="text-[11px] text-blue-200/80 tracking-wide">Desarrollo Web · IA · Automatización</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-sm sm:justify-end">
+                        <a href="mailto:info@elementoweb.com" class="text-blue-100 hover:text-white transition">info@elementoweb.com</a>
+                        <a href="https://wa.me/50761903007" target="_blank" rel="noopener" class="text-blue-100 hover:text-white transition">WhatsApp 6190-3007</a>
+                    </div>
+                </div>
+
+                <div class="pt-9">
+                    <p class="hero-eyebrow mb-4">Propuesta · Tienda, Meta, CRM con IA e integraciones</p>
+                    <p class="text-sm text-blue-100/90 mb-3">Para <b class="text-white tracking-wide">SUSAN'S FARM, S.A.</b> · Susan's Coffee · RUC 155682210-2-2019 DV 83</p>
+                    <h1 class="display text-[2.2rem] sm:text-[3.05rem] font-extrabold leading-[1.04] tracking-tight max-w-[780px]">Que cada venta de Susan's Coffee siga sola, <span class="shine">del anuncio a la factura</span></h1>
+                </div>
+                <div class="mt-7 grid md:grid-cols-[1fr_1fr] gap-10 md:gap-8 items-center">
+                    <div>
+                        <p class="text-blue-100/90 text-[15px] leading-relaxed mb-6">Ya tienen lo difícil: un café de 85 y 95 puntos, fotos propias, una tienda que cobra con Yappy y tarjeta, y clientes en ocho países. Lo que falta es que las piezas se hablen. Que quien compra desde Texas vea cuánto le cuesta el envío, que Meta sepa qué anuncio vendió y que nadie tenga que copiar el pedido a mano en QuickBooks ni en la factura.</p>
+                        <dl class="doc-meta grid grid-cols-2 gap-px rounded-2xl overflow-hidden border border-white/15 bg-white/15">
+                            <div><dt>Propuesta para</dt><dd>Susan's Farm, S.A.</dd></div>
+                            <div><dt>Referencia</dt><dd>EW-SUS-2026-01</dd></div>
+                            <div><dt>Fecha</dt><dd>9 dic 2026</dd></div>
+                            <div><dt>Válida hasta</dt><dd>23 dic 2026</dd></div>
+                        </dl>
+                    </div>
+                    <div class="relative pt-4 no-print">
+                        <div class="gauge-card" aria-label="Resumen de los cinco servicios y sus precios">
+                            <div class="gauge-top"><span>Por servicio</span><em>más ITBMS</em></div>
+                            <div class="gauge-rows">
+                                <div><span>1 · Tienda lista para vender afuera</span><b class="good">US$ 2,035</b></div>
+                                <div><span>2 · Meta Business en orden</span><b class="good">US$ 440</b></div>
+                                <div><span>3 · WazaCRM con IA</span><b class="good">US$ 549/mes</b></div>
+                                <div><span>4 · QuickBooks y factura DGI</span><b class="good">US$ 1,430</b></div>
+                                <div><span>5 · Redes y anuncios</span><b class="good">US$ 505/mes</b></div>
+                            </div>
+                        </div>
+                        <div class="gauge-toast"><span class="dot wa-pulse"></span><span><b>Pedido pagado · Madrid</b><br><span style="color:#64748b">Factura enviada y venta en QuickBooks</span></span></div>
+                    </div>
+                </div>
+                <nav class="toc mt-8 pt-6 border-t border-white/15 no-print" aria-label="Contenido de la propuesta">
+                    <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-blue-200/80 mb-3">En esta propuesta</p>
+                    <ul class="flex flex-wrap gap-2"><li><a href="#vimos"><i style="background:#f59e0b"></i>Lo que vimos</a></li><li><a href="#tienda"><i style="background:#2563eb"></i>1 · Tienda</a></li><li><a href="#meta"><i style="background:#0ea5e9"></i>2 · Meta Business</a></li><li><a href="#wazacrm"><i style="background:#7c3aed"></i>3 · WazaCRM</a></li><li><a href="#contable"><i style="background:#0f766e"></i>4 · QuickBooks y DGI</a></li><li><a href="#redes"><i style="background:#e11d48"></i>5 · Redes y anuncios</a></li><li><a href="#calendario"><i style="background:#64748b"></i>Calendario</a></li><li><a href="#inversion"><i style="background:#ef4444"></i>Inversión</a></li></ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="px-7 sm:px-10 py-12">
+
+            <!-- ============ LO QUE VIMOS ============ -->
+            <section id="vimos" class="mb-14">
+                <div class="reveal text-center max-w-2xl mx-auto mb-7">
+                    <h2 class="display text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Un café que se vende solo, <span class="gradient-text">en una tienda a medio conectar</span></h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Revisamos susans-farm.com, su Instagram y su Facebook el 9 de diciembre de 2026. Hicimos una compra de prueba hasta la página de pago, sin pagar, y medimos la portada en celular.</p>
+                </div>
+                <div class="reveal obj mb-6">
+                    <div><em>Reseñas</em><b class="green">19</b><p>De clientes en 8 países: Panamá, España, Estados Unidos, Reino Unido, Portugal y más.</p></div>
+                    <div><em>Envío al exterior</em><b class="red">0<small> opciones</small></b><p>En la prueba, el pago solo ofreció «Local pickup», también para Estados Unidos y España.</p></div>
+                    <div><em>Medición</em><b class="red">0</b><p>Sin píxel de Meta ni Google Analytics: hoy no se sabe qué anuncio vende.</p></div>
+                    <div><em>Portada en celular</em><b class="amber">4,9<small> s</small></b><p>En mostrar lo principal. Google recomienda 2,5 s. Pesa 4,4 MB.</p></div>
+                </div>
+                <div class="reveal hallazgos mb-6">
+                    <div><em class="sev-alta">Alta</em><b>El cliente de afuera no sabe cuánto paga de envío</b>Las presentaciones no tienen el peso cargado y el pago solo ofrece «Local pickup». Quien compra desde Madrid o Texas no ve cuánto le cuesta ni cuándo le llega, y es justo el cliente que más compra en sus reseñas.</div>
+                    <div><em class="sev-alta">Alta</em><b>Facebook es un perfil personal</b>«Susan's Farm» tiene 1 mil amigos, pero es un perfil, no una página de empresa. Desde un perfil no se puede pautar en Meta ni administrarlo desde un portafolio comercial a nombre de la sociedad.</div>
+                    <div><em class="sev-alta">Alta</em><b>Meta pauta a ciegas</b>Sin píxel ni API de conversiones, Meta no aprende quién compra. Con US$ 50 al mes, cada dólar cuenta, y hoy no hay forma de saber qué anuncio trajo cada venta.</div>
+                    <div><em class="sev-media">Media</em><b>El enlace de WhatsApp de Instagram</b>La biografía de @susans.coffee apunta a <code>phone=60705676</code>: le falta el 507 de Panamá. Sin el código de país, WhatsApp no sabe que es un número panameño. Y la biografía no lleva a la tienda.</div>
+                    <div><em class="sev-media">Media</em><b>El Geisha de 95 puntos está escondido</b>Es su café estrella y hoy es una opción dentro de «Café tostado», detrás de cinco listas con opciones en inglés («Ground», «Dark», «Washed»). La línea tradicional que nos mencionaron no aparece en la tienda.</div>
+                    <div><em class="sev-media">Media</em><b>El pago no pide teléfono</b>Es opcional, así que no se le puede avisar al cliente por WhatsApp ni retomar una compra a medias. «Tax ID» aparece en inglés y obligatorio, también para quien compra en Panamá.</div>
+                    <div><em class="sev-media">Media</em><b>Fotos pesadas y un dominio temporal</b>Tres fotos de la portada suman 2,5 MB. Y 20 imágenes todavía se cargan desde el dominio temporal de Hostinger (<code>papayawhip-goat-148115.hostingersite.com</code>): si ese dominio se apaga, desaparecen.</div>
+                    <div><em class="sev-menor">Menor</em><b>Lo que Google lee</b>La portada se llama «Home - Susans Coffee», está marcada en inglés y «Café pilado» vive en la dirección <code>/roast-dark-beans/</code>. El botón de WhatsApp saluda en inglés también en la versión en español.</div>
+                </div>
+                <div class="reveal shots mb-6">
+                    <figure class="shot">
+                        <img src="img/checkout.webp" width="632" height="654" loading="lazy" decoding="async" alt="Página de pago de susans-farm.com con país Estados Unidos: el envío dice Local pickup, el campo Tax ID es obligatorio y el teléfono opcional">
+                        <figcaption><b>La compra de prueba, a Estados Unidos.</b> Bolsa de 250 g: el único envío es «Local pickup» y el teléfono es opcional.</figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <img src="img/producto.webp" width="960" height="672" loading="lazy" decoding="async" alt="Página de Café tostado en susans-farm.com: precio de 4.58 a 100 dólares y cinco listas por elegir: tipo, tueste, peso, proceso y variedad">
+                        <figcaption><b>«Café tostado».</b> De US$ 4.58 a US$ 100: hay que llenar cinco listas antes de ver el precio. El Geisha es una opción de la última.</figcaption>
+                    </figure>
+                </div>
+                <div class="reveal nota"><b class="text-slate-900">Lo que ya está bien y se conserva:</b> la tienda está hecha en WordPress con WooCommerce, una buena base que no hay que rehacer. Ya cobra con Yappy de Banco General, con tarjeta (CyberSource) y por transferencia. Tiene versión en inglés, fotos y videos propios, notas de catación y un Instagram activo con 386 publicaciones. Por eso no les proponemos una tienda nueva: les proponemos terminarla y conectarla.</div>
+            </section>
+
+            <!-- ============ LO QUE PIDIERON ============ -->
+            <section id="pedido" class="mb-14">
+                <div class="reveal sec-head mb-5">
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Lo que nos pidieron, y dónde está</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal"><div class="bg-white/70 rounded-2xl border border-slate-100 overflow-x-auto mb-5"><table class="tbl tbl-stack"><thead><tr><th>Su pedido</th><th>Servicio</th></tr></thead><tbody>
+                    <tr><td><b>Página web para mostrar los productos y facilitar las compras</b><small>Su tienda actual, terminada: envíos, catálogo, pago y velocidad.</small></td><td><span class="sec-n">1</span></td></tr>
+                    <tr><td><b>Configuración y administración de Meta Business Manager y Meta Ads</b><small>La configuración es el servicio 2; la gestión mensual de anuncios, el 5.</small></td><td><span class="sec-n">2</span> <span class="sec-n">5</span></td></tr>
+                    <tr><td><b>IA con Meta y WhatsApp Business, respuestas automáticas, atención y seguimiento de prospectos</b></td><td><span class="sec-n">3</span></td></tr>
+                    <tr><td><b>CRM y automatización del proceso de ventas</b></td><td><span class="sec-n">3</span></td></tr>
+                    <tr><td><b>Integración con QuickBooks, Banco General y la facturación electrónica de la DGI</b></td><td><span class="sec-n">4</span></td></tr>
+                    <tr><td><b>Gestión estratégica de Instagram y Facebook, contenido y campañas para vender</b></td><td><span class="sec-n">5</span></td></tr>
+                </tbody></table></div></div>
+                <div class="reveal diag bg-white/80 rounded-2xl border border-slate-100 p-4 sm:p-5" role="img" aria-label="Cómo queda conectado: Instagram y Facebook llevan a la tienda y al chat con el agente de WazaCRM; cada pedido pagado en la tienda va a QuickBooks, a la factura electrónica del PAC ante la DGI y a la ficha del cliente en WazaCRM con aviso por WhatsApp">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-3">Cómo queda conectado</p>
+                    <svg viewBox="0 0 820 320" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" aria-hidden="true">
+                        <defs>
+                            <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6366f1"/></marker>
+                        </defs>
+                        <!-- atraer -->
+                        <rect x="20" y="28" width="196" height="84" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+                        <text x="118" y="60" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">Instagram y Facebook</text>
+                        <text x="118" y="80" text-anchor="middle" font-size="12" fill="#475569">contenido y anuncios</text>
+                        <text x="118" y="98" text-anchor="middle" font-size="11" fill="#1e3a8a">el píxel mide cada venta</text>
+                        <!-- atender -->
+                        <rect x="20" y="208" width="196" height="84" rx="14" fill="#f5f3ff" stroke="#ddd6fe"/>
+                        <text x="118" y="240" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">WhatsApp e Instagram</text>
+                        <text x="118" y="260" text-anchor="middle" font-size="12" fill="#475569">agente con IA de WazaCRM</text>
+                        <text x="118" y="278" text-anchor="middle" font-size="11" fill="#5b21b6">responde y manda el enlace</text>
+                        <path d="M118 112 V204" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5 5" fill="none" marker-end="url(#fl)"/>
+                        <text x="128" y="156" font-size="10.5" fill="#64748b">el anuncio</text>
+                        <text x="128" y="170" font-size="10.5" fill="#64748b">abre el chat</text>
+                        <!-- tienda -->
+                        <rect x="300" y="104" width="206" height="112" rx="16" fill="#0f172a"/>
+                        <text x="403" y="138" text-anchor="middle" font-size="15.5" font-weight="700" fill="#fff">Tienda</text>
+                        <text x="403" y="158" text-anchor="middle" font-size="12" fill="#c7d2fe">susans-farm.com</text>
+                        <text x="403" y="182" text-anchor="middle" font-size="11" fill="#e0e7ff">envío al exterior calculado</text>
+                        <text x="403" y="199" text-anchor="middle" font-size="11" fill="#e0e7ff">Yappy · tarjeta · transferencia</text>
+                        <path d="M216 70 C 262 70, 262 130, 296 136" stroke="#6366f1" stroke-width="2" fill="none" marker-end="url(#fl)"/>
+                        <path d="M216 250 C 262 250, 262 190, 296 184" stroke="#6366f1" stroke-width="2" fill="none" marker-end="url(#fl)"/>
+                        <!-- pedido pagado -->
+                        <path d="M506 160 H548" stroke="#6366f1" stroke-width="2" fill="none"/>
+                        <path d="M548 160 C 568 160, 568 58, 586 58" stroke="#6366f1" stroke-width="2" fill="none" marker-end="url(#fl)"/>
+                        <path d="M548 160 H586" stroke="#6366f1" stroke-width="2" fill="none" marker-end="url(#fl)"/>
+                        <path d="M548 160 C 568 160, 568 262, 586 262" stroke="#6366f1" stroke-width="2" fill="none" marker-end="url(#fl)"/>
+                        <text x="403" y="238" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a8a">cada pedido pagado sigue solo →</text>
+                        <!-- destinos -->
+                        <rect x="590" y="22" width="212" height="72" rx="14" fill="#ecfdf5" stroke="#a7f3d0"/>
+                        <text x="696" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">QuickBooks Online</text>
+                        <text x="696" y="72" text-anchor="middle" font-size="11" fill="#475569">venta con ITBMS y forma de pago</text>
+                        <rect x="590" y="124" width="212" height="72" rx="14" fill="#ecfdf5" stroke="#a7f3d0"/>
+                        <text x="696" y="154" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Factura electrónica</text>
+                        <text x="696" y="174" text-anchor="middle" font-size="11" fill="#475569">su PAC la emite ante la DGI</text>
+                        <rect x="590" y="226" width="212" height="72" rx="14" fill="#f5f3ff" stroke="#ddd6fe"/>
+                        <text x="696" y="256" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Ficha en WazaCRM</text>
+                        <text x="696" y="276" text-anchor="middle" font-size="11" fill="#475569">«Compró» y aviso por WhatsApp</text>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- ============ 1 · TIENDA ============ -->
+            <section id="tienda" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Servicio 1</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Su tienda, lista para vender afuera</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 p-5 sm:p-6 mb-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><p class="text-[11px] font-bold text-blue-700 uppercase tracking-wider">Cuatro bloques, en su WooCommerce actual</p><p class="display text-2xl font-bold text-slate-900">US$ 2,035 <span class="text-sm font-medium text-slate-500">pago único · 37 h</span></p></div>
+                    <p class="text-sm text-slate-600 leading-relaxed">Se trabaja sobre la tienda que ya tienen, con respaldo antes de cada cambio. Cada bloque se puede contratar por separado; juntos dejan la tienda lista antes de que empiecen los anuncios.</p>
+                </div>
+                <div class="reveal pasos letras mb-5">
+                    <div data-l="A"><b>Envíos y pago · 14 h · US$ 770</b>Peso y medidas en cada presentación. Envíos en Panamá por zona y al interior. Cotizador internacional en la página de pago, por país y peso: con las tarifas en vivo de su courier (DHL, FedEx o UPS, con cuenta a su nombre) o con una tabla de sus tarifas reales. Teléfono obligatorio, «RUC o cédula» en vez de «Tax ID» y compras de prueba con Yappy, tarjeta y transferencia.</div>
+                    <div data-l="B"><b>Catálogo y página de producto · 10 h · US$ 550</b>El Geisha como producto propio, con su puntaje, notas y finca. La línea tradicional, agregada. Botones en vez de cinco listas, con el precio a la vista. Opciones y nombres traducidos en cada idioma, y direcciones que coinciden con el producto, con redirección de las viejas. El café pilado por volumen, con «Pedir cotización».</div>
+                    <div data-l="C"><b>Velocidad y limpieza · 8 h · US$ 440</b>Fotos en WebP y en tamaño de celular. Las 20 imágenes del dominio temporal, pasadas a susans-farm.com. Título, descripción e idioma de la portada. WordPress y plugins al día, con respaldo previo.</div>
+                    <div data-l="D"><b>Medición · 5 h · US$ 275</b>Píxel de Meta y API de conversiones: ver producto, agregar al carrito, iniciar pago y compra. Google Analytics 4 con comercio electrónico y Search Console a nombre de la sociedad. Cada clic en WhatsApp, medido.</div>
+                </div>
+                <div class="reveal nota"><b class="text-slate-900">El café pilado no se cotiza como una bolsa.</b> Una carga de 1,200 libras o más no viaja por courier. Por eso, en el café pilado, la tienda deja de calcular el envío y muestra «Pedir cotización». La consulta entra a WazaCRM (servicio 3) con la cantidad, el destino y los datos del comprador.</div>
+            </section>
+
+            <!-- ============ 2 · META BUSINESS ============ -->
+            <section id="meta" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Servicio 2</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Meta Business en orden</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 p-5 sm:p-6 mb-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><p class="text-[11px] font-bold text-sky-700 uppercase tracking-wider">Bloque E · todo a nombre de Susan's Farm, S.A.</p><p class="display text-2xl font-bold text-slate-900">US$ 440 <span class="text-sm font-medium text-slate-500">pago único · 8 h</span></p></div>
+                    <p class="text-sm text-slate-600 leading-relaxed">La base para pautar, atender con IA y medir. Sin esto, los servicios 3 y 5 no se pueden montar.</p>
+                </div>
+                <div class="reveal pasos tres mb-5">
+                    <div><b>Página de Facebook</b>La página de Susan's Coffee, con su logo, sus datos y la tienda. Los amigos del perfil se invitan a seguirla.</div>
+                    <div><b>Portafolio comercial</b>El Business Manager de la sociedad, con la verificación del negocio y un acceso por persona.</div>
+                    <div><b>Todo en un solo lugar</b>Instagram, el WhatsApp 6070-5676, la cuenta publicitaria con su tarjeta y el píxel, conectados.</div>
+                    <div><b>Catálogo de Meta</b>Sincronizado con la tienda: precios y existencias al día, listo para anuncios de catálogo.</div>
+                    <div><b>Instagram que lleva a comprar</b>Biografía con el enlace de WhatsApp correcto, con el 507, y el enlace a la tienda.</div>
+                    <div><b>Accesos entregados</b>Una guía corta de quién tiene acceso a qué y cómo dar o quitar permisos.</div>
+                </div>
+                <div class="reveal chips"><span>La verificación la hace Meta, con sus propios tiempos</span><span>Se inicia el primer día</span><span>Nada queda a nombre de Elemento Web</span></div>
+            </section>
+
+            <!-- ============ 3 · WAZACRM ============ -->
+            <section id="wazacrm" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Servicio 3</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">WazaCRM: IA en WhatsApp e Instagram, y el CRM de ventas</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 p-5 sm:p-6 mb-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><p class="text-[11px] font-bold text-violet-700 uppercase tracking-wider">Nuestro CRM, sobre la API oficial de Meta</p><p class="display text-2xl font-bold text-slate-900">US$ 549 <span class="text-sm font-medium text-slate-500">/mes · sin costo de implementación</span></p></div>
+                    <p class="text-sm text-slate-600 leading-relaxed">Un agente con IA que atiende con la información de Susan's Coffee, a cualquier hora, y pasa a su equipo lo que necesita una persona. Todas las conversaciones quedan en una bandeja compartida y en un embudo de ventas. Siguen con el mismo número, 6070-5676, y pueden seguir usando la app en el celular.</p>
+                </div>
+                <div class="reveal pasos mb-5">
+                    <div><b>Responde y recomienda</b>Precios, presentaciones, molido o en grano, tueste medio u oscuro, el Geisha, envíos y formas de pago. Con lo que ustedes aprueban, sin inventar.</div>
+                    <div><b>Lleva a la compra</b>Manda el enlace del producto exacto en la tienda. Lee el comprobante de Yappy o de transferencia cuando el cliente manda la foto.</div>
+                    <div><b>Seguimiento de prospectos</b>Embudo por etapas, por ejemplo Consulta, Cotizado, Compró y Recompra. Etiquetas, notas y recordatorios para que nadie se quede sin respuesta.</div>
+                    <div><b>Oficinas y café pilado</b>Toma los datos de empresas, como las que ya les compran, y de compradores por volumen, y pasa la cotización a su equipo con todo el contexto.</div>
+                </div>
+                <div class="reveal planes mb-5">
+                    <div class="rec">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-violet-700 mb-1">Recomendado</p>
+                        <h3 class="display">Growth</h3>
+                        <p class="precio">US$ 549 <small>/mes</small></p>
+                        <ul>
+                            <li>WhatsApp, Instagram y Facebook Messenger en la misma bandeja</li>
+                            <li>Entiende notas de voz y lee comprobantes en foto</li>
+                            <li>Guarda nombre, cédula o RUC y correo en la ficha</li>
+                            <li>2,000 conversaciones al mes incluidas</li>
+                            <li>Dos semanas de calibración revisando lo que contesta</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Más económico</p>
+                        <h3 class="display">Starter</h3>
+                        <p class="precio">US$ 349 <small>/mes</small></p>
+                        <ul>
+                            <li>Solo WhatsApp, con el mismo agente y el mismo CRM</li>
+                            <li>800 conversaciones al mes incluidas</li>
+                            <li class="no">Sin Instagram ni Facebook en la bandeja</li>
+                            <li class="no">Sin notas de voz ni lectura de comprobantes</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 p-5 sm:p-6 mb-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><p class="text-[11px] font-bold text-violet-700 uppercase tracking-wider">Bloque H · la tienda conectada al CRM</p><p class="display text-2xl font-bold text-slate-900">US$ 600 <span class="text-sm font-medium text-slate-500">pago único · 2 automatizaciones</span></p></div>
+                    <p class="text-sm text-slate-600 leading-relaxed">Cada pedido pagado en la tienda crea o actualiza la ficha del cliente en WazaCRM con la etapa «Compró», y el cliente recibe la confirmación por WhatsApp con una plantilla aprobada por Meta. Así el equipo ve en un solo lugar quién preguntó, quién compró y a quién conviene escribirle para la recompra.</p>
+                </div>
+                <div class="reveal nota"><b class="text-slate-900">Por qué Growth y no Starter:</b> nos pidieron la IA en Meta y en WhatsApp, y Starter solo trae WhatsApp. Con 40 a 60 mensajes al mes, cualquiera de los dos alcanza de sobra en volumen. Si prefieren empezar con Starter, se sube a Growth cuando quieran. Aparte, y por uso: los mensajes que cobra Meta, con su tarjeta en su cuenta de WhatsApp, y el consumo del motor de IA, que con este volumen es bajo.</div>
+            </section>
+
+            <!-- ============ 4 · CONTABLE ============ -->
+            <section id="contable" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Servicio 4</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">QuickBooks, factura electrónica y Banco General</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 p-5 sm:p-6 mb-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><p class="text-[11px] font-bold text-teal-700 uppercase tracking-wider">Cada venta, registrada y facturada sin copiarla a mano</p><p class="display text-2xl font-bold text-slate-900">US$ 1,430 <span class="text-sm font-medium text-slate-500">pago único · 26 h</span></p></div>
+                    <p class="text-sm text-slate-600 leading-relaxed">Las conexiones corren en nuestro servidor de automatizaciones (n8n), con aviso de fallo. Si QuickBooks o el PAC no responden, el pedido se reintenta y nos llega la alerta. Un pedido nunca se registra dos veces.</p>
+                </div>
+                <div class="reveal pasos letras mb-5">
+                    <div data-l="F"><b>Tienda → QuickBooks Online · 12 h · US$ 660</b>Cada pedido pagado entra como venta: cliente, productos, ITBMS, envío y forma de pago (Yappy, tarjeta o transferencia). Cada presentación de la tienda queda enlazada a su producto en QuickBooks.</div>
+                    <div data-l="G"><b>Factura electrónica con su PAC · 14 h · US$ 770, estimado</b>Cada pedido pagado le pide la factura a su PAC, que la emite ante la DGI. El cliente la recibe por correo, y el número de la factura queda en el pedido y en QuickBooks. Se confirma cuando elijan el PAC.</div>
+                </div>
+                <div class="reveal hallazgos mb-5">
+                    <div><b>Banco General, lo que ya está</b>Yappy y la tarjeta ya cobran en su tienda: no hay que integrarlos de nuevo, solo probarlos (bloque A). En QuickBooks, cada venta queda con su forma de pago, lista para conciliar.</div>
+                    <div><b>Las transferencias ACH</b>Revisamos con ustedes si su banca en línea se puede conectar a QuickBooks. Si no se puede, la conciliación se hace importando el estado de cuenta, y se la dejamos explicada paso a paso.</div>
+                </div>
+                <div class="reveal nota"><b class="text-slate-900">Sobre el PAC que van a elegir:</b> conviene que tenga una API, una conexión para sistemas, documentada y con un ambiente de pruebas. Les ayudamos a comparar antes de firmar. Si el PAC ya trae conexión con WooCommerce o con QuickBooks, el bloque G baja de precio. Las reglas de ITBMS, por ejemplo en las ventas al exterior, las define su contador; nosotros las configuramos tal cual.</div>
+            </section>
+
+            <!-- ============ 5 · REDES Y ANUNCIOS ============ -->
+            <section id="redes" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Servicio 5</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Redes y anuncios que venden</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 p-5 sm:p-6 mb-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><p class="text-[11px] font-bold text-rose-700 uppercase tracking-wider">Contenido de Instagram y Facebook, y gestión de Meta Ads</p><p class="display text-2xl font-bold text-slate-900">US$ 505 <span class="text-sm font-medium text-slate-500">/mes los dos</span></p></div>
+                    <p class="text-sm text-slate-600 leading-relaxed">Contenido US$ 250 al mes y anuncios US$ 300 al mes; juntos, los anuncios bajan a US$ 255. Trabajamos con sus fotos y videos. La pauta la pagan directo a Meta, sin margen nuestro.</p>
+                </div>
+                <div class="reveal pasos mb-5">
+                    <div><b>Plan de contenido mensual</b>12 piezas al mes para Instagram y Facebook: 8 publicaciones o carruseles y 4 reels editados con su material. Ustedes aprueban el mes antes de publicar.</div>
+                    <div><b>Lo que cuenta la marca</b>La finca en Gatú, el Geisha de Paso Ancho, cómo prepararlo, café para oficinas y regalos. Las reseñas de sus clientes, convertidas en piezas.</div>
+                    <div><b>Campañas por objetivo</b>Compras en la tienda con el catálogo, conversaciones a WhatsApp, y remarketing a quien vio un producto y no compró.</div>
+                    <div><b>Reporte mensual</b>Qué se invirtió, cuántas ventas y conversaciones trajo cada campaña, cuánto costó cada venta y qué cambiamos.</div>
+                </div>
+                <div class="reveal nota"><b class="text-slate-900">Sobre los US$ 50 al mes:</b> se puede empezar con eso, pero es poco para que Meta aprenda quién compra. Recomendamos empezar con lo que tienen y subir a entre US$ 150 y US$ 300 al mes cuando el píxel ya mida ventas. Solo se sube si el costo por venta da. La gestión se cancela con aviso de un mes.</div>
+            </section>
+
+            <!-- ============ CALENDARIO ============ -->
+            <section id="calendario" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Calendario</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Vendiendo afuera antes de fin de año</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal pasos tres mb-5">
+                    <div><b>Al aprobar</b>Anticipo y accesos: WordPress y Hostinger, Facebook e Instagram, QuickBooks. Se inicia la verificación de Meta, que corre en paralelo.</div>
+                    <div><b>14 al 19 de diciembre</b>Bloques D y E: medición, página de Facebook y portafolio comercial. Bloque A: pesos, envíos y página de pago.</div>
+                    <div><b>21 al 30 de diciembre</b>Bloques B y C, compras de prueba con los tres pagos y el agente de WazaCRM atendiendo en WhatsApp.</div>
+                    <div><b>5 al 16 de enero</b>Bloque F (QuickBooks) y bloque H (tienda → WazaCRM). Primeras campañas y contenido de enero, si los contratan.</div>
+                    <div><b>Cuando tengan el PAC</b>Bloque G, en unos 5 días hábiles desde que el PAC entregue el acceso de pruebas.</div>
+                    <div><b>Lo que necesitamos de ustedes</b>Los accesos, las tarifas o la cuenta de su courier, los precios de la línea tradicional y el nombre del PAC cuando lo elijan.</div>
+                </div>
+                <div class="reveal chips"><span>Fechas desde el anticipo</span><span>Los tiempos de Meta no dependen de nosotros</span><span>Respaldo antes de cada cambio</span></div>
+            </section>
+
+            <!-- ============ INVERSIÓN ============ -->
+            <section id="inversion" class="mb-10">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Inversión</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Cada bloque, por separado</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal"><div class="bg-white/70 rounded-2xl border border-slate-100 overflow-x-auto mb-5"><table class="tbl tbl-stack"><thead><tr><th>Bloque</th><th class="num">Precio</th></tr></thead><tbody>
+                    <tr class="grupo"><td colspan="2">Pago único</td></tr>
+                    <tr><td><b>A · Envíos y pago</b><small>Servicio 1 · 14 h. Con ITBMS: US$ 823.90.</small></td><td class="num"><b>US$ 770</b></td></tr>
+                    <tr><td><b>B · Catálogo y página de producto</b><small>Servicio 1 · 10 h. Con ITBMS: US$ 588.50.</small></td><td class="num"><b>US$ 550</b></td></tr>
+                    <tr><td><b>C · Velocidad y limpieza</b><small>Servicio 1 · 8 h. Con ITBMS: US$ 470.80.</small></td><td class="num"><b>US$ 440</b></td></tr>
+                    <tr><td><b>D · Medición</b><small>Servicio 1 · 5 h. Con ITBMS: US$ 294.25.</small></td><td class="num"><b>US$ 275</b></td></tr>
+                    <tr><td><b>E · Meta Business en orden</b><small>Servicio 2 · 8 h. Con ITBMS: US$ 470.80.</small></td><td class="num"><b>US$ 440</b></td></tr>
+                    <tr><td><b>H · Tienda conectada a WazaCRM</b><small>Servicio 3 · 2 automatizaciones. Con ITBMS: US$ 642.</small></td><td class="num"><b>US$ 600</b></td></tr>
+                    <tr><td><b>F · Tienda → QuickBooks Online</b><small>Servicio 4 · 12 h. Con ITBMS: US$ 706.20.</small></td><td class="num"><b>US$ 660</b></td></tr>
+                    <tr><td><b>G · Factura electrónica con su PAC</b><small>Servicio 4 · 14 h, estimado; se confirma al elegir el PAC. Con ITBMS: US$ 823.90.</small></td><td class="num"><b>US$ 770</b></td></tr>
+                    <tr class="grupo"><td colspan="2">Cada mes</td></tr>
+                    <tr><td><b>WazaCRM Growth</b><small>Servicio 3 · WhatsApp, Instagram y Facebook. Con ITBMS: US$ 587.43. Starter, solo WhatsApp: US$ 349 (US$ 373.43 con ITBMS).</small></td><td class="num"><b>US$ 549/mes</b></td></tr>
+                    <tr><td><b>Contenido para Instagram y Facebook</b><small>Servicio 5 · 12 piezas al mes. Con ITBMS: US$ 267.50.</small></td><td class="num"><b>US$ 250/mes</b></td></tr>
+                    <tr><td><b>Gestión de Meta Ads</b><small>Servicio 5 · US$ 300 sola; US$ 255 con el contenido (US$ 272.85 con ITBMS). La pauta, aparte y directo a Meta.</small></td><td class="num"><b>US$ 255/mes</b></td></tr>
+                    <tr><td><b>Mantenimiento de la tienda y las conexiones</b><small>Opcional y recomendado con el servicio 4: WordPress y plugins al día, respaldos y vigilancia de las conexiones. Con ITBMS: US$ 105.93.</small></td><td class="num"><b>US$ 99/mes</b></td></tr>
+                </tbody></table></div></div>
+            </section>
+
+            <!-- ============ RESUMEN ============ -->
+            <div class="reveal avoid sumblock rounded-[24px] p-7 sm:p-9 text-white shadow-2xl mb-14 relative overflow-hidden" style="background:linear-gradient(150deg,#0b1220,#15254d 55%,#1e3a8a);">
+                <div class="orb2 absolute -bottom-20 -right-16 w-64 h-64 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(124,58,237,.4),transparent 70%);"></div>
+                <div class="relative z-10">
+                    <h2 class="display text-2xl font-bold mb-6">Tres formas de empezar</h2>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="rounded-2xl p-5" style="background:linear-gradient(135deg,rgba(59,130,246,.3),rgba(124,58,237,.3));border:1px solid rgba(255,255,255,.25);">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-violet-200 mb-1">Recomendado para diciembre</p>
+                            <h3 class="display text-lg font-bold mb-1">Vender afuera</h3>
+                            <p class="text-sm text-blue-100 mb-3">Bloques A, B, C, D y E y WazaCRM. La tienda cobra el envío a cualquier país, Meta mide y el agente atiende.</p>
+                            <p class="display text-xl font-bold shine">US$ 2,648.25 + 587.43/mes</p>
+                            <p class="text-[11px] text-blue-300/80">con ITBMS</p>
+                        </div>
+                        <div class="rounded-2xl p-5" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">Diciembre y enero</p>
+                            <h3 class="display text-lg font-bold mb-1">Todo conectado</h3>
+                            <p class="text-sm text-blue-100 mb-3">Los ocho bloques, WazaCRM y el mantenimiento. Del pedido a QuickBooks y a la factura, sin tocar nada.</p>
+                            <p class="display text-xl font-bold">US$ 4,820.35 + 693.36/mes</p>
+                            <p class="text-[11px] text-blue-300/80">con ITBMS; el bloque G, estimado</p>
+                        </div>
+                        <div class="rounded-2xl p-5" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">Completo</p>
+                            <h3 class="display text-lg font-bold mb-1">Con redes y anuncios</h3>
+                            <p class="text-sm text-blue-100 mb-3">Todo conectado, más el contenido mensual y la gestión de Meta Ads, para traer compradores a la tienda.</p>
+                            <p class="display text-xl font-bold">US$ 4,820.35 + 1,233.71/mes</p>
+                            <p class="text-[11px] text-blue-300/80">con ITBMS, más la pauta en Meta</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4" style="background:linear-gradient(135deg,rgba(59,130,246,.25),rgba(124,58,237,.25));border:1px solid rgba(255,255,255,.18);">
+                        <div>
+                            <p class="text-blue-200 text-xs uppercase tracking-wider mb-1">Para iniciar «Vender afuera»</p>
+                            <p class="display text-4xl font-extrabold shine">US$ 1,911.56</p>
+                            <p class="text-blue-200 text-xs mt-1 max-w-md">50% de los bloques (US$ 1,324.13) y el primer mes de WazaCRM (US$ 587.43). El otro 50% de los bloques (US$ 1,324.12), a la entrega.</p>
+                        </div>
+                        <a href="https://wa.me/50761903007?text=Hola%2C%20vimos%20la%20propuesta%20EW-SUS-2026-01%20para%20Susan%27s%20Coffee%20y%20queremos%20empezar." target="_blank" rel="noopener" class="btn-primary text-white font-semibold rounded-xl px-6 py-3.5 text-sm text-center whitespace-nowrap no-print">Aceptar y comenzar →</a>
+                    </div>
+                    <p class="text-[11px] text-blue-300/70 mt-3">Precios en USD. Los montos de esta caja ya incluyen el ITBMS.</p>
+                </div>
+            </div>
+
+            <!-- ============ CONDICIONES ============ -->
+            <div class="reveal glass rounded-2xl p-7 sm:p-8 avoid terms-box mb-8">
+                <h3 class="display text-lg font-bold text-slate-900 mb-5">Condiciones Comerciales</h3>
+                <div class="terms grid sm:grid-cols-2 gap-x-8 gap-y-4 text-sm text-slate-700">
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Bloques:</strong> 50% para iniciar y 50% a la entrega. Los precios salen de horas estimadas a US$ 55 la hora; el bloque G es un estimado que se confirma al elegir el PAC.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Mensualidades:</strong> WazaCRM, contenido, anuncios y mantenimiento se cobran por mes adelantado. Sin permanencia: se cancelan con aviso de un mes.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Formas de pago:</strong> transferencia, tarjeta o Yappy. Todos los precios, más ITBMS.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Propiedad:</strong> página de Facebook, portafolio comercial, cuenta publicitaria, píxel, catálogo, Analytics y las cuentas de la tienda quedan a nombre de Susan's Farm, S.A.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Lo que se paga a terceros:</strong> la pauta y los mensajes de WhatsApp (a Meta, con su tarjeta), el consumo de IA, el PAC, el courier, el hosting que ya tienen y la licencia de un plugin de envíos, si el courier la pide. Se avisa antes.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Material:</strong> fotos, videos y precios los entregan ustedes. Los textos de producto y del contenido los redactamos nosotros y ustedes los aprueban.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Lo que nadie puede prometer:</strong> un número de ventas por los anuncios ni los tiempos de aprobación de Meta. Lo que sí medimos y reportamos: ventas, conversaciones y costo por venta.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Validez:</strong> hasta el 23 de diciembre de 2026.</span></p>
+                </div>
+            </div>
+
+            <!-- ============ CTA ============ -->
+            <div class="reveal avoid cta-box text-center rounded-2xl p-8 sm:p-10 relative overflow-hidden" style="background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #e0e7ff;">
+                <h3 class="display text-2xl font-bold text-slate-900 mb-2">¿Con cuál empezamos?</h3>
+                <p class="text-sm text-slate-600 max-w-lg mx-auto mb-6">Respóndannos por WhatsApp o por correo con la forma de empezar, o con las letras de los bloques. Si aprueban esta semana, la tienda queda lista para vender afuera antes del 31 de diciembre.</p>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 justify-center no-print">
+                    <a href="https://wa.me/50761903007?text=Hola%2C%20vimos%20la%20propuesta%20EW-SUS-2026-01%20para%20Susan%27s%20Coffee%20y%20queremos%20empezar%20con%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl px-6 py-3.5 text-sm transition shadow-lg shadow-green-500/30">Responder por WhatsApp</a>
+                    <a href="mailto:info@elementoweb.com?subject=Propuesta%20EW-SUS-2026-01%3A%20Susan%27s%20Coffee" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-semibold rounded-xl px-6 py-3.5 text-sm transition border border-slate-200">Responder por correo</a>
+                </div>
+                <p class="hidden print:block text-sm text-slate-600 mt-2">WhatsApp +507 6190-3007 · info@elementoweb.com</p>
+            </div>
+            <div class="reveal avoid sources text-[11px] text-slate-500 leading-relaxed border-t border-slate-200 pt-5 mt-10"><strong class="text-slate-600">Fuentes y supuestos.</strong> Lo que pidieron sale de su mensaje por WhatsApp del 9 de diciembre de 2026. Lo descrito de Susan's Coffee sale de lo que revisamos ese mismo día: susans-farm.com en español, el catálogo público de la tienda, una compra de prueba hasta la página de pago (bolsa de 250 g, sin pagar), una medición con Lighthouse de la portada en celular y en computadora, el Instagram @susans.coffee y el perfil de Facebook «Susan's Farm». Los puntajes de catación y el origen de cada café son los que publica su web. Las horas son estimadas. Los planes de WazaCRM son los publicados a esta fecha. Precios de Elemento Web en dólares, más ITBMS.</div>
+        </div>
+
+        <!-- ============ FOOTER ============ -->
+        <footer class="fullbleed-footer px-7 sm:px-10 py-8 text-white relative overflow-hidden" style="background:linear-gradient(135deg,#0b1220,#122043);">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 relative z-10">
+                <div>
+                    <p class="display font-bold">elementoweb<span class="text-violet-300">.com</span></p>
+                    <p class="text-[11px] text-blue-200/70">Documento confidencial · Propuesta para Susan's Farm, S.A. · EW-SUS-2026-01</p>
+                </div>
+                <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-blue-100">
+                    <a href="mailto:info@elementoweb.com" class="hover:text-white transition">info@elementoweb.com</a>
+                    <a href="https://wa.me/50761903007" target="_blank" rel="noopener" class="hover:text-white transition whitespace-nowrap">+507 6190-3007</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <a href="https://wa.me/50761903007?text=Hola%2C%20tengo%20una%20consulta%20sobre%20la%20propuesta%20EW-SUS-2026-01%20para%20Susan%27s%20Coffee." target="_blank" rel="noopener" class="wa-float no-print fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-green-500 grid place-items-center wa-pulse" aria-label="Escríbanos por WhatsApp">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.26-.1-.46-.15-.65.15-.19.28-.74.94-.9 1.13-.17.19-.33.21-.62.07-.29-.15-1.23-.45-2.35-1.44-.87-.78-1.45-1.73-1.62-2.02-.17-.29-.02-.44.13-.59.13-.13.29-.34.43-.5.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.15-.65-1.57-.9-2.15-.24-.57-.48-.49-.65-.5h-.56c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.4 0 1.41 1.03 2.78 1.17 2.97.14.19 2.02 3.08 4.9 4.32.68.29 1.22.47 1.63.6.69.22 1.31.19 1.81.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.34zM12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.25-1.24A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+    </a>
+
+    <script>
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transitionDelay = Math.min(i * 40, 200) + 'ms';
+            io.observe(el);
+        });
+    </script>
+</body>
+</html>

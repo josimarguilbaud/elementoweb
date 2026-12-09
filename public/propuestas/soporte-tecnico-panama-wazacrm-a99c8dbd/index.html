@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta WazaCRM con agente de IA · Soporte Técnico Panamá — elementoweb.com</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --brand: #3b82f6; --brand-deep: #1e3a8a; --violet: #7c3aed; --ink: #0f172a; }
+        * { -webkit-font-smoothing: antialiased; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background: #eef2fb;
+            background-image:
+                radial-gradient(60rem 60rem at 110% -10%, rgba(124,58,237,0.10), transparent 60%),
+                radial-gradient(50rem 50rem at -15% 10%, rgba(59,130,246,0.12), transparent 55%),
+                radial-gradient(45rem 45rem at 50% 120%, rgba(37,99,235,0.08), transparent 60%);
+            background-attachment: fixed;
+        }
+        h1, h2, h3, h4, .display { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; letter-spacing: -0.02em; }
+        .gradient-text {
+            background: linear-gradient(100deg, #60a5fa, #3b82f6 45%, #7c3aed);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .glass {
+            background: rgba(255,255,255,0.72);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 20px 40px -24px rgba(30,58,138,0.28);
+        }
+        .item-card { position: relative; transition: transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s ease; overflow: hidden; }
+        .item-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(30,58,138,0.35); }
+        .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); }
+        .reveal.in { opacity: 1; transform: none; }
+        @keyframes float1 { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(20px,-16px) scale(1.08);} }
+        @keyframes float2 { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(-24px,14px) scale(1.12);} }
+        .orb1 { animation: float1 11s ease-in-out infinite; }
+        .orb2 { animation: float2 14s ease-in-out infinite; }
+        @keyframes shine { to { background-position: 200% center; } }
+        .shine {
+            background: linear-gradient(90deg,#93c5fd,#e0e7ff,#93c5fd,#c4b5fd);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        .wa-float { box-shadow: 0 14px 30px -8px rgba(22,163,74,0.6); transition: transform .25s ease, box-shadow .25s ease; }
+        .wa-float:hover { transform: translateY(-3px) scale(1.04); }
+        @keyframes waPulse { 0%{ box-shadow:0 0 0 0 rgba(34,197,94,.5);} 70%{ box-shadow:0 0 0 16px rgba(34,197,94,0);} 100%{ box-shadow:0 0 0 0 rgba(34,197,94,0);} }
+        .wa-pulse { animation: waPulse 2.4s infinite; }
+        .btn-primary {
+            background: linear-gradient(135deg,#3b82f6,#7c3aed);
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+            box-shadow: 0 14px 28px -10px rgba(59,130,246,0.7);
+        }
+        .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 20px 34px -10px rgba(124,58,237,0.6); }
+        .section-tag { background: linear-gradient(135deg,#0b1220,#1e3a8a); }
+        .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        .tbl th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #64748b; background: #f8fafc; padding: 10px 14px; border-bottom: 1px solid #e2e8f0; }
+        .tbl td { padding: 11px 14px; border-top: 1px solid #f1f5f9; vertical-align: top; color: #475569; line-height: 1.5; }
+        .tbl td b { color: #0f172a; font-weight: 600; }
+        .tbl td small { display: block; color: #64748b; font-size: 12.5px; margin-top: 2px; }
+        .tbl tr.grupo td { background: #f8fafc; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1e3a8a; padding: 8px 14px; }
+        .tbl tr.total td { background: #f5f3ff; }
+        .num { text-align: right; white-space: nowrap; }
+        .lbl { display: none; }
+        /* ---------- hero ---------- */
+        .hero-eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:#bfdbfe; }
+        .hero-eyebrow::before { content:""; width:22px; height:1px; background:#93c5fd; }
+        .doc-meta > div { background:rgba(11,18,32,.45); padding:12px 14px; }
+        .doc-meta dt { font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#93c5fd; margin-bottom:3px; }
+        .doc-meta dd { font-size:13px; font-weight:600; color:#fff; line-height:1.3; }
+        .toc a { display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:#e0e7ff; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:7px 13px; transition:background .2s, border-color .2s; }
+        .toc a:hover { background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.3); }
+        .toc a:focus-visible { outline:2px solid #93c5fd; outline-offset:2px; }
+        .toc i { width:7px; height:7px; border-radius:2px; display:block; }
+        .gauge-card { background:#fff; color:#0f172a; border-radius:18px; overflow:hidden; box-shadow:0 34px 70px -24px rgba(2,6,23,.85), 0 0 0 1px rgba(255,255,255,.14); }
+        .gauge-top { padding:14px 16px 6px; display:flex; justify-content:space-between; align-items:center; }
+        .gauge-top span { font-size:11px; font-weight:600; color:#64748b; letter-spacing:.04em; }
+        .gauge-top em { font-style:normal; font-family:'Geist Mono', monospace; font-size:10.5px; font-weight:600; color:#15803d; background:#f0fdf4; border-radius:999px; padding:3px 8px; }
+        .gauge-rows { padding:8px 16px 16px; display:grid; gap:7px; }
+        .gauge-rows div { display:flex; justify-content:space-between; gap:10px; font-size:12.5px; color:#475569; border-top:1px solid #f1f5f9; padding-top:7px; }
+        .gauge-rows b { font-family:'Geist Mono', monospace; font-size:12px; color:#0f172a; white-space:nowrap; }
+        .gauge-rows .good { color:#15803d; }
+        .gauge-toast { position:relative; margin:12px 0 0 -14px; width:max-content; display:flex; gap:10px; align-items:flex-start; background:rgba(255,255,255,.97); color:#0f172a; border-radius:14px; padding:10px 13px; box-shadow:0 20px 40px -16px rgba(2,6,23,.75); font-size:12px; line-height:1.35; max-width:250px; }
+        .gauge-toast .dot { width:9px; height:9px; border-radius:50%; background:#22c55e; margin-top:4px; flex:none; box-shadow:0 0 0 4px rgba(34,197,94,.18); }
+        @media (max-width: 640px) { .gauge-toast { position:static; margin-top:10px; max-width:none; } }
+        /* bloques propios */
+        .obj { display:grid; gap:12px; }
+        @media (min-width: 768px) { .obj { grid-template-columns: repeat(4, 1fr); } }
+        .obj div { background:rgba(255,255,255,.75); border:1px solid #eef2f7; border-radius:18px; padding:16px 18px; }
+        .obj em { font-style:normal; font-family:'Geist Mono', monospace; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#64748b; display:block; margin-bottom:6px; }
+        .obj b { display:block; font-family:'Bricolage Grotesque', Inter, sans-serif; font-size:30px; line-height:1; color:#0f172a; margin-bottom:6px; }
+        .obj b small { font-size:14px; font-weight:600; color:#64748b; }
+        .obj b.green { color:#15803d; }
+        .obj b.blue { color:#1d4ed8; }
+        .obj b.violet { color:#6d28d9; }
+        .obj p { font-size:13px; color:#475569; line-height:1.5; }
+        .hallazgos { display:grid; gap:12px; }
+        @media (min-width: 640px) { .hallazgos { grid-template-columns: repeat(2, 1fr); } }
+        .hallazgos > div { background:rgba(255,255,255,.8); border:1px solid #eef2f7; border-radius:16px; padding:16px 18px; font-size:13.5px; color:#475569; line-height:1.55; }
+        .hallazgos b { display:block; color:#0f172a; font-size:16px; margin-bottom:4px; font-family:'Bricolage Grotesque', Inter, sans-serif; }
+        .hallazgos em { font-style:normal; font-family:'Geist Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; display:inline-block; border-radius:999px; padding:3px 8px; margin-bottom:8px; }
+        .hallazgos ul { margin-top:6px; display:grid; gap:4px; }
+        .hallazgos li { padding-left:16px; position:relative; }
+        .hallazgos li::before { content:""; position:absolute; left:2px; top:8px; width:6px; height:6px; border-radius:2px; background:#818cf8; }
+        .tag-ok { color:#166534; background:#dcfce7; }
+        .tag-medida { color:#92400e; background:#fef3c7; }
+        .pasos { display:grid; gap:10px; counter-reset: paso; }
+        @media (min-width: 640px) { .pasos { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 900px) { .pasos.tres { grid-template-columns: repeat(3, 1fr); } }
+        .pasos div { position:relative; background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:16px 16px 15px; font-size:13px; color:#475569; line-height:1.5; }
+        .pasos div::before { counter-increment: paso; content: counter(paso); display:grid; place-items:center; width:28px; height:28px; border-radius:9px; color:#fff; font-weight:800; font-size:13px; margin-bottom:10px; background:linear-gradient(135deg,#60a5fa,#3b82f6 55%,#7c3aed); }
+        .pasos b { display:block; color:#0f172a; font-size:14.5px; margin-bottom:3px; font-family:'Bricolage Grotesque', Inter, sans-serif; }
+        .chips { display:flex; flex-wrap:wrap; gap:6px; }
+        .chips span { font-size:12px; font-weight:500; color:#1e3a8a; background:#eff6ff; border:1px solid #dbeafe; border-radius:999px; padding:5px 10px; }
+        .diag { overflow-x:auto; }
+        @media (max-width: 640px) { .diag svg { min-width:680px; } }
+        .nota { background:linear-gradient(135deg,#eff6ff,#f5f3ff); border:1px solid #e0e7ff; border-radius:16px; padding:14px 18px; font-size:13.5px; color:#334155; line-height:1.6; }
+        .nota.aviso { background:linear-gradient(135deg,#fffbeb,#fef3c7); border-color:#fde68a; }
+        .planes { display:grid; gap:12px; }
+        @media (min-width: 640px) { .planes { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 900px) { .planes.tres { grid-template-columns: repeat(3, 1fr); } }
+        .planes > div { background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:18px 18px 16px; display:flex; flex-direction:column; }
+        .planes > div.rec { border:2px solid #818cf8; box-shadow:0 20px 40px -28px rgba(79,70,229,.55); }
+        .planes h3 { font-size:18px; font-weight:700; color:#0f172a; }
+        .planes .precio { font-family:'Bricolage Grotesque', Inter, sans-serif; font-size:24px; font-weight:700; color:#0f172a; }
+        .planes .precio small { font-size:13px; font-weight:500; color:#64748b; }
+        .planes .cupo { margin-top:8px; font-size:12.5px; color:#1e3a8a; background:#eff6ff; border:1px solid #dbeafe; border-radius:10px; padding:7px 10px; line-height:1.45; }
+        .planes ul { margin-top:10px; display:grid; gap:5px; font-size:13px; color:#475569; line-height:1.45; }
+        .planes li { padding-left:16px; position:relative; }
+        .planes li::before { content:""; position:absolute; left:2px; top:7px; width:6px; height:6px; border-radius:2px; background:#818cf8; }
+        .planes .no { margin-top:auto; padding-top:10px; border-top:1px solid #f1f5f9; font-size:12px; color:#64748b; line-height:1.45; }
+        .caso { background:#fff; border:1px solid #e2e8f0; border-radius:20px; padding:20px; }
+        @media (max-width: 640px) {
+            .tbl-stack thead { display:none; }
+            .tbl-stack, .tbl-stack tbody, .tbl-stack tr, .tbl-stack td { display:block; width:100%; }
+            .tbl-stack tr { border-top:1px solid #f1f5f9; padding:10px 14px; }
+            .tbl-stack td { border:0; padding:2px 0; }
+            .tbl-stack td.num { text-align:left; }
+            .tbl-stack tr.grupo { padding:0; }
+            .tbl-stack tr.grupo td { padding:8px 14px; }
+            .tbl-stack .lbl { display:inline; color:#64748b; font-size:12px; margin-right:6px; }
+        }
+        @page { size: Letter; margin: 12mm 0; }
+        @page :first { margin-top: 0; }
+        @media print {
+            body { background: #fff; }
+            .no-print { display: none !important; }
+            .reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+            main { box-shadow:none !important; margin: 0 !important; max-width: none !important; border-radius: 0 !important; border: 0 !important; background: #fff !important; }
+            .glass { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #fff !important; box-shadow: none !important; border-color: #e2e8f0 !important; }
+            .item-card { box-shadow: none !important; }
+            .orb1, .orb2, .shine, .wa-pulse { animation: none !important; }
+            .avoid, .item-card, .tbl tr, .obj div, .hallazgos > div, .pasos div, .planes > div, .caso { break-inside: avoid; }
+            .sec-head { break-inside: avoid; break-after: avoid; }
+            .shine { background: none !important; -webkit-text-fill-color: #c7d2fe !important; color: #c7d2fe !important; }
+            .gradient-text { background: none !important; -webkit-text-fill-color: #4338ca !important; color: #4338ca !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 selection:bg-violet-200 selection:text-violet-900">
+
+    <main class="max-w-4xl mx-auto my-6 sm:my-10 glass rounded-[28px] overflow-hidden">
+
+        <!-- ============ HEADER ============ -->
+        <header class="relative overflow-hidden text-white px-7 sm:px-10 pt-8 pb-10"
+                style="background: linear-gradient(135deg,#0b1220 0%,#122043 45%,#1e3a8a 100%);">
+            <div class="orb1 absolute -top-16 -right-10 w-64 h-64 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(124,58,237,.55),transparent 70%);"></div>
+            <div class="orb2 absolute -bottom-24 -left-10 w-72 h-72 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(59,130,246,.5),transparent 70%);"></div>
+            <div class="absolute inset-0 opacity-[0.06]" style="background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:32px 32px;"></div>
+
+            <div class="relative z-10">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-8 border-b border-white/15">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl grid place-items-center shrink-0" style="background:linear-gradient(135deg,#60a5fa,#3b82f6 55%,#7c3aed);box-shadow:0 10px 24px -8px rgba(59,130,246,.7);">
+                            <svg width="26" height="26" viewBox="0 0 50 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 38 L25 15 L35 38" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.6 30 H31.4" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="15" r="3.2" fill="#fff"/><circle cx="37.5" cy="13" r="2.3" fill="#c4b5fd"/></svg>
+                        </div>
+                        <div class="leading-tight">
+                            <p class="display text-lg font-bold tracking-tight">elementoweb<span class="text-violet-300">.com</span></p>
+                            <p class="text-[11px] text-blue-200/80 tracking-wide">Desarrollo Web · IA · Automatización</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-sm sm:justify-end">
+                        <a href="mailto:info@elementoweb.com" class="text-blue-100 hover:text-white transition">info@elementoweb.com</a>
+                        <a href="https://wa.me/50761903007" target="_blank" rel="noopener" class="text-blue-100 hover:text-white transition">WhatsApp 6190-3007</a>
+                    </div>
+                </div>
+
+                <div class="pt-9">
+                    <p class="hero-eyebrow mb-4">Propuesta · WazaCRM con agente de IA para WhatsApp</p>
+                    <p class="text-sm text-blue-100/90 mb-3">Para <b class="text-white tracking-wide">SOPORTE TÉCNICO PANAMÁ</b> · Atención: Sarah Camarena</p>
+                    <h1 class="display text-[2.2rem] sm:text-[3.05rem] font-extrabold leading-[1.04] tracking-tight max-w-[780px]">Que cada contacto de WhatsApp quede atendido, clasificado y <span class="shine">con seguimiento</span></h1>
+                </div>
+                <div class="mt-7 grid md:grid-cols-[1fr_1fr] gap-10 md:gap-8 items-center">
+                    <div>
+                        <p class="text-blue-100/90 text-[15px] leading-relaxed mb-6">Hoy sus contactos llegan solo por WhatsApp, y una persona los revisa y los contesta uno por uno. Aquí respondemos por escrito todo lo que nos pidieron el 30 de noviembre: plan mensual, implementación, usuarios, costos de Meta y de IA con ejemplos, integraciones, tiempos y permanencia. Sirve para su levantamiento aunque todavía no tengan consolidado el volumen del mes.</p>
+                        <dl class="doc-meta grid grid-cols-2 gap-px rounded-2xl overflow-hidden border border-white/15 bg-white/15">
+                            <div><dt>Propuesta para</dt><dd>Soporte Técnico Panamá</dd></div>
+                            <div><dt>Referencia</dt><dd>EW-STP-2026-01</dd></div>
+                            <div><dt>Fecha</dt><dd>9 dic 2026</dd></div>
+                            <div><dt>Precios vigentes hasta</dt><dd>9 ene 2027</dd></div>
+                        </dl>
+                    </div>
+                    <div class="relative pt-4">
+                        <div class="gauge-card" aria-label="Resumen de precios y condiciones de WazaCRM">
+                            <div class="gauge-top"><span>WazaCRM en una mirada</span><em>ITBMS incluido</em></div>
+                            <div class="gauge-rows">
+                                <div><span>Implementación</span><b class="good">US$ 0</b></div>
+                                <div><span>Plan Starter</span><b>US$ 349/mes</b></div>
+                                <div><span>Plan Growth</span><b>US$ 549/mes</b></div>
+                                <div><span>Plan Scale</span><b>US$ 849/mes</b></div>
+                                <div><span>Usuarios del equipo</span><b class="good">Sin límite</b></div>
+                                <div><span>Permanencia mínima</span><b class="good">Ninguna</b></div>
+                            </div>
+                        </div>
+                        <div class="gauge-toast no-print"><span class="dot wa-pulse"></span><span><b>Consulta atendida · 9:42 p. m.</b><br><span style="color:#64748b">Datos en la ficha y caso pasado al equipo</span></span></div>
+                    </div>
+                </div>
+                <nav class="toc mt-8 pt-6 border-t border-white/15 no-print" aria-label="Contenido de la propuesta">
+                    <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-blue-200/80 mb-3">En esta propuesta</p>
+                    <ul class="flex flex-wrap gap-2"><li><a href="#respuestas"><i style="background:#f59e0b"></i>Sus preguntas</a></li><li><a href="#funciona"><i style="background:#2563eb"></i>Cómo funciona</a></li><li><a href="#planes"><i style="background:#7c3aed"></i>Planes</a></li><li><a href="#costos"><i style="background:#0ea5e9"></i>Meta e IA</a></li><li><a href="#integraciones"><i style="background:#0f766e"></i>Integraciones</a></li><li><a href="#puesta"><i style="background:#64748b"></i>Puesta en marcha</a></li><li><a href="#casos"><i style="background:#e11d48"></i>Casos</a></li><li><a href="#condiciones"><i style="background:#ef4444"></i>Condiciones</a></li></ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="px-7 sm:px-10 py-12">
+
+            <!-- ============ SUS PREGUNTAS ============ -->
+            <section id="respuestas" class="mb-14">
+                <div class="reveal text-center max-w-2xl mx-auto mb-7">
+                    <h2 class="display text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Lo que nos pidieron, <span class="gradient-text">respondido</span></h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Cada pregunta de su mensaje del 30 de noviembre, con la respuesta corta. El detalle está en las secciones de abajo.</p>
+                </div>
+                <div class="reveal"><div class="bg-white/70 rounded-2xl border border-slate-100 overflow-x-auto mb-5"><table class="tbl tbl-stack"><thead><tr><th style="width:34%">Lo que pidieron</th><th>Respuesta</th></tr></thead><tbody>
+                    <tr><td><b>Plan mensual</b></td><td>Starter US$ 349, Growth US$ 549 o Scale US$ 849 al mes. Cambian en canales, funciones y conversaciones incluidas. <a href="#planes" class="text-blue-700 font-semibold no-print">Ver planes</a></td></tr>
+                    <tr><td><b>¿Incluye ITBMS?</b></td><td><b>Sí.</b> Los precios de los planes ya incluyen el 7% de ITBMS.<small>Corrección: en el chat del 30 de noviembre les dijimos que el ITBMS se sumaba aparte. Lo correcto es que ya está incluido.</small></td></tr>
+                    <tr><td><b>Configuración o implementación</b></td><td><b>US$ 0.</b> La hacemos nosotros: conexión del número, entrenamiento del agente con su información, embudo, etiquetas, plantillas y capacitación de su equipo.</td></tr>
+                    <tr><td><b>Cantidad de usuarios</b></td><td><b>Sin límite</b>, en los tres planes. Cada persona de su equipo entra con su propio usuario.</td></tr>
+                    <tr><td><b>Costos de Meta</b></td><td>Contestar a quien les escribe <b>no tiene costo de Meta</b>. Meta solo cobra los mensajes que ustedes inician con una plantilla: US$ 0.0113 (utilidad) o US$ 0.074 (marketing) cada uno. <a href="#costos" class="text-blue-700 font-semibold no-print">Ver tabla y ejemplos</a></td></tr>
+                    <tr><td><b>Costos de IA</b></td><td>Aparte, a precio de costo y sin margen nuestro. En nuestros clientes promedia <b>US$ 0.02 a 0.03 por conversación</b>.</td></tr>
+                    <tr><td><b>Posibles integraciones</b></td><td>Incluidas según el plan: WhatsApp, chat en su web, formularios de su web, Google Calendar, Instagram y Facebook. Con sus otros sistemas (tickets, ERP, CRM externo) se cotizan aparte. <a href="#integraciones" class="text-blue-700 font-semibold no-print">Ver integraciones</a></td></tr>
+                    <tr><td><b>Tiempo de puesta en marcha</b></td><td>Starter: <b>5 a 7 días hábiles</b>. Growth y Scale: <b>10 a 14 días hábiles</b>, más dos semanas de calibración ya funcionando.</td></tr>
+                    <tr><td><b>Permanencia mínima</b></td><td><b>Ninguna.</b> Pago mes a mes y se cancela cuando quieran. Pagando el año por adelantado, 2 meses son gratis.</td></tr>
+                    <tr><td><b>PDF o presentación</b></td><td>Este documento. Lo pueden guardar en PDF con el botón de abajo y compartirlo con quien decida.</td></tr>
+                    <tr><td><b>Portafolio y casos</b></td><td>TramitaPa y San Blas Full, con cifras reales, y otros negocios que atienden con nosotros. <a href="#casos" class="text-blue-700 font-semibold no-print">Ver casos</a></td></tr>
+                </tbody></table></div></div>
+                <div class="reveal flex flex-col sm:flex-row gap-3 justify-center no-print">
+                    <a href="propuesta-wazacrm-soporte-tecnico-panama.pdf" download class="inline-flex items-center justify-center gap-2 btn-primary text-white font-semibold rounded-xl px-6 py-3.5 text-sm">Descargar en PDF</a>
+                    <button type="button" onclick="window.print()" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-semibold rounded-xl px-6 py-3.5 text-sm transition border border-slate-200">Imprimir</button>
+                </div>
+            </section>
+
+            <!-- ============ CÓMO FUNCIONA ============ -->
+            <section id="funciona" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Cómo funciona</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Un agente que atiende, ordena y pasa el caso</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 p-5 sm:p-6 mb-5">
+                    <p class="text-sm text-slate-600 leading-relaxed">El agente de IA contesta en el número de WhatsApp de su empresa, con la información que ustedes aprueban. Cada conversación queda en una bandeja compartida y en un embudo de ventas. Su equipo entra cuando hace falta una persona, con todo el historial a la vista.</p>
+                </div>
+                <div class="reveal diag mb-5 bg-white/80 rounded-2xl border border-slate-100 p-4" role="img" aria-label="Recorrido de una consulta: el cliente escribe, el agente responde y pide datos, el CRM guarda y clasifica, y el equipo atiende lo que necesita una persona.">
+                    <svg viewBox="0 0 820 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+                        <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#818cf8"/></marker></defs>
+                        <g>
+                            <rect x="10" y="40" width="170" height="110" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+                            <text x="95" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">Cliente escribe</text>
+                            <text x="95" y="96" text-anchor="middle" font-size="11.5" fill="#475569">por WhatsApp,</text>
+                            <text x="95" y="113" text-anchor="middle" font-size="11.5" fill="#475569">a cualquier hora</text>
+                        </g>
+                        <path d="M184 95 H226" stroke="#818cf8" stroke-width="2" marker-end="url(#fl)"/>
+                        <g>
+                            <rect x="232" y="30" width="180" height="130" rx="16" fill="#eef2ff" stroke="#a5b4fc"/>
+                            <text x="322" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#312e81">Agente de IA</text>
+                            <text x="322" y="86" text-anchor="middle" font-size="11.5" fill="#475569">responde con sus datos</text>
+                            <text x="322" y="104" text-anchor="middle" font-size="11.5" fill="#475569">pide nombre y necesidad</text>
+                            <text x="322" y="122" text-anchor="middle" font-size="11.5" fill="#475569">no inventa lo que no sabe</text>
+                        </g>
+                        <path d="M416 95 H458" stroke="#818cf8" stroke-width="2" marker-end="url(#fl)"/>
+                        <g>
+                            <rect x="464" y="30" width="170" height="130" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+                            <text x="549" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">CRM WazaCRM</text>
+                            <text x="549" y="86" text-anchor="middle" font-size="11.5" fill="#475569">ficha del contacto</text>
+                            <text x="549" y="104" text-anchor="middle" font-size="11.5" fill="#475569">etiqueta y etapa</text>
+                            <text x="549" y="122" text-anchor="middle" font-size="11.5" fill="#475569">seguimiento programado</text>
+                        </g>
+                        <path d="M638 95 H680" stroke="#818cf8" stroke-width="2" marker-end="url(#fl)"/>
+                        <g>
+                            <rect x="686" y="40" width="124" height="110" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+                            <text x="748" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#7c2d12">Su equipo</text>
+                            <text x="748" y="96" text-anchor="middle" font-size="11.5" fill="#475569">recibe el caso</text>
+                            <text x="748" y="113" text-anchor="middle" font-size="11.5" fill="#475569">con el resumen</text>
+                        </g>
+                    </svg>
+                </div>
+                <div class="reveal pasos mb-5">
+                    <div><b>Contesta al instante, a cualquier hora</b>Con la información que ustedes aprueban: servicios, zonas, horarios, precios y preguntas frecuentes. Si no sabe algo, no lo inventa: se lo pasa a su equipo.</div>
+                    <div><b>Pide los datos y los guarda</b>Nombre, empresa, qué equipo o servicio necesita y cómo contactarlo. Quedan en la ficha del contacto, sin copiarlos a mano.</div>
+                    <div><b>Clasifica cada consulta</b>Etiquetas por tipo de consulta y una etapa en el embudo de ventas. Ustedes definen las categorías; por ejemplo cotización, soporte o cliente existente.</div>
+                    <div><b>Pasa a una persona con el resumen</b>Cuando hace falta una persona, como un reclamo, una visita o una cotización especial, avisa a su equipo, también en el celular. La persona ve toda la conversación.</div>
+                    <div><b>Hace el seguimiento</b>Programa recordatorios para retomar a quien no respondió. Pasadas las 24 horas, escribe con una plantilla aprobada por Meta. En Growth también agenda citas o visitas en Google Calendar.</div>
+                    <div><b>Su equipo trabaja junto</b>Bandeja compartida, conversaciones asignadas, notas internas e historial completo. Si el cliente manda varios mensajes seguidos, espera y contesta todo junto.</div>
+                </div>
+                <div class="reveal chips"><span>API oficial de Meta: sin riesgo de bloqueo del número</span><span>Responde con sus datos, no inventa</span><span>Normalmente se conserva el mismo número y la app del celular</span><span>Usuarios sin límite</span></div>
+            </section>
+
+            <!-- ============ PLANES ============ -->
+            <section id="planes" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Planes</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Tres planes, sin implementación ni permanencia</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal planes tres mb-5">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Solo WhatsApp</p>
+                        <h3 class="display">Starter</h3>
+                        <p class="precio">US$ 349 <small>/mes</small></p>
+                        <p class="cupo"><b>800 conversaciones</b> al mes incluidas. Cada extra, US$ 0.17.</p>
+                        <ul>
+                            <li>WhatsApp por la API oficial de Meta</li>
+                            <li>Chat en su web desde el día 1, mientras Meta aprueba el número</li>
+                            <li>Bandeja compartida y CRM por etapas de venta</li>
+                            <li>Agente entrenado con sus documentos</li>
+                            <li>Pasa el caso a su equipo cuando hace falta</li>
+                            <li>Embudo, etiquetas, plantillas y capacitación en vivo</li>
+                        </ul>
+                        <p class="no">No trae Instagram ni Facebook, notas de voz, agenda ni automatizaciones a medida.</p>
+                    </div>
+                    <div class="rec">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-violet-700 mb-1">Recomendado</p>
+                        <h3 class="display">Growth</h3>
+                        <p class="precio">US$ 549 <small>/mes</small></p>
+                        <p class="cupo"><b>2,000 conversaciones</b> al mes incluidas. Cada extra, US$ 0.14.</p>
+                        <ul>
+                            <li>Todo lo de Starter</li>
+                            <li>Instagram y Facebook Messenger en la misma bandeja</li>
+                            <li>Entiende notas de voz y lee comprobantes de pago en foto</li>
+                            <li>Agenda citas o visitas en Google Calendar, y las recuerda</li>
+                            <li>Pide nombre, cédula y correo, y los guarda en la ficha</li>
+                            <li>Dos semanas de calibración revisando lo que contesta</li>
+                        </ul>
+                        <p class="no">No trae campañas masivas ni integraciones a medida.</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Equipos grandes</p>
+                        <h3 class="display">Scale</h3>
+                        <p class="precio">US$ 849 <small>/mes</small></p>
+                        <p class="cupo"><b>4,000 conversaciones</b> al mes incluidas. Cada extra, US$ 0.10.</p>
+                        <ul>
+                            <li>Todo lo de Growth</li>
+                            <li>Campañas masivas segmentadas, dentro de los límites de Meta</li>
+                            <li>Secuencias que reactivan a quien se enfrió</li>
+                            <li>Reparto automático de conversaciones por turnos</li>
+                            <li>Avisos a supervisores por correo y WhatsApp</li>
+                            <li>Soporte técnico prioritario</li>
+                        </ul>
+                        <p class="no">No trae integraciones con ERP ni bases de datos externas.</p>
+                    </div>
+                </div>
+                <div class="reveal hallazgos mb-5">
+                    <div><b>Qué es una conversación</b>Una ventana de 24 horas con un contacto, la misma medida que usa Meta. Si una persona escribe hoy y vuelve a escribir pasado mañana, son dos. Si se pasan del cupo, las extra se cobran a fin de mes; no se corta el servicio.</div>
+                    <div><b>Enterprise, desde US$ 1,299/mes</b>Para integrar WazaCRM con sus otros sistemas, tener asistentes distintos para ventas y para soporte, y un gerente de cuenta. Se cotiza por proyecto.</div>
+                </div>
+                <div class="reveal nota"><b class="text-slate-900">Cuál elegir sin saber todavía el volumen:</b> elijan por canales y funciones, no por volumen; las conversaciones de más se pagan a fin de mes. Si solo atienden WhatsApp y sus clientes escriben texto, Starter alcanza. Recomendamos Growth si sus clientes mandan notas de voz, si quieren agendar visitas o citas, o si también reciben consultas por Instagram o Facebook. Se cambia de plan cuando quieran. Pagando el año, son 10 meses: Starter US$ 3,490, Growth US$ 5,490 y Scale US$ 8,490.</div>
+            </section>
+
+            <!-- ============ META E IA ============ -->
+            <section id="costos" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Meta e IA</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Lo que se paga por uso, con ejemplos</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 p-5 sm:p-6 mb-5">
+                    <p class="text-[11px] font-bold text-sky-700 uppercase tracking-wider mb-2">Meta · mensajes de WhatsApp</p>
+                    <p class="text-sm text-slate-600 leading-relaxed">Meta cobra por cada mensaje de plantilla que la empresa inicia. Contestar a quien les escribió, dentro de las 24 horas desde su último mensaje, es gratis y sin límite. Como hoy sus contactos les escriben a ustedes, la mayor parte de su uso cae en lo gratis. Se paga directo a Meta, con la tarjeta de su empresa registrada en su propia cuenta de WhatsApp; no pasa por nosotros.</p>
+                </div>
+                <div class="reveal"><div class="bg-white/70 rounded-2xl border border-slate-100 overflow-x-auto mb-5"><table class="tbl tbl-stack"><thead><tr><th>Tipo de mensaje</th><th>Para qué se usa</th><th class="num">Costo por mensaje</th></tr></thead><tbody>
+                    <tr><td><b>Respuesta a quien les escribe</b></td><td>Todo lo que el agente o su equipo contestan dentro de las 24 horas</td><td class="num"><b class="text-green-700">Gratis</b></td></tr>
+                    <tr><td><b>Plantilla de utilidad</b></td><td>Seguimiento de un caso, confirmaciones y recordatorios de cita<small>Gratis si la ventana de 24 horas sigue abierta</small></td><td class="num"><b>US$ 0.0113</b></td></tr>
+                    <tr><td><b>Plantilla de marketing</b></td><td>Promociones, campañas y reactivar clientes</td><td class="num"><b>US$ 0.0740</b></td></tr>
+                    <tr><td><b>Plantilla de autenticación</b></td><td>Códigos de verificación</td><td class="num"><b>US$ 0.0113</b></td></tr>
+                </tbody></table></div></div>
+                <p class="reveal text-[12px] text-slate-500 leading-relaxed mb-6">Tarifa en dólares de Meta para Panamá (grupo «Resto de Latinoamérica»), vigente desde el 1 de octubre de 2026. Meta la puede cambiar al inicio de cada trimestre. Si el contacto llega desde un anuncio de Facebook o Instagram que abre WhatsApp, la ventana gratis es de 72 horas.</p>
+
+                <div class="reveal item-card avoid bg-white/85 rounded-2xl border border-slate-100 p-5 sm:p-6 mb-5">
+                    <p class="text-[11px] font-bold text-violet-700 uppercase tracking-wider mb-2">IA · el motor que redacta las respuestas</p>
+                    <p class="text-sm text-slate-600 leading-relaxed">Se cobra por el texto que el modelo lee y escribe, a precio de costo y sin margen nuestro. Medido en nuestro sistema en los últimos 60 días: TramitaPa, nuestro cliente con más volumen, gastó <b>US$ 0.024 por conversación</b> (541 conversaciones, US$ 12.90 en total). Panama International Movers, US$ 0.025. Las conversaciones más largas, con muchos datos, llegan a US$ 0.08. Para los ejemplos usamos US$ 0.03.</p>
+                </div>
+
+                <h3 class="reveal display text-lg font-bold text-slate-900 mb-3">Ejemplos de costo total al mes</h3>
+                <div class="reveal"><div class="bg-white/70 rounded-2xl border border-slate-100 overflow-x-auto mb-4"><table class="tbl tbl-stack"><thead><tr><th>Volumen</th><th class="num">Plan</th><th class="num">IA</th><th class="num">Meta</th><th class="num">Total aprox.</th></tr></thead><tbody>
+                    <tr><td><b>300 conversaciones</b><small>Starter</small></td><td class="num"><span class="lbl">Plan</span>US$ 349.00</td><td class="num"><span class="lbl">IA</span>US$ 9.00</td><td class="num"><span class="lbl">Meta</span>US$ 0.68</td><td class="num"><span class="lbl">Total</span><b>US$ 358.68</b></td></tr>
+                    <tr><td><b>800 conversaciones</b><small>Starter</small></td><td class="num"><span class="lbl">Plan</span>US$ 349.00</td><td class="num"><span class="lbl">IA</span>US$ 24.00</td><td class="num"><span class="lbl">Meta</span>US$ 1.81</td><td class="num"><span class="lbl">Total</span><b>US$ 374.81</b></td></tr>
+                    <tr><td><b>800 conversaciones</b><small>Growth</small></td><td class="num"><span class="lbl">Plan</span>US$ 549.00</td><td class="num"><span class="lbl">IA</span>US$ 24.00</td><td class="num"><span class="lbl">Meta</span>US$ 1.81</td><td class="num"><span class="lbl">Total</span><b>US$ 574.81</b></td></tr>
+                    <tr><td><b>1,000 conversaciones</b><small>Starter, con 200 extra a US$ 0.17</small></td><td class="num"><span class="lbl">Plan</span>US$ 383.00</td><td class="num"><span class="lbl">IA</span>US$ 30.00</td><td class="num"><span class="lbl">Meta</span>US$ 2.26</td><td class="num"><span class="lbl">Total</span><b>US$ 415.26</b></td></tr>
+                    <tr><td><b>2,000 conversaciones</b><small>Growth</small></td><td class="num"><span class="lbl">Plan</span>US$ 549.00</td><td class="num"><span class="lbl">IA</span>US$ 60.00</td><td class="num"><span class="lbl">Meta</span>US$ 4.52</td><td class="num"><span class="lbl">Total</span><b>US$ 613.52</b></td></tr>
+                    <tr class="total"><td><b>Si además envían una campaña</b><small>Un mensaje de marketing a 1,000 contactos, con cualquier plan</small></td><td class="num"><span class="lbl">Plan</span>—</td><td class="num"><span class="lbl">IA</span>—</td><td class="num"><span class="lbl">Meta</span>US$ 74.00</td><td class="num"><span class="lbl">Total</span><b>+ US$ 74.00</b></td></tr>
+                </tbody></table></div></div>
+                <div class="reveal nota">Supuestos: todas las conversaciones las empieza el cliente, y una de cada cinco recibe una plantilla de seguimiento de utilidad cuando ya pasaron las 24 horas. El plan ya incluye el ITBMS. Lo de Meta y la IA se paga según la factura de cada uno. Con su volumen real, en el primer mes les mostramos el gasto exacto de cada concepto.</div>
+            </section>
+
+            <!-- ============ INTEGRACIONES ============ -->
+            <section id="integraciones" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Integraciones</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Lo que ya viene y lo que se arma a medida</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal hallazgos mb-5">
+                    <div><em class="tag-ok">Incluidas en el plan</em><b>Listas para usar</b>
+                        <ul>
+                            <li>WhatsApp por la API oficial de Meta</li>
+                            <li>Chat en su página web</li>
+                            <li>Formularios de su web que entran directo al CRM</li>
+                            <li>Instagram y Facebook Messenger (Growth y Scale)</li>
+                            <li>Google Calendar para citas y visitas (Growth y Scale)</li>
+                            <li>Exportar sus contactos en CSV cuando quieran</li>
+                            <li>App en el celular con aviso cuando un caso necesita a una persona</li>
+                        </ul>
+                    </div>
+                    <div><em class="tag-medida">A medida · se cotizan</em><b>Con sus otros sistemas</b>
+                        <ul>
+                            <li>Sistema de tickets o de órdenes de servicio</li>
+                            <li>ERP, facturación o inventario</li>
+                            <li>Un CRM externo que ya usen</li>
+                            <li>Enlaces de pago en el chat, con su propia pasarela (complemento)</li>
+                        </ul>
+                        <p class="mt-3">Las armamos con nuestro servidor de automatizaciones, como proyecto aparte o dentro de Enterprise. Para cotizarlas necesitamos saber qué sistema usan y si tiene una API, es decir, una conexión para otros sistemas.</p>
+                    </div>
+                </div>
+                <div class="reveal chips"><span>Ningún cargo sin su aprobación</span><span>Sus datos y su número quedan a nombre de su empresa</span></div>
+            </section>
+
+            <!-- ============ PUESTA EN MARCHA ============ -->
+            <section id="puesta" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Puesta en marcha</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">De la aprobación a atender, sin reuniones largas</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+                <div class="reveal pasos tres mb-5">
+                    <div><b>Su información, por escrito</b>Les mandamos un formulario corto: servicios, precios, zonas, horarios, preguntas frecuentes y quién atiende qué. No hace falta reunión.</div>
+                    <div><b>Conexión del número</b>Conectan su WhatsApp a la API oficial con un enlace de Meta y el teléfono a mano. Registran la tarjeta de la empresa en su cuenta de WhatsApp para lo que cobra Meta.</div>
+                    <div><b>Entrenamiento y pruebas</b>Armamos el agente con su información, las etiquetas y el embudo, y lo probamos con preguntas reales antes de encenderlo.</div>
+                    <div><b>Encendido y capacitación</b>Capacitación en vivo de su equipo, por videollamada: la bandeja, el CRM y cómo tomar una conversación.</div>
+                    <div><b>Calibración</b>En Growth y Scale, durante dos semanas revisamos lo que contesta y lo ajustamos con ustedes.</div>
+                    <div><b>Lo que necesitamos de ustedes</b>El formulario con su información, el teléfono del número a mano para conectarlo, la tarjeta en Meta y una persona de contacto.</div>
+                </div>
+                <div class="reveal chips"><span>Starter: 5 a 7 días hábiles</span><span>Growth y Scale: 10 a 14 días hábiles</span><span>El chat de su web puede funcionar desde el día 1</span><span>Los tiempos de aprobación de Meta no dependen de nosotros</span></div>
+            </section>
+
+            <!-- ============ CASOS ============ -->
+            <section id="casos" class="mb-14">
+                <div class="reveal sec-head mb-6">
+                    <div class="mb-3"><span class="section-tag text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">Casos</span></div>
+                    <div class="flex items-center gap-3"><h2 class="display text-2xl font-bold text-slate-900">Negocios que reciben muchos chats</h2><div class="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent min-w-[2rem]"></div></div>
+                </div>
+
+                <div class="reveal caso mb-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><h3 class="display text-xl font-bold text-slate-900">TramitaPa</h3><p class="text-[11px] font-bold uppercase tracking-wider text-violet-700">Trámites de visa · WhatsApp con WazaCRM</p></div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">Recibe cientos de consultas al mes de personas que preguntan por la visa de Estados Unidos. El agente explica los requisitos y el proceso, pide los datos de la persona, los guarda en su ficha y pasa el caso listo al asesor. Si la persona deja de responder, programa el seguimiento.</p>
+                    <div class="obj mb-3">
+                        <div><em>Su mes más alto</em><b class="blue">1,186</b><p>Conversaciones en septiembre de 2026, atendidas al momento.</p></div>
+                        <div><em>Fuera de horario</em><b class="violet">30%</b><p>De los mensajes llegaron de noche o en fin de semana, y se contestaron igual.</p></div>
+                        <div><em>En el embudo</em><b class="green">1,310</b><p>Oportunidades creadas en el CRM, cada una con su etapa.</p></div>
+                        <div><em>IA por conversación</em><b>US$ 0.027</b><p>Promedio de septiembre a noviembre: 969 conversaciones del agente.</p></div>
+                    </div>
+                    <p class="text-[12px] text-slate-500">Cifras de nuestro sistema, de julio a noviembre de 2026. Fuera de horario: antes de las 8:00, después de las 18:00 o en fin de semana.</p>
+                </div>
+
+                <div class="reveal caso mb-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><h3 class="display text-xl font-bold text-slate-900">San Blas Full</h3><p class="text-[11px] font-bold uppercase tracking-wider text-violet-700">Tours a San Blas · agente de ventas</p></div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">Un agente que vende tours por WhatsApp y en el chat de sus páginas web, en el idioma del cliente. Es el caso más cercano a un agente que vende y cierra solo.</p>
+                    <div class="pasos tres mb-3">
+                        <div><b>Recomienda</b>Consulta el catálogo con los precios reales y responde con la ficha del tour que el cliente pidió.</div>
+                        <div><b>Cierra</b>Revisa la disponibilidad para la fecha, manda fotos de las islas y crea la reserva.</div>
+                        <div><b>Sigue</b>Marca para seguimiento a quien preguntó y no reservó, para retomarlo después.</div>
+                    </div>
+                    <p class="text-[12px] text-slate-500">Lo construyó el mismo equipo, sobre otra plataforma de automatización. Hoy lo estamos pasando a WazaCRM.</p>
+                </div>
+
+                <div class="reveal hallazgos mb-5">
+                    <div><b>Otros negocios que atienden con nosotros</b>
+                        <div class="chips mt-2"><span>Panama International Movers</span><span>KL Contable</span><span>Remodelaciones JG</span><span>Max Impresiones</span><span>Ciclo Frío</span><span>Cabaña La Vida Es Bella</span></div>
+                    </div>
+                    <div><b>Pruébenlo sin reunión</b>El chat de <a href="https://wazacrm.com" target="_blank" rel="noopener" class="text-blue-700 font-semibold">wazacrm.com</a> lo atiende nuestro propio agente, con WazaCRM. Pueden hacerle las preguntas que les harían sus clientes. Nuestro portafolio de webs está en <a href="https://elementoweb.com" target="_blank" rel="noopener" class="text-blue-700 font-semibold">elementoweb.com</a>.</div>
+                </div>
+            </section>
+
+            <!-- ============ RESUMEN ============ -->
+            <div class="reveal avoid sumblock rounded-[24px] p-7 sm:p-9 text-white shadow-2xl mb-14 relative overflow-hidden" style="background:linear-gradient(150deg,#0b1220,#15254d 55%,#1e3a8a);">
+                <div class="orb2 absolute -bottom-20 -right-16 w-64 h-64 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(124,58,237,.4),transparent 70%);"></div>
+                <div class="relative z-10">
+                    <h2 class="display text-2xl font-bold mb-6">Para empezar</h2>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="rounded-2xl p-5" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">Solo WhatsApp</p>
+                            <h3 class="display text-lg font-bold mb-1">Starter</h3>
+                            <p class="text-sm text-blue-100 mb-3">El agente, la bandeja y el CRM, con 800 conversaciones al mes.</p>
+                            <p class="display text-xl font-bold">US$ 349/mes</p>
+                        </div>
+                        <div class="rounded-2xl p-5" style="background:linear-gradient(135deg,rgba(59,130,246,.3),rgba(124,58,237,.3));border:1px solid rgba(255,255,255,.25);">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-violet-200 mb-1">Recomendado</p>
+                            <h3 class="display text-lg font-bold mb-1">Growth</h3>
+                            <p class="text-sm text-blue-100 mb-3">Más notas de voz, agenda, Instagram y Facebook, con 2,000 conversaciones.</p>
+                            <p class="display text-xl font-bold shine">US$ 549/mes</p>
+                        </div>
+                        <div class="rounded-2xl p-5" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">Equipos grandes</p>
+                            <h3 class="display text-lg font-bold mb-1">Scale</h3>
+                            <p class="text-sm text-blue-100 mb-3">Más campañas, secuencias y reparto por turnos, con 4,000 conversaciones.</p>
+                            <p class="display text-xl font-bold">US$ 849/mes</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4" style="background:linear-gradient(135deg,rgba(59,130,246,.25),rgba(124,58,237,.25));border:1px solid rgba(255,255,255,.18);">
+                        <div>
+                            <p class="text-blue-200 text-xs uppercase tracking-wider mb-1">Implementación</p>
+                            <p class="display text-4xl font-extrabold shine">US$ 0</p>
+                            <p class="text-blue-200 text-xs mt-1 max-w-md">Para empezar solo se paga el primer mes del plan que elijan. Sin anticipo, sin permanencia.</p>
+                        </div>
+                        <a href="https://wa.me/50761903007?text=Hola%2C%20vimos%20la%20propuesta%20EW-STP-2026-01%20de%20WazaCRM%20para%20Soporte%20T%C3%A9cnico%20Panam%C3%A1." target="_blank" rel="noopener" class="btn-primary text-white font-semibold rounded-xl px-6 py-3.5 text-sm text-center whitespace-nowrap no-print">Escribirnos →</a>
+                    </div>
+                    <p class="text-[11px] text-blue-300/70 mt-3">Precios en USD, con ITBMS incluido. Mensajes de Meta e IA, aparte y por uso.</p>
+                </div>
+            </div>
+
+            <!-- ============ CONDICIONES ============ -->
+            <div id="condiciones" class="reveal glass rounded-2xl p-7 sm:p-8 avoid terms-box mb-8">
+                <h3 class="display text-lg font-bold text-slate-900 mb-5">Condiciones Comerciales</h3>
+                <div class="terms grid sm:grid-cols-2 gap-x-8 gap-y-4 text-sm text-slate-700">
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Implementación:</strong> US$ 0. Incluye la conexión del número, el entrenamiento del agente, el embudo, las etiquetas, las plantillas y la capacitación.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Pago:</strong> por mes adelantado, con transferencia, Yappy o enlace de pago. Pagando el año, 10 meses: 2 gratis.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Permanencia:</strong> ninguna. Se cancela cuando quieran y se cambia de plan cuando quieran.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Impuestos:</strong> los precios de los planes ya incluyen el ITBMS.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Lo que se paga por uso:</strong> los mensajes que cobra Meta, con la tarjeta de su empresa en su cuenta de WhatsApp, y el consumo de IA, a costo y sin margen.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Propiedad:</strong> el número, la cuenta de WhatsApp y el portafolio de Meta quedan a nombre de su empresa. Sus contactos se exportan cuando quieran.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Integraciones a medida:</strong> se cotizan aparte, con alcance y precio por escrito antes de empezar.</span></p>
+                    <p class="flex items-start gap-2"><span class="text-blue-500 mt-0.5 shrink-0" aria-hidden="true">◆</span><span><strong>Vigencia:</strong> precios de esta propuesta vigentes hasta el 9 de enero de 2027.</span></p>
+                </div>
+            </div>
+
+            <!-- ============ CTA ============ -->
+            <div class="reveal avoid cta-box text-center rounded-2xl p-8 sm:p-10 relative overflow-hidden" style="background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #e0e7ff;">
+                <h3 class="display text-2xl font-bold text-slate-900 mb-2">Cuando tengan el proyecto aprobado</h3>
+                <p class="text-sm text-slate-600 max-w-lg mx-auto mb-6">Escríbannos por WhatsApp o por correo con el plan que les interesa y, si ya lo tienen, el volumen aproximado de conversaciones al mes. Les mandamos el formulario de información y arrancamos. Si les surge una duda mientras evalúan, también la contestamos por escrito.</p>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 justify-center no-print">
+                    <a href="https://wa.me/50761903007?text=Hola%2C%20vimos%20la%20propuesta%20EW-STP-2026-01%20de%20WazaCRM%20para%20Soporte%20T%C3%A9cnico%20Panam%C3%A1%20y%20nos%20interesa%20el%20plan%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl px-6 py-3.5 text-sm transition shadow-lg shadow-green-500/30">Responder por WhatsApp</a>
+                    <a href="mailto:info@elementoweb.com?subject=Propuesta%20EW-STP-2026-01%3A%20WazaCRM%20para%20Soporte%20T%C3%A9cnico%20Panam%C3%A1" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-semibold rounded-xl px-6 py-3.5 text-sm transition border border-slate-200">Responder por correo</a>
+                </div>
+                <p class="hidden print:block text-sm text-slate-600 mt-2">WhatsApp +507 6190-3007 · info@elementoweb.com</p>
+            </div>
+            <div class="reveal avoid sources text-[11px] text-slate-500 leading-relaxed border-t border-slate-200 pt-5 mt-10"><strong class="text-slate-600">Fuentes y supuestos.</strong> Lo que pidieron sale de su mensaje por WhatsApp del 30 de noviembre de 2026. Planes, cupos y precios por conversación extra: los publicados en wazacrm.com al 9 de diciembre de 2026, con ITBMS incluido. Tiempos de puesta en marcha: los publicados en wazacrm.com. Tarifas de Meta: tarifa en dólares para Panamá (Resto de Latinoamérica) vigente desde el 1 de octubre de 2026; Meta puede cambiarla al inicio de cada trimestre. Costo de IA: medido en nuestro sistema en los últimos 60 días. Cifras de TramitaPa: de nuestro sistema, de julio a noviembre de 2026; el promedio de IA es de las 969 conversaciones que atendió el agente entre el 21 de septiembre y el 22 de noviembre. Los ejemplos de costo son orientativos: suponen que todas las conversaciones las empieza el cliente y que una de cada cinco recibe una plantilla de utilidad fuera de las 24 horas.</div>
+        </div>
+
+        <!-- ============ FOOTER ============ -->
+        <footer class="fullbleed-footer px-7 sm:px-10 py-8 text-white relative overflow-hidden" style="background:linear-gradient(135deg,#0b1220,#122043);">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 relative z-10">
+                <div>
+                    <p class="display font-bold">elementoweb<span class="text-violet-300">.com</span></p>
+                    <p class="text-[11px] text-blue-200/70">Documento confidencial · Propuesta para Soporte Técnico Panamá · EW-STP-2026-01</p>
+                </div>
+                <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-blue-100">
+                    <a href="mailto:info@elementoweb.com" class="hover:text-white transition">info@elementoweb.com</a>
+                    <a href="https://wa.me/50761903007" target="_blank" rel="noopener" class="hover:text-white transition whitespace-nowrap">+507 6190-3007</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <a href="https://wa.me/50761903007?text=Hola%2C%20tengo%20una%20consulta%20sobre%20la%20propuesta%20EW-STP-2026-01%20de%20WazaCRM." target="_blank" rel="noopener" class="wa-float no-print fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-green-500 grid place-items-center wa-pulse" aria-label="Escríbanos por WhatsApp">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.26-.1-.46-.15-.65.15-.19.28-.74.94-.9 1.13-.17.19-.33.21-.62.07-.29-.15-1.23-.45-2.35-1.44-.87-.78-1.45-1.73-1.62-2.02-.17-.29-.02-.44.13-.59.13-.13.29-.34.43-.5.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.15-.65-1.57-.9-2.15-.24-.57-.48-.49-.65-.5h-.56c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.4 0 1.41 1.03 2.78 1.17 2.97.14.19 2.02 3.08 4.9 4.32.68.29 1.22.47 1.63.6.69.22 1.31.19 1.81.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.34zM12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.25-1.24A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+    </a>
+
+    <script>
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transitionDelay = Math.min(i * 40, 200) + 'ms';
+            io.observe(el);
+        });
+    </script>
+</body>
+</html>
